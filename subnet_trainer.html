@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subnet Master v3.0.1 - IPv4 Subnetting & Routing Practice</title>
+  <title>Subnet Master v3.1.0 - IPv4 &amp; IPv6 Subnetting &amp; Routing Practice</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -211,7 +211,8 @@
       border-radius: 4px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.96em;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Cisco IOS CLI / Topology Exhibit Block */
@@ -633,7 +634,7 @@
   <!-- Header: Title, Language Switcher & Stats -->
   <header>
     <div class="header-left">
-      <h1>Subnet Master <span class="badge" id="appBadge">サブネット実践演習 v3.0.1</span></h1>
+      <h1>Subnet Master <span class="badge" id="appBadge">IPv4 / IPv6 実践演習 v3.1.0</span></h1>
     </div>
     <div class="header-right">
       <!-- Language Switcher (Default: Japanese) -->
@@ -758,6 +759,25 @@
     </div>
   </div>
 
+  <!-- IPv6 Cheat Sheet: Prefixes, EUI-64 & Routing Reference -->
+  <div class="cheat-sheet-card" id="ipv6CheatSheetCard">
+    <div class="cheat-sheet-header" id="ipv6CheatSheetToggle">
+      <span id="ipv6CheatSheetTitle">📖 IPv6 クイックリファレンス</span>
+      <span id="ipv6CheatArrow">▼ クリックして展開</span>
+    </div>
+    <div class="cheat-sheet-content" id="ipv6CheatSheetContent">
+      <table class="cheat-table">
+        <thead>
+          <tr id="ipv6CheatTableHead"></tr>
+        </thead>
+        <tbody id="ipv6CheatTableBody"></tbody>
+      </table>
+      <div id="ipv6CheatSheetTip" style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;">
+        <!-- Dynamically populated via i18n -->
+      </div>
+    </div>
+  </div>
+
   <div class="shortcut-hint" id="shortcutHint">
     ショートカット: [Enter] 送信 / 次の問題 | [Space] 答え・解説表示 | [A-D / 1-4] 選択肢回答
   </div>
@@ -768,9 +788,9 @@
 
 <script>
 /**
- * Subnet Master v3.0.1 - Tri-Lingual Internationalization Dictionary
+ * Subnet Master v3.1.0 - Dual-Stack IPv4 & IPv6 Internationalization Dictionary
  * Supports Japanese (JA), English (EN), and Simplified Chinese (ZH)
- * Designed for Cisco Certified Network Associate (CCNA 200-301) exam preparation.
+ * Designed for Cisco Certified Network Associate (CCNA 200-301) study & practice.
  */
 
 const I18N = {
@@ -1496,8 +1516,719 @@ const I18N = {
   }
 };
 
+// Merge IPv6 i18n entries into primary I18N dictionary while preserving desired category order
 /**
- * CCNA Bitwise Subnet & Routing Calculation Core
+ * IPv6 & Dual-Stack Practice Lab v3.1.0 - Tri-Lingual Internationalization Patch
+ * Supports Japanese (JA), English (EN), and Simplified Chinese (ZH).
+ * All code comments are in English; strings use HTML and Unicode only (no LaTeX).
+ */
+
+const IPV6_I18N_PATCH = {
+  ja: {
+    appBadge: "IPv4 / IPv6 実践演習 v3.1.0",
+    disclaimerNote: "本ツールの IPv4・IPv6 演習問題はすべてアルゴリズムにより動的生成された学習用データであり、実際の認定試験問題は一切含まれていません。",
+    categories: {
+      ALL: "デュアルスタック全範囲混合 (IPv4 + IPv6 総合・推奨)",
+      IPV6_ALL: "🌐 IPv6 全カテゴリ混合 (13〜17)",
+      IPV4_ALL: "🔷 IPv4 全カテゴリ混合 (1〜12)",
+      IPV6_COMPRESS: "13. [IPv6] RFC 5952 アドレス圧縮 ＆ IOS 設定",
+      IPV6_EUI64: "14. [IPv6] Modified EUI-64 ＆ 動的インターフェース CLI",
+      IPV6_SUBNET_LAB: "15. [IPv6] プレフィックス分割 (/48-/64)、/127 ＆ エニーキャスト",
+      IPV6_STATIC_ROUTE: "16. [IPv6] スタティック・デフォルト・フローティング経路 ＆ LPM",
+      IPV6_ADDR_TYPES: "17. [IPv6] アドレス種別・スコープ CLI (GUA / ULA / LLA)"
+    },
+    placeholders: {
+      ipv6: "例: 2001:db8::500:a:400f:583b",
+      ipv6Cidr: "例: 2001:db8:0:400::1/54"
+    },
+    ipv6CheatTitle: "📖 IPv6 クイックリファレンス：プレフィックス・EUI-64・RFC 5952・経路制御 CLI",
+    ipv6CheatHeadCols: [
+      "プレフィックス / トピック",
+      "アドレス範囲 / スコープ",
+      "コア規則",
+      "IOS CLI / 設定例"
+    ],
+    ipv6CheatRows: [
+      [
+        "グローバルユニキャスト (GUA)",
+        "2000::/3",
+        "インターネット上で経路制御可能なパブリックアドレス (2000:: 〜 3FFF::)",
+        "ipv6 address 2001:db8:1::1/64"
+      ],
+      [
+        "ユニークローカル (ULA)",
+        "FC00::/7 (FD00::/8)",
+        "組織内の複数サブネット間で経路制御可能、インターネットには非公開 (RFC 4193)",
+        "ipv6 address fd00:10:1::1/64"
+      ],
+      [
+        "リンクローカル (LLA)",
+        "FE80::/10",
+        "同一リンク (L2 セグメント) 内のみで有効、ルータを越えて転送されない",
+        "ipv6 address fe80::1 link-local"
+      ],
+      [
+        "マルチキャスト (全ノード / 全ルータ)",
+        "FF00::/8 (FF02::1, ::2)",
+        "FF02::1 ＝ リンク上の全ノード、FF02::2 ＝ リンク上の全ルータ",
+        "ping ff02::1 / ping ff02::2"
+      ],
+      [
+        "ループバック / 未指定",
+        "::1/128  |  ::/128",
+        "::1 はホスト自身の検証用ループバック、:: は未指定アドレス (0.0.0.0 相当)",
+        "ipv6 address ::1/128"
+      ],
+      [
+        "サブネットルータ・エニーキャスト (/64)",
+        "<prefix>::/64 (IID オール 0)",
+        "インターフェース ID がすべて 0 のアドレスはルータ用予約のためホスト割当不可",
+        "ipv6 address 2001:db8:1::1/64 anycast"
+      ],
+      [
+        "P2P リンク (/127 RFC 6164)",
+        "...:0/127 ＆ ...:1/127",
+        "ルータ間のポイントツーポイント接続で隣接探索テーブル枯渇を防止する 2 アドレス構成",
+        "ipv6 address 2001:db8:ffff::1/127"
+      ],
+      [
+        "Modified EUI-64",
+        "MAC ➔ FFFE 挿入 + 第7ビット反転",
+        "48-bit MAC の中央に FFFE を挿入し、先頭バイトの U/L ビット (0x02) を XOR 反転",
+        "ipv6 address 2001:db8:1::/64 eui-64"
+      ]
+    ],
+    ipv6CheatTip: `💡 <strong>IPv6 重要ルールまとめ：</strong><br>` +
+      `1. <strong>RFC 5952 圧縮規則</strong>：各ヘクステットの<strong>先頭の 0 のみ</strong>を省略（末尾の 0 は削除しない）、連続する 2 個以上の 0 ヘクステットの最長区間に <code>::</code> を <strong>1 回だけ</strong>使用（同長の場合は左側を優先）。<br>` +
+      `2. <strong>Modified EUI-64 生成手順</strong>：MAC アドレスの前半 24bit と後半 24bit の間に <code>FF:FE</code> を挿入し、先頭バイトを <code>0x02</code> と XOR（左から 7 ビット目を反転）します。<br>` +
+      `3. <strong>IPv6 ルーティング CLI</strong>：グローバル設定で <code>ipv6 unicast-routing</code> が必須。デフォルトルートは <code>ipv6 route ::/0 &lt;next-hop&gt;</code>、転送先は <strong>LPM (/128 &gt; /64 &gt; ::/0)</strong> で決定されます。`,
+    stepLabels: {
+      v6FullAddr: "1. 展開済みフル IPv6 アドレス:",
+      v6LeadZero: "2. 各ヘクステットの先頭ゼロ省略:",
+      v6ZeroCollapse: "3. 最長ゼロ区間の :: 圧縮 (RFC 5952):",
+      v6MacSplit: "1. MAC 分割と FF:FE 挿入:",
+      v6BitFlip: "2. 第7ビット (U/L ビット) の反転:",
+      v6FinalAddr: "3. 完成 IPv6 アドレス:",
+      v6CliCompare: "Cisco IOS CLI 設定の検証:",
+      v6SubnetBorrow: "1. 借用ニブル・ビット数の算出:",
+      v6HextetStep: "2. 対象ヘクステットと増分幅:",
+      v6SubnetTarget: "3. 対象サブネットと最初の有効アドレス:",
+      v6RouteRule: "1. IPv6 ルーティング原則:",
+      v6RouteCheck: "2. 候補経路の評価:",
+      v6ScopeRule: "アドレススコープ判定:"
+    },
+    questions: {
+      V6_COMPRESS_INPUT: (fullAddr, hasPrefix, prefixLen) =>
+        `完全表記の IPv6 アドレス <span class="highlight-ip">${fullAddr}${hasPrefix ? `/${prefixLen}` : ""}</span> を <strong>RFC 5952 規格</strong>に従って最短圧縮表記に変換して入力してください${hasPrefix ? `（プレフィックス長 <code>/${prefixLen}</code> も含めて入力）` : ""}：`,
+      V6_COMPRESS_CLI: (fullAddr, iface) =>
+        `ネットワークエンジニアはインターフェース <code>${iface}</code> に <span class="highlight-ip">${fullAddr}</span> を RFC 5952 準拠の最短圧縮形式で設定する必要があります。有効かつ正しい Cisco IOS 設定コマンドはどれですか？`,
+      V6_EUI64_TEXT: (prefix64, cliExhibitHtml) =>
+        `以下のインターフェース情報に対し、プレフィックス <span class="highlight-ip">${prefix64}</span> を <strong>Modified EUI-64</strong> で設定します。生成される IPv6 アドレスを入力してください（<code>/64</code> 付き、またはアドレス単体のどちらも可）：<br>${cliExhibitHtml}`,
+      V6_EUI64_MCQ: (prefix64, cliExhibitHtml) =>
+        `以下のインターフェースにプレフィックス <span class="highlight-ip">${prefix64}</span> を <strong>Modified EUI-64</strong> で設定した場合、生成される IPv6 アドレスはどれですか？<br>${cliExhibitHtml}`,
+      V6_DYN_CLI: (modeType, prefix64, iface) => {
+        const prompts = {
+          EUI64: `ルータのインターフェース <code>${iface}</code> に静的プレフィックス <span class="highlight-ip">${prefix64}</span> を割り当て、インターフェース ID を MAC アドレスから <strong>Modified EUI-64</strong> で自動生成する Cisco IOS コマンドはどれですか？`,
+          SLAAC: `ルータのインターフェース <code>${iface}</code> が、接続先ルータからの RA（Router Advertisement）を受信してステートレスアドレス自動設定（<strong>SLAAC</strong>）によりアドレスを取得するための Cisco IOS コマンドはどれですか？`,
+          DHCP: `ルータのインターフェース <code>${iface}</code> をクライアントとして動作させ、<strong>ステートフル DHCPv6</strong> サーバから IPv6 アドレスを取得するための Cisco IOS コマンドはどれですか？`
+        };
+        return prompts[modeType] || prompts.EUI64;
+      },
+      V6_SITE_SUBNET_TEXT: (baseNet, baseP, numSites, nthStr, iface) =>
+        `【設計演習】アドレスブロック <span class="highlight-ip">${baseNet}/${baseP}</span> を分割し、各サブネットのホスト空間を最大化しつつ、少なくとも <strong>${numSites}</strong> 箇所の拠点を収容します。<strong>${nthStr}</strong> のサブネット（#1 ゼロサブネットを起点として数える）を使用し、インターフェース <code>${iface}</code> に設定する<strong>最初の有効な IPv6 ホストアドレス</strong>（<code>::0</code> サブネットルータ・エニーキャストを回避）をプレフィックス付き (IP/CIDR) で入力してください：`,
+      V6_ANYCAST_BOUNDS_TEXT: (net64, isFirst) =>
+        `サブネット <span class="highlight-ip">${net64}/64</span> において（サブネットルータ・エニーキャストアドレス <code>::0</code> はホストに割り当て不可）、<strong>${isFirst ? "最初の有効なユニキャストホスト IPv6 アドレス" : "最後の有効なユニキャストホスト IPv6 アドレス"}</strong>を入力してください（<code>/64</code> 省略可）：`,
+      V6_LOOPBACK_PREFIX_MCQ: (v4Loop, v6Loop) =>
+        `IPv4 ループバックインターフェース <span class="highlight-ip">${v4Loop}/32</span> を IPv6 アドレス <span class="highlight-ip">${v6Loop}</span> へ移行します。単一ホストのループバックとして設定すべきプレフィックス長はどれですか？`,
+      V6_P2P_127_MCQ: (net127, ispIp, iface) =>
+        `ブロック <span class="highlight-ip">${net127}/127</span> を使用して RFC 6164 準拠の /127 ポイントツーポイント・アップリンクを構築します。対向 ISP 側が <span class="highlight-ip">${ispIp}</span> を使用している場合、R1 の <code>${iface}</code> に設定すべきコマンドはどれですか？`,
+      V6_STATIC_DEFAULT_MCQ: (cliExhibitHtml, backupNh, primaryAd) =>
+        `以下のトポロジにおいて、プライマリ・デフォルトルート（AD <strong>${primaryAd}</strong>）が障害でダウンした場合にのみ切り替わる<strong>フローティング・スタティック IPv6 デフォルトルート</strong>（ネクストホップ <span class="highlight-ip">${backupNh}</span>）を設定するコマンドはどれですか？<br>${cliExhibitHtml}`,
+      V6_STATIC_HOST_MCQ: (cliExhibitHtml, targetHost, rtrName) =>
+        `ルータ <code>${rtrName}</code> 上で、特定のホスト <span class="highlight-ip">${targetHost}</span> 宛てトラフィックのみを示されたネクストホップへ転送する<strong>ホストスタティックルート</strong>を設定するコマンドはどれですか？<br>${cliExhibitHtml}`,
+      V6_UNICAST_ROUTING_MCQ: (cliExhibitHtml, destNet, rtrLocal, rtrRemote) =>
+        `ルータ <code>${rtrLocal}</code> で IPv6 パケット転送を有効化し、隣接ルータ <code>${rtrRemote}</code> 経由で宛先ネットワーク <span class="highlight-ip">${destNet}</span> へ到達可能にする完全な Cisco IOS 設定はどれですか？<br>${cliExhibitHtml}`,
+      V6_LPM_MCQ: (destIp, cliTableHtml) =>
+        `以下の <code>show ipv6 route</code> 出力を参照してください。宛先 IPv6 アドレス <span class="highlight-ip">${destIp}</span> へのパケット転送に選択される経路はどれですか？<br>${cliTableHtml}`,
+      V6_ADDR_CLASSIFY_MCQ: (sampleAddr) =>
+        `IPv6 アドレス <span class="highlight-ip">${sampleAddr}</span> のアドレス種別および到達スコープとして正しい説明はどれですか？`,
+      V6_SCOPE_CLI_MCQ: (scopeGoal, ifaceName) => {
+        const goals = {
+          ULA_SVI: `内部 VLAN インターフェース <code>${ifaceName}</code> に対し、組織内の複数サブネット間ではルーティング可能で、インターネットには流出してはいけないアドレスを設定します。適切な Cisco IOS コマンドはどれですか？`,
+          GUA_WAN: `WAN インターフェース <code>${ifaceName}</code> に対し、インターネット上でグローバルに経路制御可能なパブリックアドレス（GUA）を設定する Cisco IOS コマンドはどれですか？`,
+          ANYCAST_DNS: `分散配置された複数の DNS サーバ用インターフェース <code>${ifaceName}</code> に対し、同一の IPv6 アドレスを複数拠点で共有するエニーキャスト設定を行う Cisco IOS コマンドはどれですか？`
+        };
+        return goals[scopeGoal] || goals.ULA_SVI;
+      }
+    },
+    v6McqOptions: {
+      addrTypes: {
+        GUA: "グローバルユニキャストアドレス (GUA: 2000::/3 - インターネット経路制御可能)",
+        ULA: "ユニークローカルアドレス (ULA: FC00::/7 / FD00::/8 - 組織内ルーティング専用・非インターネット)",
+        LLA: "リンクローカルアドレス (LLA: FE80::/10 - 単一リンク内限定・ルータ非転送)",
+        MCAST_NODES: "リンクローカル全ノード・マルチキャスト (FF02::1)",
+        MCAST_ROUTERS: "リンクローカル全ルータ・マルチキャスト (FF02::2)",
+        MCAST_SOLICITED: "要請ノード・マルチキャスト (Solicited-Node: FF02::1:FF00:0/104)",
+        LOOPBACK: "IPv6 ループバックアドレス (::1/128)"
+      }
+    },
+    explanations: {
+      v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
+        `元の表記 <code>${fullAddr}</code> の各 16bit ヘクステットから<strong>先頭の 0 のみ</strong>を削除します（末尾の 0 や、すべて 0 の場合は <code>0</code> を 1 つ残す）➔ <code>${leadZeroTrimmed}</code>`,
+      v6CollapseStep: (compressed, zeroRunCount) =>
+        zeroRunCount >= 2
+          ? `連続する <code>${zeroRunCount}</code> 個のゼロヘクステット最長区間を <code>::</code> に圧縮します（<code>::</code> はアドレス内で 1 回のみ使用可）➔ <strong><code>${compressed}</code></strong>`
+          : `2 個以上連続するゼロヘクステットが存在しないため <code>::</code> 圧縮は行いません（単一の <code>0</code> はそのまま残します）➔ <strong><code>${compressed}</code></strong>`,
+      v6CompressCliTrap: (winCmd, hasPrefix) =>
+        `正解コマンドは <strong><code>${winCmd}</code></strong> です。${hasPrefix ? "Cisco IOS ではプレフィックス長（/CIDR）を含め、" : ""}RFC 5952 に従い先頭の 0 のみ省略し、最長のゼロ連続箇所に <code>::</code> を 1 回だけ使用します（末尾の 0 の誤削除や <code>::</code> の複数回使用は無効です）。`,
+      v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
+        `MAC アドレス <code>${ciscoMac}</code> を前半 24bit (<code>${left24}</code>) と後半 24bit (<code>${right24}</code>) に分割し、中央へ <code>FFFE</code> を挿入 ➔ 反転前 IID: <code>${rawIid}</code>`,
+      v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
+        `先頭バイト <code>0x${b0Hex}</code>（2進: <code>${b0BinBefore}</code>）の左から 7 ビット目（U/L ビット、<code>0x02</code>）を反転 ➔ <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
+      v6DynCliExplain: (modeType, prefix64, winCmd) => {
+        const details = {
+          EUI64: `プレフィックス <code>${prefix64}</code> と末尾の <code>eui-64</code> キーワードを指定することで、インターフェースの MAC アドレスから下位 64 ビットを自動生成します。`,
+          SLAAC: `<code>ipv6 address autoconfig</code> はルータのインターフェースが RA（Router Advertisement）を受け取り、SLAAC で IPv6 アドレスを自動構成するコマンドです（DHCPv6 ではありません）。`,
+          DHCP: `<code>ipv6 address dhcp</code> はステートフル DHCPv6 クライアントとして動作し、DHCPv6 サーバからアドレスを取得するコマンドです。`
+        };
+        return `正解は <strong><code>${winCmd}</code></strong> です。${details[modeType] || details.EUI64}`;
+      },
+      v6SiteBorrowStep: (numSites, s, twoPowS, baseP, newP) =>
+        `少なくとも ${numSites} 拠点を収容するため 2^S ≥ ${numSites} より <strong>S ＝ ${s} ビット</strong>（2^${s} ＝ ${twoPowS} サブネット）を借用します。新プレフィックスは /${baseP} ＋ ${s} ＝ <strong>/${newP}</strong> となります。`,
+      v6SiteHextetStep: (hextetIdx, nibMaskBits, hexStep) =>
+        `境界となる第 ${hextetIdx} ヘクステット内のサブネット有効ビット幅に基づき（マスク長: ${nibMaskBits} ビット相当）、サブネット増分幅（ステップ）は <strong><code>0x${hexStep}</code></strong> となります。`,
+      v6SiteTargetStep: (nthStr, targetNet, newP, firstUsable) =>
+        `${nthStr} のサブネットは <code>${targetNet}/${newP}</code> です。<code>::0</code> はサブネットルータ・エニーキャスト予約のため避け、最初の有効ホストアドレス <strong><code>${firstUsable}/${newP}</code></strong> を設定します。`,
+      v6AnycastExplain: (net64, firstHost, lastHost, isFirst) =>
+        `サブネット <code>${net64}/64</code> では <code>${net64}</code>（オール 0 IID）がサブネットルータ・エニーキャストとして予約されています。そのため有効ユニキャストホスト範囲は <code>${firstHost}</code> 〜 <code>${lastHost}</code> となり、${isFirst ? "最初の" : "最後の"}有効ホストは <strong><code>${isFirst ? firstHost : lastHost}</code></strong> です。`,
+      v6LoopbackExplain: (v4Loop, v6Loop) =>
+        `IPv4 の <code>${v4Loop}/32</code> と同様に、単一ホスト識別用の IPv6 ループバックインターフェース <code>${v6Loop}</code> には全 128 ビットを固定する <strong><code>/128</code></strong> を設定します。`,
+      v6P2p127Explain: (net127, pair0, pair1, nextPair0) =>
+        `RFC 6164 の <code>/127</code> ブロック <code>${net127}/127</code> には <strong><code>${pair0}</code></strong> と <strong><code>${pair1}</code></strong> の 2 アドレスのみが含まれます（<code>${nextPair0}</code> は次の /127 サブネットに属するため使用不可）。`,
+      v6DefaultRouteExplain: (backupNh, primaryAd, winAd) =>
+        `プライマリ経路の AD（<code>${primaryAd}</code>）より大きい管理距離 <strong><code>${winAd}</code></strong> を <code>ipv6 route ::/0 ${backupNh} ${winAd}</code> として末尾に指定することで、プライマリ障害時のみ有効化されるフローティング・スタティックルートになります。`,
+      v6HostRouteExplain: (targetHost, nextHop) =>
+        `特定の単一 IPv6 ホスト宛てスタティックルートはプレフィックス長 <strong><code>/128</code></strong> を指定します（<code>ipv6 route ${targetHost}/128 ${nextHop}</code>）。`,
+      v6UnicastExplain: (remoteNh, localIp) =>
+        `Cisco IOS ルータで IPv6 ルーティングを有効にするにはグローバルで <code>ipv6 unicast-routing</code> が必須です。静的ルートでは自身の IP（<code>${localIp}</code>）ではなく対向ルータのネクストホップ IP（<strong><code>${remoteNh}</code></strong>）を指定します。`,
+      v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ 宛先と一致 (/${prefix})${isWinner ? " <strong>★ 最長一致プレフィックス (最適経路)</strong>" : ""}`,
+      v6LpmMissLine: (label, routeStr, destIp) =>
+        `${label}: <code>${routeStr}</code> ➔ 宛先 ${destIp} に一致しません (除外)`,
+      v6LpmDefaultLine: (label, routeStr, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ デフォルトルート (/0)${isWinner ? " <strong>★ より具体的な一致がないため選択</strong>" : " (より長いプレフィックスが存在するため非選択)"}`,
+      v6LpmWinner: (optLetter, routeStr, isDefault) =>
+        isDefault
+          ? `正解は <strong>[${optLetter}] <code>${routeStr}</code></strong> です。より長いプレフィックスの一致がないため、デフォルトルート <code>::/0</code> が選択されます。`
+          : `正解は <strong>[${optLetter}] <code>${routeStr}</code></strong> です。宛先 IPv6 に一致する経路の中でプレフィックス長が最長（LPM）のため選択されます。`,
+      v6AddrClassifyExplain: (addr, typeLabel, ruleDetail) =>
+        `アドレス <code>${addr}</code> は <strong>${typeLabel}</strong> に分類されます。${ruleDetail}`,
+      v6AddrClassifyRules: {
+        GUA: "先頭が 2000::/3（最初の16進数が 2 または 3）であり、インターネット上で一意にルーティング可能です。",
+        ULA: "FC00::/7（実運用では FD00::/8）に属し、組織内の複数サブネット間通信に使用され、インターネットではルーティングされません。",
+        LLA: "FE80::/10 に属し、単一リンク（L2 セグメント）内でのみ有効で、ルータを越えて転送されません。",
+        MCAST_NODES: "FF02::1 は同一リンク上のすべての IPv6 ノード宛てマルチキャストアドレスです。",
+        MCAST_ROUTERS: "FF02::2 は同一リンク上のすべての IPv6 ルータ宛てマルチキャストアドレスです。",
+        MCAST_SOLICITED: "FF02::1:FF00:0/104 は近隣探索（NDP）および重複アドレス検出（DAD）で使われる要請ノード・マルチキャストです。",
+        LOOPBACK: "::1/128 は IPv6 における自ホスト宛てループバックアドレス（IPv4 の 127.0.0.1 相当）です。"
+      },
+      v6ScopeCliExplain: (scopeGoal, winCmd) => {
+        const notes = {
+          ULA_SVI: "組織内部の複数サブネット間でルーティングし、インターネットに公開しない場合は ULA（<code>FC00::/7</code> / <code>FD00::/8</code>）を使用します（FE80:: はリンクを越えられません）。",
+          GUA_WAN: "インターネット上で経路制御するにはグローバルユニキャストアドレス（<code>2000::/3</code>）が必要です。",
+          ANYCAST_DNS: "IPv6 エニーキャストには専用プレフィックスが存在せず、マルチキャスト (<code>FF00::/8</code>) やリンクローカル (<code>FE80::/10</code>) ではなくグローバルユニキャスト空間 (<code>2000::/3</code> の <code>/128</code>) から割り当てます。"
+        };
+        return `正解は <strong><code>${winCmd}</code></strong> です。${notes[scopeGoal] || notes.ULA_SVI}`;
+      }
+    }
+  },
+
+  en: {
+    appBadge: "IPv4 & IPv6 Practice Lab v3.1.0",
+    disclaimerNote: "All IPv4 and IPv6 exercises in this tool are algorithmically synthesized for educational practice and contain zero actual certification exam items.",
+    categories: {
+      ALL: "Dual-Stack All Mixed (IPv4 + IPv6 Comprehensive - Recommended)",
+      IPV6_ALL: "🌐 IPv6 All Categories Mixed (13-17)",
+      IPV4_ALL: "🔷 IPv4 All Categories Mixed (1-12)",
+      IPV6_COMPRESS: "13. [IPv6] Address Compression & IOS Config",
+      IPV6_EUI64: "14. [IPv6] Modified EUI-64 & Dynamic Interface CLI",
+      IPV6_SUBNET_LAB: "15. [IPv6] Prefix Subnetting (/48-/64), /127 & Anycast",
+      IPV6_STATIC_ROUTE: "16. [IPv6] Static, Default, Floating Routes & LPM",
+      IPV6_ADDR_TYPES: "17. [IPv6] Address Types & Scope CLI (GUA/ULA/LLA)"
+    },
+    placeholders: {
+      ipv6: "e.g. 2001:db8::500:a:400f:583b",
+      ipv6Cidr: "e.g. 2001:db8:0:400::1/54"
+    },
+    ipv6CheatTitle: "📖 IPv6 Quick Reference: Prefixes, EUI-64, RFC 5952 & Routing CLI",
+    ipv6CheatHeadCols: [
+      "Prefix / Topic",
+      "Address Range / Scope",
+      "Core Rule",
+      "IOS CLI / Example"
+    ],
+    ipv6CheatRows: [
+      [
+        "Global Unicast (GUA)",
+        "2000::/3",
+        "Publicly routable across the global Internet (2000:: to 3FFF::)",
+        "ipv6 address 2001:db8:1::1/64"
+      ],
+      [
+        "Unique Local (ULA)",
+        "FC00::/7 (FD00::/8)",
+        "Routable across internal enterprise subnets; not routable on the public Internet (RFC 4193)",
+        "ipv6 address fd00:10:1::1/64"
+      ],
+      [
+        "Link-Local (LLA)",
+        "FE80::/10",
+        "Valid only on a single Layer-2 link; never forwarded across routers",
+        "ipv6 address fe80::1 link-local"
+      ],
+      [
+        "Multicast (All Nodes/Routers)",
+        "FF00::/8 (FF02::1, ::2)",
+        "FF02::1 = All nodes on link; FF02::2 = All routers on link",
+        "ping ff02::1 / ping ff02::2"
+      ],
+      [
+        "Loopback / Unspecified",
+        "::1/128  |  ::/128",
+        "::1 is the host loopback address; :: is the unspecified address (like 0.0.0.0)",
+        "ipv6 address ::1/128"
+      ],
+      [
+        "Subnet-Router Anycast (/64)",
+        "<prefix>::/64 (all-0s IID)",
+        "An all-zeros Interface ID is reserved for the subnet router and must not be assigned to hosts",
+        "ipv6 address 2001:db8:1::1/64 anycast"
+      ],
+      [
+        "P2P Link (/127 RFC 6164)",
+        "...:0/127 & ...:1/127",
+        "Two-address point-to-point router link preventing Neighbor Cache exhaustion attacks",
+        "ipv6 address 2001:db8:ffff::1/127"
+      ],
+      [
+        "Modified EUI-64",
+        "MAC ➔ FFFE + 7th-Bit Flip",
+        "Insert FFFE in the middle of the 48-bit MAC and XOR the first byte with 0x02 (flip U/L bit)",
+        "ipv6 address 2001:db8:1::/64 eui-64"
+      ]
+    ],
+    ipv6CheatTip: `💡 <strong>Key IPv6 Rules &amp; CLI Essentials:</strong><br>` +
+      `1. <strong>RFC 5952 Compression</strong>: Omit <strong>leading 0s ONLY</strong> per hextet (never drop trailing 0s; keep a single <code>0</code> for an all-zero group), and use <code>::</code> <strong>once</strong> for the longest run of ≥ 2 consecutive all-zero hextets (leftmost wins ties).<br>` +
+      `2. <strong>Modified EUI-64</strong>: Split the 48-bit MAC in half, insert <code>FF:FE</code> in the middle, and XOR the first byte with <code>0x02</code> (invert the 7th bit from the left).<br>` +
+      `3. <strong>IPv6 Routing CLI</strong>: Enable forwarding globally with <code>ipv6 unicast-routing</code>; configure default routes via <code>ipv6 route ::/0 &lt;next-hop&gt;</code>; forwarding follows <strong>Longest Prefix Match (/128 &gt; /64 &gt; ::/0)</strong>.`,
+    stepLabels: {
+      v6FullAddr: "1. Expanded Full IPv6 Address:",
+      v6LeadZero: "2. Omit Leading Zeros:",
+      v6ZeroCollapse: "3. Collapse Longest Zero Run (RFC 5952):",
+      v6MacSplit: "1. Split MAC & Insert FF:FE:",
+      v6BitFlip: "2. Invert 7th Bit (U/L Bit):",
+      v6FinalAddr: "3. Final IPv6 Address:",
+      v6CliCompare: "Cisco IOS CLI Verification:",
+      v6SubnetBorrow: "1. Borrowed Bits Calculation:",
+      v6HextetStep: "2. Target Hextet & Increment:",
+      v6SubnetTarget: "3. Target Subnet & First Usable IP:",
+      v6RouteRule: "1. IPv6 Routing Rule:",
+      v6RouteCheck: "2. Route Entry Evaluation:",
+      v6ScopeRule: "Address Scope Rule:"
+    },
+    questions: {
+      V6_COMPRESS_INPUT: (fullAddr, hasPrefix, prefixLen) =>
+        `Compress the full IPv6 address <span class="highlight-ip">${fullAddr}${hasPrefix ? `/${prefixLen}` : ""}</span> into its shortest canonical <strong>RFC 5952</strong> format${hasPrefix ? ` (include <code>/${prefixLen}</code>)` : ""}:`,
+      V6_COMPRESS_CLI: (fullAddr, iface) =>
+        `An engineer must configure <span class="highlight-ip">${fullAddr}</span> on interface <code>${iface}</code> using valid compressed RFC 5952 notation. Which Cisco IOS command is correct?`,
+      V6_EUI64_TEXT: (prefix64, cliExhibitHtml) =>
+        `Configure prefix <span class="highlight-ip">${prefix64}</span> with <strong>Modified EUI-64</strong> on the router interface shown below. Enter the resulting IPv6 address (with <code>/64</code> or bare IP):<br>${cliExhibitHtml}`,
+      V6_EUI64_MCQ: (prefix64, cliExhibitHtml) =>
+        `Which IPv6 address is generated when configuring prefix <span class="highlight-ip">${prefix64}</span> with <strong>Modified EUI-64</strong> on the interface shown below?<br>${cliExhibitHtml}`,
+      V6_DYN_CLI: (modeType, prefix64, iface) => {
+        const prompts = {
+          EUI64: `Which Cisco IOS command configures interface <code>${iface}</code> with static prefix <span class="highlight-ip">${prefix64}</span> and derives the interface ID from the MAC address using <strong>Modified EUI-64</strong>?`,
+          SLAAC: `Which Cisco IOS command configures router interface <code>${iface}</code> as a client to obtain an IPv6 address statelessly via Router Advertisements (<strong>SLAAC</strong>)?`,
+          DHCP: `Which Cisco IOS command configures router interface <code>${iface}</code> as a stateful <strong>DHCPv6</strong> client to obtain an IPv6 address from a DHCPv6 server?`
+        };
+        return prompts[modeType] || prompts.EUI64;
+      },
+      V6_SITE_SUBNET_TEXT: (baseNet, baseP, numSites, nthStr, iface) =>
+        `[Design Lab] Subdivide <span class="highlight-ip">${baseNet}/${baseP}</span> to support at least <strong>${numSites}</strong> sites while maximizing host space per subnet. Using the <strong>${nthStr}</strong> subnet (counting from #1 zero subnet), enter the <strong>first usable IPv6 host address</strong> (avoiding <code>::0</code> Subnet-Router Anycast) with prefix (IP/CIDR) for <code>${iface}</code>:`,
+      V6_ANYCAST_BOUNDS_TEXT: (net64, isFirst) =>
+        `On subnet <span class="highlight-ip">${net64}/64</span> (Subnet-Router Anycast <code>::0</code> must NOT be assigned to a host), enter the <strong>${isFirst ? "first usable unicast host IPv6 address" : "last usable unicast host IPv6 address"}</strong> (<code>/64</code> optional):`,
+      V6_LOOPBACK_PREFIX_MCQ: (v4Loop, v6Loop) =>
+        `When migrating loopback interface <span class="highlight-ip">${v4Loop}/32</span> to IPv6 address <span class="highlight-ip">${v6Loop}</span>, which prefix length must be configured?`,
+      V6_P2P_127_MCQ: (net127, ispIp, iface) =>
+        `You are configuring an RFC 6164 <code>/127</code> point-to-point uplink from block <span class="highlight-ip">${net127}/127</span>. The ISP side uses <span class="highlight-ip">${ispIp}</span>. Which command configures R1's <code>${iface}</code>?`,
+      V6_STATIC_DEFAULT_MCQ: (cliExhibitHtml, backupNh, primaryAd) =>
+        `Which command configures a <strong>floating static IPv6 default route</strong> via <span class="highlight-ip">${backupNh}</span> that takes over only if the primary default route (AD <strong>${primaryAd}</strong>) fails?<br>${cliExhibitHtml}`,
+      V6_STATIC_HOST_MCQ: (cliExhibitHtml, targetHost, rtrName) =>
+        `Which command configures a specific <strong>static host route</strong> on <code>${rtrName}</code> to reach <span class="highlight-ip">${targetHost}</span> via the next-hop shown below?<br>${cliExhibitHtml}`,
+      V6_UNICAST_ROUTING_MCQ: (cliExhibitHtml, destNet, rtrLocal, rtrRemote) =>
+        `Which complete <code>${rtrLocal}</code> configuration enables IPv6 packet forwarding and routes <span class="highlight-ip">${destNet}</span> via neighbor <code>${rtrRemote}</code>?<br>${cliExhibitHtml}`,
+      V6_LPM_MCQ: (destIp, cliTableHtml) =>
+        `Refer to the <code>show ipv6 route</code> output below. Which route is selected for destination <span class="highlight-ip">${destIp}</span>?<br>${cliTableHtml}`,
+      V6_ADDR_CLASSIFY_MCQ: (sampleAddr) =>
+        `Which IPv6 address type and scope describes <span class="highlight-ip">${sampleAddr}</span>?`,
+      V6_SCOPE_CLI_MCQ: (scopeGoal, ifaceName) => {
+        const goals = {
+          ULA_SVI: `Configure interface <code>${ifaceName}</code> with an address that is routable across internal VLANs and subnets, yet blocked from routing onto the public Internet. Which Cisco IOS command is correct?`,
+          GUA_WAN: `Configure WAN interface <code>${ifaceName}</code> with a publicly routable Global Unicast Address (GUA). Which Cisco IOS command is correct?`,
+          ANYCAST_DNS: `Configure interface <code>${ifaceName}</code> on distributed DNS servers to share the same IPv6 anycast address across locations. Which Cisco IOS command is correct?`
+        };
+        return goals[scopeGoal] || goals.ULA_SVI;
+      }
+    },
+    v6McqOptions: {
+      addrTypes: {
+        GUA: "Global Unicast Address (GUA: 2000::/3 - Internet-routable)",
+        ULA: "Unique Local Address (ULA: FC00::/7 / FD00::/8 - Internal multi-subnet, non-Internet)",
+        LLA: "Link-Local Address (LLA: FE80::/10 - Single link only, non-routable)",
+        MCAST_NODES: "Link-Local All-Nodes Multicast (FF02::1)",
+        MCAST_ROUTERS: "Link-Local All-Routers Multicast (FF02::2)",
+        MCAST_SOLICITED: "Solicited-Node Multicast (FF02::1:FF00:0/104)",
+        LOOPBACK: "IPv6 Loopback Address (::1/128)"
+      }
+    },
+    explanations: {
+      v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
+        `Remove <strong>leading zeros only</strong> from each 16-bit hextet of <code>${fullAddr}</code> (keep trailing zeros, and retain one <code>0</code> for an all-zero hextet) ➔ <code>${leadZeroTrimmed}</code>`,
+      v6CollapseStep: (compressed, zeroRunCount) =>
+        zeroRunCount >= 2
+          ? `Collapse the longest run of <code>${zeroRunCount}</code> consecutive all-zero hextets into <code>::</code> (allowed once per address) ➔ <strong><code>${compressed}</code></strong>`
+          : `No run of 2 or more consecutive zero hextets exists, so <code>::</code> is not used (a single <code>0</code> stays as <code>0</code>) ➔ <strong><code>${compressed}</code></strong>`,
+      v6CompressCliTrap: (winCmd, hasPrefix) =>
+        `The correct command is <strong><code>${winCmd}</code></strong>. ${hasPrefix ? "Cisco IOS requires the prefix length (/CIDR), and " : ""}RFC 5952 removes only leading zeros and uses <code>::</code> once for the longest zero run (dropping trailing zeros or using <code>::</code> twice is invalid).`,
+      v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
+        `Split MAC <code>${ciscoMac}</code> into <code>${left24}</code> and <code>${right24}</code>, then insert <code>FFFE</code> in the middle ➔ pre-flip IID: <code>${rawIid}</code>`,
+      v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
+        `Flip the 7th bit (U/L bit, XOR <code>0x02</code>) of first byte <code>0x${b0Hex}</code> (<code>${b0BinBefore}</code>) ➔ <code>${b0BinAfter}</code> (<code>0x${b0FlippedHex}</code>)`,
+      v6DynCliExplain: (modeType, prefix64, winCmd) => {
+        const details = {
+          EUI64: `Appending <code>eui-64</code> to prefix <code>${prefix64}</code> automatically generates the lower 64 bits from the interface MAC address.`,
+          SLAAC: `<code>ipv6 address autoconfig</code> enables stateless address autoconfiguration (SLAAC) on a router interface using received Router Advertisements.`,
+          DHCP: `<code>ipv6 address dhcp</code> configures the interface as a stateful DHCPv6 client to obtain an address from a DHCPv6 server.`
+        };
+        return `The correct command is <strong><code>${winCmd}</code></strong>. ${details[modeType] || details.EUI64}`;
+      },
+      v6SiteBorrowStep: (numSites, s, twoPowS, baseP, newP) =>
+        `To accommodate at least ${numSites} sites, 2^S ≥ ${numSites} requires <strong>S = ${s} bits</strong> (2^${s} = ${twoPowS} subnets). New prefix: /${baseP} + ${s} = <strong>/${newP}</strong>.`,
+      v6SiteHextetStep: (hextetIdx, nibMaskBits, hexStep) =>
+        `Within boundary hextet #${hextetIdx} (effective subnet mask bits in hextet: ${nibMaskBits}), the subnet increment step is <strong><code>0x${hexStep}</code></strong>.`,
+      v6SiteTargetStep: (nthStr, targetNet, newP, firstUsable) =>
+        `The ${nthStr} subnet is <code>${targetNet}/${newP}</code>. Avoid the reserved <code>::0</code> Subnet-Router Anycast address and assign the first usable host IP: <strong><code>${firstUsable}/${newP}</code></strong>.`,
+      v6AnycastExplain: (net64, firstHost, lastHost, isFirst) =>
+        `On <code>${net64}/64</code>, <code>${net64}</code> (all-0s IID) is reserved as the Subnet-Router Anycast address. Valid unicast hosts span <code>${firstHost}</code> to <code>${lastHost}</code>, so the ${isFirst ? "first" : "last"} usable host is <strong><code>${isFirst ? firstHost : lastHost}</code></strong>.`,
+      v6LoopbackExplain: (v4Loop, v6Loop) =>
+        `Just like IPv4 <code>${v4Loop}/32</code>, an IPv6 loopback interface <code>${v6Loop}</code> identifying a single host uses a <strong><code>/128</code></strong> prefix length.`,
+      v6P2p127Explain: (net127, pair0, pair1, nextPair0) =>
+        `An RFC 6164 <code>/127</code> block <code>${net127}/127</code> contains only two addresses: <strong><code>${pair0}</code></strong> and <strong><code>${pair1}</code></strong> (<code>${nextPair0}</code> belongs to the next /127 block).`,
+      v6DefaultRouteExplain: (backupNh, primaryAd, winAd) =>
+        `Setting Administrative Distance <strong><code>${winAd}</code></strong> (higher than primary AD <code>${primaryAd}</code>) in <code>ipv6 route ::/0 ${backupNh} ${winAd}</code> creates a floating static default route used only when the primary route disappears.`,
+      v6HostRouteExplain: (targetHost, nextHop) =>
+        `A static route targeting a single IPv6 host requires a <strong><code>/128</code></strong> prefix: <code>ipv6 route ${targetHost}/128 ${nextHop}</code>.`,
+      v6UnicastExplain: (remoteNh, localIp) =>
+        `<code>ipv6 unicast-routing</code> is mandatory globally to enable IPv6 packet forwarding on Cisco IOS routers, and the static route must point to the neighbor's next-hop IP (<strong><code>${remoteNh}</code></strong>), not the local interface IP (<code>${localIp}</code>).`,
+      v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ Matches destination (/${prefix})${isWinner ? " <strong>★ Longest Prefix Match (Winner)</strong>" : ""}`,
+      v6LpmMissLine: (label, routeStr, destIp) =>
+        `${label}: <code>${routeStr}</code> ➔ Does not cover ${destIp} (no match)`,
+      v6LpmDefaultLine: (label, routeStr, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ Default route (/0)${isWinner ? " <strong>★ Selected (no more-specific match)</strong>" : " (skipped due to longer match)"}`,
+      v6LpmWinner: (optLetter, routeStr, isDefault) =>
+        isDefault
+          ? `The answer is <strong>[${optLetter}] <code>${routeStr}</code></strong>. No more-specific route matches, so the default route <code>::/0</code> is selected.`
+          : `The answer is <strong>[${optLetter}] <code>${routeStr}</code></strong>. It has the longest matching prefix among all matching routes (LPM).`,
+      v6AddrClassifyExplain: (addr, typeLabel, ruleDetail) =>
+        `Address <code>${addr}</code> is classified as <strong>${typeLabel}</strong>. ${ruleDetail}`,
+      v6AddrClassifyRules: {
+        GUA: "It falls within 2000::/3 (starts with hex 2 or 3) and is globally routable on the Internet.",
+        ULA: "It falls within FC00::/7 (FD00::/8 in practice), intended for internal multi-subnet routing and blocked from the public Internet.",
+        LLA: "It falls within FE80::/10, scoped strictly to a single L2 link and never forwarded by routers.",
+        MCAST_NODES: "FF02::1 targets all IPv6-enabled nodes on the local link.",
+        MCAST_ROUTERS: "FF02::2 targets all IPv6 routers on the local link.",
+        MCAST_SOLICITED: "FF02::1:FF00:0/104 is the Solicited-Node multicast range used by NDP and DAD.",
+        LOOPBACK: "::1/128 is the IPv6 loopback address (equivalent to IPv4 127.0.0.1)."
+      },
+      v6ScopeCliExplain: (scopeGoal, winCmd) => {
+        const notes = {
+          ULA_SVI: "Internal multi-subnet routing without Internet exposure uses a ULA prefix (<code>FC00::/7</code> / <code>FD00::/8</code>); Link-Local (FE80::) cannot cross routers.",
+          GUA_WAN: "Global Internet reachability requires a Global Unicast Address from <code>2000::/3</code>.",
+          ANYCAST_DNS: "IPv6 anycast has no separate reserved prefix block and is allocated from the Global Unicast (<code>2000::/3</code>) <code>/128</code> address space — not multicast (<code>FF00::/8</code>) or link-local (<code>FE80::/10</code>)."
+        };
+        return `The correct command is <strong><code>${winCmd}</code></strong>. ${notes[scopeGoal] || notes.ULA_SVI}`;
+      }
+    }
+  },
+
+  zh: {
+    appBadge: "IPv4 / IPv6 实战练习 v3.1.0",
+    disclaimerNote: "本工具中的 IPv4 与 IPv6 练习题均由算法实时合成，仅供网络原理与 CLI 学习训练，不包含任何真实认证考试原题。",
+    categories: {
+      ALL: "双栈全类型混合 (IPv4 + IPv6 综合训练・推荐)",
+      IPV6_ALL: "🌐 IPv6 全分类混合 (13-17)",
+      IPV4_ALL: "🔷 IPv4 全分类混合 (1-12)",
+      IPV6_COMPRESS: "13. [IPv6] RFC 5952 地址压缩与 IOS 配置",
+      IPV6_EUI64: "14. [IPv6] Modified EUI-64 与动态接口 CLI",
+      IPV6_SUBNET_LAB: "15. [IPv6] 前缀划分子网 (/48-/64)、/127 与任播",
+      IPV6_STATIC_ROUTE: "16. [IPv6] 静态/默认/浮动路由与最长前缀匹配 (LPM)",
+      IPV6_ADDR_TYPES: "17. [IPv6] 地址类型与作用域 CLI (GUA / ULA / LLA)"
+    },
+    placeholders: {
+      ipv6: "例如: 2001:db8::500:a:400f:583b",
+      ipv6Cidr: "例如: 2001:db8:0:400::1/54"
+    },
+    ipv6CheatTitle: "📖 IPv6 速查表：前缀分类、EUI-64、RFC 5952 压缩与路由 CLI",
+    ipv6CheatHeadCols: [
+      "前缀 / 主题",
+      "地址范围 / 作用域",
+      "核心规则",
+      "IOS CLI / 示例"
+    ],
+    ipv6CheatRows: [
+      [
+        "全球单播地址 (GUA)",
+        "2000::/3",
+        "可在公共互联网上路由的公网地址 (2000:: 〜 3FFF::)",
+        "ipv6 address 2001:db8:1::1/64"
+      ],
+      [
+        "唯一本地地址 (ULA)",
+        "FC00::/7 (FD00::/8)",
+        "可在组织内部跨子网路由，但禁止在公共互联网上路由 (RFC 4193)",
+        "ipv6 address fd00:10:1::1/64"
+      ],
+      [
+        "链路本地地址 (LLA)",
+        "FE80::/10",
+        "仅在单个二层链路内有效，路由器不会跨链路转发",
+        "ipv6 address fe80::1 link-local"
+      ],
+      [
+        "组播 (全节点 / 全路由器)",
+        "FF00::/8 (FF02::1, ::2)",
+        "FF02::1 ＝ 链路上所有节点；FF02::2 ＝ 链路上所有路由器",
+        "ping ff02::1 / ping ff02::2"
+      ],
+      [
+        "环回 / 未指定地址",
+        "::1/128  |  ::/128",
+        "::1 为本机环回测试地址；:: 为未指定地址 (相当于 0.0.0.0)",
+        "ipv6 address ::1/128"
+      ],
+      [
+        "子网路由器任播 (/64)",
+        "<prefix>::/64 (全 0 IID)",
+        "接口 ID 全 0 保留给子网路由器任播，禁止分配给普通主机",
+        "ipv6 address 2001:db8:1::1/64 anycast"
+      ],
+      [
+        "点到点链路 (/127 RFC 6164)",
+        "...:0/127 & ...:1/127",
+        "仅含 2 个地址的路由器互联链路，可防止邻居表耗尽攻击",
+        "ipv6 address 2001:db8:ffff::1/127"
+      ],
+      [
+        "Modified EUI-64",
+        "MAC ➔ 插入 FFFE + 第 7 位取反",
+        "在 48 位 MAC 中间插入 FFFE，并将首字节与 0x02 异或 (反转 U/L 位)",
+        "ipv6 address 2001:db8:1::/64 eui-64"
+      ]
+    ],
+    ipv6CheatTip: `💡 <strong>IPv6 核心规则与 CLI 备忘：</strong><br>` +
+      `1. <strong>RFC 5952 压缩规范</strong>：每个十六位段（Hextet）<strong>仅省略前导 0</strong>（绝不删除末尾 0；全 0 段保留一个 <code>0</code>），对连续 ≥ 2 个全 0 段的最长区间<strong>仅使用一次</strong> <code>::</code>（长度相同时优先压缩左侧）。<br>` +
+      `2. <strong>Modified EUI-64 推算</strong>：将 48 位 MAC 从中间拆开插入 <code>FF:FE</code>，再将首字节与 <code>0x02</code> 异或（从左数第 7 位取反）。<br>` +
+      `3. <strong>IPv6 路由 CLI</strong>：全局必须开启 <code>ipv6 unicast-routing</code>；默认路由为 <code>ipv6 route ::/0 &lt;next-hop&gt;</code>；转发严格遵循<strong>最长前缀匹配 (/128 &gt; /64 &gt; ::/0)</strong>。`,
+    stepLabels: {
+      v6FullAddr: "1. 完整展开的 IPv6 地址:",
+      v6LeadZero: "2. 省略每段前导零:",
+      v6ZeroCollapse: "3. 压缩最长连续零段 (RFC 5952):",
+      v6MacSplit: "1. 拆分 MAC 并插入 FF:FE:",
+      v6BitFlip: "2. 第 7 位 (U/L 位) 取反:",
+      v6FinalAddr: "3. 最终 IPv6 地址:",
+      v6CliCompare: "Cisco IOS CLI 配置校验:",
+      v6SubnetBorrow: "1. 借用比特数计算:",
+      v6HextetStep: "2. 目标十六位段与步长:",
+      v6SubnetTarget: "3. 目标子网与首个可用地址:",
+      v6RouteRule: "1. IPv6 路由转发原则:",
+      v6RouteCheck: "2. 候选路由条目评估:",
+      v6ScopeRule: "地址作用域判定:"
+    },
+    questions: {
+      V6_COMPRESS_INPUT: (fullAddr, hasPrefix, prefixLen) =>
+        `请将完整 IPv6 地址 <span class="highlight-ip">${fullAddr}${hasPrefix ? `/${prefixLen}` : ""}</span> 按照 <strong>RFC 5952 标准</strong>压缩为最短规范形式${hasPrefix ? `（请一并输入前缀长度 <code>/${prefixLen}</code>）` : ""}：`,
+      V6_COMPRESS_CLI: (fullAddr, iface) =>
+        `网络工程师需要在接口 <code>${iface}</code> 上以符合 RFC 5952 的最短压缩格式配置 <span class="highlight-ip">${fullAddr}</span>。以下哪条 Cisco IOS 命令正确有效？`,
+      V6_EUI64_TEXT: (prefix64, cliExhibitHtml) =>
+        `请在下方所示路由器接口上使用 <strong>Modified EUI-64</strong> 配置前缀 <span class="highlight-ip">${prefix64}</span>，并输入生成的 IPv6 地址（可带 <code>/64</code> 或仅填地址）：<br>${cliExhibitHtml}`,
+      V6_EUI64_MCQ: (prefix64, cliExhibitHtml) =>
+        `在下方所示接口上使用 <strong>Modified EUI-64</strong> 配置前缀 <span class="highlight-ip">${prefix64}</span> 后，生成的 IPv6 地址是哪一个？<br>${cliExhibitHtml}`,
+      V6_DYN_CLI: (modeType, prefix64, iface) => {
+        const prompts = {
+          EUI64: `以下哪条 Cisco IOS 命令可为接口 <code>${iface}</code> 配置静态前缀 <span class="highlight-ip">${prefix64}</span>，并通过 MAC 地址按 <strong>Modified EUI-64</strong> 自动生成接口 ID？`,
+          SLAAC: `以下哪条 Cisco IOS 命令可让路由器接口 <code>${iface}</code> 接收上游 RA（路由器通告），通过无状态地址自动配置（<strong>SLAAC</strong>）获取 IPv6 地址？`,
+          DHCP: `以下哪条 Cisco IOS 命令可将路由器接口 <code>${iface}</code> 配置为有状态 <strong>DHCPv6</strong> 客户端，从 DHCPv6 服务器获取 IPv6 地址？`
+        };
+        return prompts[modeType] || prompts.EUI64;
+      },
+      V6_SITE_SUBNET_TEXT: (baseNet, baseP, numSites, nthStr, iface) =>
+        `【设计练习】将地址块 <span class="highlight-ip">${baseNet}/${baseP}</span> 划分为至少 <strong>${numSites}</strong> 个站点子网，同时使每个子网的主机空间最大化。请使用<strong>${nthStr}</strong>子网（从 #1 全零子网开始计数），输入为接口 <code>${iface}</code> 分配的<strong>首个可用 IPv6 主机地址</strong>（避开 <code>::0</code> 子网路由器任播），格式为 IP/CIDR：`,
+      V6_ANYCAST_BOUNDS_TEXT: (net64, isFirst) =>
+        `在子网 <span class="highlight-ip">${net64}/64</span> 中（子网路由器任播地址 <code>::0</code> 不得分配给主机），请输入该子网的<strong>${isFirst ? "第一个可用单播主机 IPv6 地址" : "最后一个可用单播主机 IPv6 地址"}</strong>（<code>/64</code> 可选）：`,
+      V6_LOOPBACK_PREFIX_MCQ: (v4Loop, v6Loop) =>
+        `将 IPv4 环回接口 <span class="highlight-ip">${v4Loop}/32</span> 迁移至 IPv6 地址 <span class="highlight-ip">${v6Loop}</span> 时，必须配置哪个前缀长度？`,
+      V6_P2P_127_MCQ: (net127, ispIp, iface) =>
+        `正在使用地址块 <span class="highlight-ip">${net127}/127</span> 配置符合 RFC 6164 的 /127 点到点上行链路。ISP 对端使用 <span class="highlight-ip">${ispIp}</span>，R1 的接口 <code>${iface}</code> 应配置哪条命令？`,
+      V6_STATIC_DEFAULT_MCQ: (cliExhibitHtml, backupNh, primaryAd) =>
+        `在以下拓扑中，哪条命令可以配置经由 <span class="highlight-ip">${backupNh}</span> 的<strong>浮动静态 IPv6 默认路由</strong>，使其仅在主默认路由（管理距离 AD <strong>${primaryAd}</strong>）失效时接管流量？<br>${cliExhibitHtml}`,
+      V6_STATIC_HOST_MCQ: (cliExhibitHtml, targetHost, rtrName) =>
+        `以下哪条命令可以在路由器 <code>${rtrName}</code> 上配置一条精确到达目标主机 <span class="highlight-ip">${targetHost}</span>（经由图中所示下一跳）的<strong>主机静态路由</strong>？<br>${cliExhibitHtml}`,
+      V6_UNICAST_ROUTING_MCQ: (cliExhibitHtml, destNet, rtrLocal, rtrRemote) =>
+        `以下哪组完整的 <code>${rtrLocal}</code> 配置能够开启 IPv6 数据包转发，并经由邻居 <code>${rtrRemote}</code> 路由至目标网络 <span class="highlight-ip">${destNet}</span>？<br>${cliExhibitHtml}`,
+      V6_LPM_MCQ: (destIp, cliTableHtml) =>
+        `请查看下方 <code>show ipv6 route</code> 输出。路由器转发目标地址 <span class="highlight-ip">${destIp}</span> 的数据包时将选择哪条路由？<br>${cliTableHtml}`,
+      V6_ADDR_CLASSIFY_MCQ: (sampleAddr) =>
+        `关于 IPv6 地址 <span class="highlight-ip">${sampleAddr}</span> 的类型与作用域，以下哪项描述正确？`,
+      V6_SCOPE_CLI_MCQ: (scopeGoal, ifaceName) => {
+        const goals = {
+          ULA_SVI: `需要为内部接口 <code>${ifaceName}</code> 配置一个可在组织内部多子网间路由、但禁止在公共互联网上路由的地址。哪条 Cisco IOS 命令正确？`,
+          GUA_WAN: `需要为广域网接口 <code>${ifaceName}</code> 配置可在公共互联网上路由的全球单播地址（GUA）。哪条 Cisco IOS 命令正确？`,
+          ANYCAST_DNS: `需要在分布式多台 DNS 服务器的接口 <code>${ifaceName}</code> 上配置共享同一 IPv6 任播地址的参数。哪条 Cisco IOS 命令正确？`
+        };
+        return goals[scopeGoal] || goals.ULA_SVI;
+      }
+    },
+    v6McqOptions: {
+      addrTypes: {
+        GUA: "全球单播地址 (GUA: 2000::/3 - 可在互联网路由)",
+        ULA: "唯一本地地址 (ULA: FC00::/7 / FD00::/8 - 仅限内部跨子网路由，不入公网)",
+        LLA: "链路本地地址 (LLA: FE80::/10 - 仅限单条链路，路由器不转发)",
+        MCAST_NODES: "链路本地全节点组播 (FF02::1)",
+        MCAST_ROUTERS: "链路本地全路由器组播 (FF02::2)",
+        MCAST_SOLICITED: "被请求节点组播 (Solicited-Node: FF02::1:FF00:0/104)",
+        LOOPBACK: "IPv6 环回地址 (::1/128)"
+      }
+    },
+    explanations: {
+      v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
+        `去除 <code>${fullAddr}</code> 中每个 16 位段的<strong>前导 0</strong>（保留末尾 0；全 0 段保留一个 <code>0</code>）➔ <code>${leadZeroTrimmed}</code>`,
+      v6CollapseStep: (compressed, zeroRunCount) =>
+        zeroRunCount >= 2
+          ? `将最长的连续 <code>${zeroRunCount}</code> 个全 0 段压缩为 <code>::</code>（整个地址中最多使用一次 <code>::</code>）➔ <strong><code>${compressed}</code></strong>`
+          : `不存在 2 个及以上连续全 0 段，因此不使用 <code>::</code>（单个 <code>0</code> 保持原样）➔ <strong><code>${compressed}</code></strong>`,
+      v6CompressCliTrap: (winCmd, hasPrefix) =>
+        `正确命令为 <strong><code>${winCmd}</code></strong>。${hasPrefix ? "Cisco IOS 需要携带前缀长度（/CIDR），并" : ""}依据 RFC 5952 仅省略前导零且只在最长连续零段使用一次 <code>::</code>（误删末尾零或重复使用 <code>::</code> 均无效）。`,
+      v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
+        `将 MAC <code>${ciscoMac}</code> 拆分为 <code>${left24}</code> 和 <code>${right24}</code>，中间插入 <code>FFFE</code> ➔ 取反前 IID: <code>${rawIid}</code>`,
+      v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
+        `将首字节 <code>0x${b0Hex}</code>（二进制 <code>${b0BinBefore}</code>）从左数第 7 位（U/L 位，与 <code>0x02</code> 异或）取反 ➔ <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
+      v6DynCliExplain: (modeType, prefix64, winCmd) => {
+        const details = {
+          EUI64: `在前缀 <code>${prefix64}</code> 后添加 <code>eui-64</code> 关键字，即可基于接口 MAC 地址自动生成低 64 位接口 ID。`,
+          SLAAC: `<code>ipv6 address autoconfig</code> 让路由器接口根据收到的 RA 报文执行无状态地址自动配置（SLAAC）。`,
+          DHCP: `<code>ipv6 address dhcp</code> 将接口启用为有状态 DHCPv6 客户端以向 DHCPv6 服务器请求地址。`
+        };
+        return `正确命令为 <strong><code>${winCmd}</code></strong>。${details[modeType] || details.EUI64}`;
+      },
+      v6SiteBorrowStep: (numSites, s, twoPowS, baseP, newP) =>
+        `为容纳至少 ${numSites} 个站点，由 2^S ≥ ${numSites} 得借用位数 <strong>S ＝ ${s} 位</strong>（2^${s} ＝ ${twoPowS} 个子网）。新前缀长度为 /${baseP} ＋ ${s} ＝ <strong>/${newP}</strong>。`,
+      v6SiteHextetStep: (hextetIdx, nibMaskBits, hexStep) =>
+        `在发生子网划分的第 ${hextetIdx} 个十六位段内（该段子网掩码位数为 ${nibMaskBits} 位），子网步长为 <strong><code>0x${hexStep}</code></strong>。`,
+      v6SiteTargetStep: (nthStr, targetNet, newP, firstUsable) =>
+        `${nthStr}子网为 <code>${targetNet}/${newP}</code>。避开保留的 <code>::0</code> 子网路由器任播地址，首个可用主机地址为 <strong><code>${firstUsable}/${newP}</code></strong>。`,
+      v6AnycastExplain: (net64, firstHost, lastHost, isFirst) =>
+        `在子网 <code>${net64}/64</code> 中，<code>${net64}</code>（全 0 接口 ID）为子网路由器任播保留地址。可用单播主机范围为 <code>${firstHost}</code> 〜 <code>${lastHost}</code>，因此${isFirst ? "第一个" : "最后一个"}可用主机地址为 <strong><code>${isFirst ? firstHost : lastHost}</code></strong>。`,
+      v6LoopbackExplain: (v4Loop, v6Loop) =>
+        `与 IPv4 的 <code>${v4Loop}/32</code> 相同，用于标识单个主机的 IPv6 环回接口 <code>${v6Loop}</code> 应配置 <strong><code>/128</code></strong> 前缀长度。`,
+      v6P2p127Explain: (net127, pair0, pair1, nextPair0) =>
+        `RFC 6164 规定的 <code>/127</code> 网段 <code>${net127}/127</code> 仅包含两个可用地址：<strong><code>${pair0}</code></strong> 和 <strong><code>${pair1}</code></strong>（<code>${nextPair0}</code> 属于下一个 /127 网段）。`,
+      v6DefaultRouteExplain: (backupNh, primaryAd, winAd) =>
+        `在 <code>ipv6 route ::/0 ${backupNh} ${winAd}</code> 末尾指定大于主路由 AD（<code>${primaryAd}</code>）的管理距离 <strong><code>${winAd}</code></strong>，即可构成仅在主路由失效时生效的浮动静态默认路由。`,
+      v6HostRouteExplain: (targetHost, nextHop) =>
+        `指向单个 IPv6 主机的精确静态路由必须使用 <strong><code>/128</code></strong> 前缀：<code>ipv6 route ${targetHost}/128 ${nextHop}</code>。`,
+      v6UnicastExplain: (remoteNh, localIp) =>
+        `Cisco IOS 路由器必须在全局模式下执行 <code>ipv6 unicast-routing</code> 才能转发 IPv6 流量，且静态路由应指向对端邻居下一跳（<strong><code>${remoteNh}</code></strong>），而非本端接口 IP（<code>${localIp}</code>）。`,
+      v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ 匹配目标地址 (/${prefix})${isWinner ? " <strong>★ 最长前缀匹配 (优选路由)</strong>" : ""}`,
+      v6LpmMissLine: (label, routeStr, destIp) =>
+        `${label}: <code>${routeStr}</code> ➔ 不包含目标地址 ${destIp} (不匹配)`,
+      v6LpmDefaultLine: (label, routeStr, isWinner) =>
+        `${label}: <code>${routeStr}</code> ➔ 默认路由 (/0)${isWinner ? " <strong>★ 无更具体匹配，选中默认路由</strong>" : " (存在更长前缀匹配，未选中)"}`,
+      v6LpmWinner: (optLetter, routeStr, isDefault) =>
+        isDefault
+          ? `正确答案为 <strong>[${optLetter}] <code>${routeStr}</code></strong>。由于没有更具体的路由匹配，路由器选择默认路由 <code>::/0</code>。`
+          : `正确答案为 <strong>[${optLetter}] <code>${routeStr}</code></strong>。在所有匹配的路由中，该路由前缀最长（LPM），因此优先被选中。`,
+      v6AddrClassifyExplain: (addr, typeLabel, ruleDetail) =>
+        `地址 <code>${addr}</code> 属于 <strong>${typeLabel}</strong>。${ruleDetail}`,
+      v6AddrClassifyRules: {
+        GUA: "该地址属于 2000::/3（首个十六进制数字为 2 或 3），可在全球互联网上路由。",
+        ULA: "该地址属于 FC00::/7（实际常用 FD00::/8），用于组织内部跨子网通信，禁止在公网路由。",
+        LLA: "该地址属于 FE80::/10，仅在单条二层链路内有效，不会被路由器跨网段转发。",
+        MCAST_NODES: "FF02::1 代表本地链路上所有启用 IPv6 的节点。",
+        MCAST_ROUTERS: "FF02::2 代表本地链路上所有 IPv6 路由器。",
+        MCAST_SOLICITED: "FF02::1:FF00:0/104 是用于邻居发现（NDP）和重复地址检测（DAD）的被请求节点组播范围。",
+        LOOPBACK: "::1/128 是 IPv6 的本机环回地址（对应 IPv4 的 127.0.0.1）。"
+      },
+      v6ScopeCliExplain: (scopeGoal, winCmd) => {
+        const notes = {
+          ULA_SVI: "内部多子网互通且不暴露于互联网时应使用 ULA（<code>FC00::/7</code> / <code>FD00::/8</code>），而链路本地地址（FE80::）无法跨路由器转发。",
+          GUA_WAN: "公共互联网可达性需要配置 <code>2000::/3</code> 范围内的全球单播地址（GUA）。",
+          ANYCAST_DNS: "IPv6 任播没有单独的专用地址块，而是从全球单播地址空间（<code>2000::/3</code> 的 <code>/128</code>）中分配，不能使用组播（<code>FF00::/8</code>）或链路本地（<code>FE80::/10</code>）。"
+        };
+        return `正确命令为 <strong><code>${winCmd}</code></strong>。${notes[scopeGoal] || notes.ULA_SVI}`;
+      }
+    }
+  }
+};
+
+
+Object.keys(IPV6_I18N_PATCH).forEach(langKey => {
+  const base = I18N[langKey];
+  const patch = IPV6_I18N_PATCH[langKey];
+  base.appBadge = patch.appBadge;
+  base.disclaimerNote = patch.disclaimerNote;
+  base.ipv6CheatTitle = patch.ipv6CheatTitle;
+  base.ipv6CheatHeadCols = patch.ipv6CheatHeadCols;
+  base.ipv6CheatRows = patch.ipv6CheatRows;
+  base.ipv6CheatTip = patch.ipv6CheatTip;
+  Object.assign(base.placeholders, patch.placeholders);
+  Object.assign(base.stepLabels, patch.stepLabels);
+  Object.assign(base.questions, patch.questions);
+  Object.assign(base.explanations, patch.explanations);
+  base.v6McqOptions = patch.v6McqOptions;
+
+  // Rebuild categories with Dual-Stack + IPv6/IPv4 group filters first, then 1-12 and 13-17
+  const orig = base.categories;
+  const pc = patch.categories;
+  base.categories = {
+    ALL: pc.ALL,
+    IPV6_ALL: pc.IPV6_ALL,
+    IPV4_ALL: pc.IPV4_ALL,
+    EXAM_HARD: orig.EXAM_HARD,
+    CORE_DRILL: orig.CORE_DRILL,
+    NET_ID: orig.NET_ID,
+    BROADCAST: orig.BROADCAST,
+    HOST_BOUNDS: orig.HOST_BOUNDS,
+    MASK_CONVERT: orig.MASK_CONVERT,
+    VALID_HOSTS: orig.VALID_HOSTS,
+    SAME_SUBNET: orig.SAME_SUBNET,
+    LPM_ROUTING: orig.LPM_ROUTING,
+    SIM_SUBNET_LAB: orig.SIM_SUBNET_LAB,
+    VLSM_DESIGN: orig.VLSM_DESIGN,
+    WILDCARD_ACL: orig.WILDCARD_ACL,
+    ROUTE_SUMMARY: orig.ROUTE_SUMMARY,
+    IP_TROUBLESHOOT: orig.IP_TROUBLESHOOT,
+    IPV6_COMPRESS: pc.IPV6_COMPRESS,
+    IPV6_EUI64: pc.IPV6_EUI64,
+    IPV6_SUBNET_LAB: pc.IPV6_SUBNET_LAB,
+    IPV6_STATIC_ROUTE: pc.IPV6_STATIC_ROUTE,
+    IPV6_ADDR_TYPES: pc.IPV6_ADDR_TYPES
+  };
+});
+
+/**
+ * IPv4 & IPv6 Bitwise Subnetting and Routing Calculation Core
  */
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1639,6 +2370,880 @@ class SubnetUtils {
 }
 
 /**
+ * IPv6 Algorithmic Utilities (RFC 4291 Parsing, RFC 5952 Compression, EUI-64, 128-Bit Masking)
+ */
+class IPv6Utils {
+  static parse(str) {
+    if (typeof str !== 'string') return null;
+    const s = str.trim().toLowerCase();
+    if (!s || s.includes('%') || s.includes('.')) return null;
+
+    const dcParts = s.split('::');
+    if (dcParts.length > 2) return null;
+
+    let left = [];
+    let right = [];
+
+    if (dcParts.length === 2) {
+      if (dcParts[0].length > 0) {
+        if (dcParts[0].startsWith(':') || dcParts[0].endsWith(':')) return null;
+        left = dcParts[0].split(':');
+      }
+      if (dcParts[1].length > 0) {
+        if (dcParts[1].startsWith(':') || dcParts[1].endsWith(':')) return null;
+        right = dcParts[1].split(':');
+      }
+      if (left.length + right.length >= 8) return null;
+    } else {
+      left = s.split(':');
+      if (left.length !== 8) return null;
+    }
+
+    const parseHextet = (h) => {
+      if (!/^[0-9a-f]{1,4}$/.test(h)) return null;
+      return parseInt(h, 16);
+    };
+
+    const leftVals = [];
+    for (let i = 0; i < left.length; i++) {
+      const v = parseHextet(left[i]);
+      if (v === null) return null;
+      leftVals.push(v);
+    }
+
+    const rightVals = [];
+    for (let i = 0; i < right.length; i++) {
+      const v = parseHextet(right[i]);
+      if (v === null) return null;
+      rightVals.push(v);
+    }
+
+    if (dcParts.length === 2) {
+      const zeros = 8 - leftVals.length - rightVals.length;
+      const mid = new Array(zeros).fill(0);
+      return leftVals.concat(mid, rightVals);
+    }
+    return leftVals;
+  }
+
+  static formatFull(hextets) {
+    return hextets.map(h => (h & 0xFFFF).toString(16).padStart(4, '0')).join(':');
+  }
+
+  static formatLeadTrimmed(hextets) {
+    return hextets.map(h => (h & 0xFFFF).toString(16)).join(':');
+  }
+
+  // RFC 5952 Canonical Compression
+  static compress(hextets) {
+    let bestStart = -1;
+    let bestLen = 0;
+    let curStart = -1;
+    let curLen = 0;
+
+    for (let i = 0; i < 8; i++) {
+      if (hextets[i] === 0) {
+        if (curStart === -1) curStart = i;
+        curLen++;
+        if (curLen > bestLen) {
+          bestLen = curLen;
+          bestStart = curStart;
+        }
+      } else {
+        curStart = -1;
+        curLen = 0;
+      }
+    }
+
+    // RFC 5952 forbids collapsing a single 16-bit 0 field
+    if (bestLen < 2) {
+      return this.formatLeadTrimmed(hextets);
+    }
+
+    const leftPart = hextets.slice(0, bestStart).map(h => h.toString(16)).join(':');
+    const rightPart = hextets.slice(bestStart + bestLen).map(h => h.toString(16)).join(':');
+    return `${leftPart}::${rightPart}`;
+  }
+
+  static applyPrefixMask(hextets, prefixLen) {
+    const out = new Array(8).fill(0);
+    let rem = Math.max(0, Math.min(128, prefixLen));
+    for (let i = 0; i < 8; i++) {
+      if (rem >= 16) {
+        out[i] = hextets[i] & 0xFFFF;
+        rem -= 16;
+      } else if (rem > 0) {
+        const mask16 = (~0 << (16 - rem)) & 0xFFFF;
+        out[i] = hextets[i] & mask16;
+        rem = 0;
+      } else {
+        out[i] = 0;
+      }
+    }
+    return out;
+  }
+
+  static equal(hA, hB) {
+    if (!hA || !hB || hA.length !== 8 || hB.length !== 8) return false;
+    for (let i = 0; i < 8; i++) {
+      if (hA[i] !== hB[i]) return false;
+    }
+    return true;
+  }
+
+  static inPrefix(destHextets, netHextets, prefixLen) {
+    return this.equal(
+      this.applyPrefixMask(destHextets, prefixLen),
+      this.applyPrefixMask(netHextets, prefixLen)
+    );
+  }
+
+  static hex2(b) {
+    return (b & 0xFF).toString(16).padStart(2, '0');
+  }
+
+  static byteToBin(b) {
+    return (b & 0xFF).toString(2).padStart(8, '0');
+  }
+
+  // Modified EUI-64: Insert FF:FE in middle and invert 7th bit (U/L bit)
+  static macToEui64(macBytes) {
+    const [b0, b1, b2, b3, b4, b5] = macBytes;
+    const b0Flipped = (b0 ^ 0x02) & 0xFF;
+    const iid = [
+      ((b0Flipped << 8) | b1) & 0xFFFF,
+      ((b2 << 8) | 0xFF) & 0xFFFF,
+      ((0xFE << 8) | b3) & 0xFFFF,
+      ((b4 << 8) | b5) & 0xFFFF
+    ];
+    const ciscoMac = `${this.hex2(b0)}${this.hex2(b1)}.${this.hex2(b2)}${this.hex2(b3)}.${this.hex2(b4)}${this.hex2(b5)}`;
+    const colonMac = macBytes.map(b => this.hex2(b)).join(':');
+    return {
+      iid,
+      ciscoMac,
+      colonMac,
+      left24: `${this.hex2(b0)}:${this.hex2(b1)}:${this.hex2(b2)}`,
+      right24: `${this.hex2(b3)}:${this.hex2(b4)}:${this.hex2(b5)}`,
+      b0Hex: this.hex2(b0),
+      b0FlippedHex: this.hex2(b0Flipped),
+      b0BinBefore: this.byteToBin(b0),
+      b0BinAfter: this.byteToBin(b0Flipped),
+      rawIidStr: `${this.hex2(b0)}${this.hex2(b1)}:${this.hex2(b2)}ff:fe${this.hex2(b3)}:${this.hex2(b4)}${this.hex2(b5)}`
+    };
+  }
+}
+
+function buildIpv6CompressQuestion(q) {
+  const hextet0 = 0x2001;
+  const hextet1 = pick([0x0db8, 0x0eb8, 0x0ac1, 0x0f12]);
+  const trailingOpts = [0x0500, 0x0700, 0x2200, 0x0a00, 0x0300, 0x5800, 0x1050];
+  const smallOpts = [0x0001, 0x0003, 0x000a, 0x002c, 0x007b, 0x0331, 0x572b];
+
+  const layout = Math.random();
+  let fullHextets;
+  if (layout < 0.45) {
+    fullHextets = [
+      hextet0, hextet1, 0, 0,
+      pick(trailingOpts), pick(smallOpts), pick([0x400f, 0x2200, 0x1050]), randInt(0x1001, 0x7fff)
+    ];
+    q.zeroRunCount = 2;
+  } else if (layout < 0.80) {
+    fullHextets = [
+      hextet0, hextet1, pick([0x00c1, 0x001a, 0x0040]), pick([0x2200, 0x0700, 0x0500]),
+      pick([0x0001, 0x000a]), 0, 0, pick(smallOpts)
+    ];
+    q.zeroRunCount = 2;
+  } else {
+    fullHextets = [
+      hextet0, hextet1, 0, pick([0x0700, 0x2200, 0x0500]),
+      0, 0, 0, pick([0x400f, 0x0331, 0x000a])
+    ];
+    q.zeroRunCount = 3;
+  }
+
+  q.fullHextets = fullHextets;
+  q.fullAddr = IPv6Utils.formatFull(fullHextets);
+  q.leadTrimmed = IPv6Utils.formatLeadTrimmed(fullHextets);
+  q.compressed = IPv6Utils.compress(fullHextets);
+
+  if (Math.random() < 0.55) {
+    q.v6Mode = 'COMPRESS_INPUT';
+    q.type = 'TEXT';
+    q.placeholderKey = 'ipv6';
+    q.ipv6MatchMode = 'STRICT_RFC5952';
+    q.hasPrefix = Math.random() < 0.45;
+    q.prefixLen = 64;
+    q.answer = q.hasPrefix ? `${q.compressed}/64` : q.compressed;
+    q.answerDisplay = q.answer;
+    q.acceptAnswers = [q.answer];
+  } else {
+    q.v6Mode = 'COMPRESS_CLI_MCQ';
+    q.type = 'MCQ';
+    q.optionsProse = false;
+    q.iface = pick(['GigabitEthernet0/0', 'Serial0/0/0', 'GigabitEthernet1/1']);
+
+    const winCmd = `ipv6 address ${q.compressed}/64`;
+
+    // Pitfall 1: Double "::" syntax error
+    const trap1 = `ipv6 address ${q.compressed.replace('2001:', '2001::')}/64`;
+
+    // Pitfall 2: Drop trailing zeros instead of leading zeros (0700 -> 7, 2200 -> 22, 400f -> 4f)
+    const wrongTrailingStr = q.compressed
+      .split(':')
+      .map(seg => {
+        if (!seg) return '';
+        if (seg.endsWith('00')) return seg.slice(0, -2) || '0';
+        if (seg.endsWith('0') && seg.length > 1) return seg.slice(0, -1);
+        if (seg === '400f') return '4f';
+        return seg;
+      })
+      .join(':');
+    let trap2 = (wrongTrailingStr !== q.compressed)
+      ? `ipv6 address ${wrongTrailingStr}/64`
+      : `ipv6 address ${q.compressed.replace('2001:', '21:')}/64`;
+
+    // Pitfall 3: Incomplete compression (keeps :0:: or full uncollapsed zeroes)
+    let trap3Str = q.compressed.includes('::') ? q.compressed.replace('::', ':0::') : q.fullAddr;
+    let trap3 = `ipv6 address ${trap3Str}/64`;
+
+    // Guarantee all 4 commands are strictly distinct
+    const seen = new Set([winCmd, trap1]);
+    if (seen.has(trap2)) trap2 = `ipv6 address 21:${q.compressed.slice(5)}/64`;
+    seen.add(trap2);
+    if (seen.has(trap3)) trap3 = `ip address ${q.compressed}/64`;
+
+    const rawOpts = [
+      { isWin: true, text: winCmd },
+      { isWin: false, text: trap1 },
+      { isWin: false, text: trap2 },
+      { isWin: false, text: trap3 }
+    ];
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = shuffle(rawOpts).map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  }
+}
+
+function buildIpv6Eui64Question(q) {
+  const net3 = pick([0x0001, 0x1009, 0x6aa9, 0x1968, 0x0112, 0xfcf3, 0x0024]);
+  const net2 = pick([0x0db8, 0x0db8, 0x0db8, 0x0ac1]);
+  const prefixHextets = [0x2001, net2, randInt(1, 0x99) * 0x10 + randInt(1, 15), net3, 0, 0, 0, 0];
+  const prefixBase = IPv6Utils.compress(prefixHextets);
+  const prefix64 = `${prefixBase}/64`;
+
+  const b0 = pick([0x50, 0xca, 0x00, 0x10, 0xac, 0xc4, 0x0c, 0x52, 0x38, 0xd4]);
+  const b1 = pick([0x00, 0x01, 0x19, 0xa0, 0x2b, 0x54]);
+  const b2 = pick([0x00, 0xa6, 0xbe, 0xab, 0x42, 0x7c]);
+  const b3 = pick([0x04, 0xa4, 0x67, 0xcc, 0x0f, 0x39]);
+  const b4 = pick([0x00, 0x01, 0x12, 0x00]);
+  const b5 = pick([0x01, 0x07, 0x1a, 0x22, 0x09, 0x4b]);
+
+  const eui = IPv6Utils.macToEui64([b0, b1, b2, b3, b4, b5]);
+  const finalHextets = prefixHextets.slice(0, 4).concat(eui.iid);
+  const finalIpv6 = IPv6Utils.compress(finalHextets);
+
+  q.prefixHextets = prefixHextets;
+  q.prefixBase = prefixBase;
+  q.prefix64 = prefix64;
+  q.eui = eui;
+  q.finalHextets = finalHextets;
+  q.finalIpv6 = finalIpv6;
+  q.iface = pick(['GigabitEthernet0/0', 'FastEthernet0/1', 'GigabitEthernet0/1']);
+
+  const roll = Math.random();
+  if (roll < 0.38) {
+    q.v6Mode = 'EUI64_TEXT';
+    q.type = 'TEXT';
+    q.placeholderKey = 'ipv6Cidr';
+    q.ipv6MatchMode = 'SEMANTIC_IPV6';
+    q.expectedHextets = finalHextets;
+    q.expectedPrefix = 64;
+    q.allowOmitPrefix = true;
+    q.answer = `${finalIpv6}/64`;
+    q.answerDisplay = `${finalIpv6}/64`;
+  } else if (roll < 0.70) {
+    q.v6Mode = 'EUI64_MCQ';
+    q.type = 'MCQ';
+    q.optionsProse = false;
+
+    const noFlipHextets = prefixHextets.slice(0, 4).concat([
+      ((b0 << 8) | b1) & 0xFFFF, eui.iid[1], eui.iid[2], eui.iid[3]
+    ]);
+    const ffffHextets = prefixHextets.slice(0, 4).concat([
+      eui.iid[0], ((b2 << 8) | 0xFF) & 0xFFFF, ((0xFF << 8) | b3) & 0xFFFF, eui.iid[3]
+    ]);
+    const feffHextets = prefixHextets.slice(0, 4).concat([
+      eui.iid[0], ((b2 << 8) | 0xFE) & 0xFFFF, ((0xFF << 8) | b3) & 0xFFFF, eui.iid[3]
+    ]);
+
+    const rawOpts = [
+      { isWin: true, text: `${finalIpv6}/64` },
+      { isWin: false, text: `${IPv6Utils.compress(noFlipHextets)}/64` },
+      { isWin: false, text: `${IPv6Utils.compress(ffffHextets)}/64` },
+      { isWin: false, text: `${IPv6Utils.compress(feffHextets)}/64` }
+    ];
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = shuffle(rawOpts).map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winText = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  } else {
+    q.v6Mode = 'DYN_INTF_CLI';
+    q.type = 'MCQ';
+    q.optionsProse = false;
+    q.dynModeType = pick(['EUI64', 'SLAAC', 'DHCP']);
+
+    let rawOpts;
+    if (q.dynModeType === 'EUI64') {
+      rawOpts = [
+        { isWin: true, text: `ipv6 address ${prefix64} eui-64` },
+        { isWin: false, text: `ipv6 address autoconfig ${prefix64}` },
+        { isWin: false, text: `ipv6 address dhcp` },
+        { isWin: false, text: `ipv6 address ${prefixBase}::2/64 link-local` }
+      ];
+    } else if (q.dynModeType === 'SLAAC') {
+      rawOpts = [
+        { isWin: true, text: `ipv6 address autoconfig` },
+        { isWin: false, text: `ipv6 address autoconfig ${prefix64}` },
+        { isWin: false, text: `ipv6 address dhcp` },
+        { isWin: false, text: `ipv6 address fe80::/10` }
+      ];
+    } else {
+      rawOpts = [
+        { isWin: true, text: `ipv6 address dhcp` },
+        { isWin: false, text: `ipv6 address autoconfig` },
+        { isWin: false, text: `ipv6 address ${prefix64} eui-64` },
+        { isWin: false, text: `ip address dhcp` }
+      ];
+    }
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = shuffle(rawOpts).map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  }
+}
+
+function buildIpv6SubnetLabQuestion(q) {
+  const roll = Math.random();
+  if (roll < 0.48) {
+    q.v6Mode = 'SITE_SUBNET_TEXT';
+    q.type = 'TEXT';
+    q.placeholderKey = 'ipv6Cidr';
+    q.ipv6MatchMode = 'SEMANTIC_IPV6';
+    q.allowOmitPrefix = false;
+
+    const preset = pick([
+      { baseP: 48, s: 4, sites: 16 },
+      { baseP: 50, s: 4, sites: 16 },
+      { baseP: 52, s: 4, sites: 16 },
+      { baseP: 56, s: 6, sites: 64 },
+      { baseP: 48, s: 3, sites: 8 },
+      { baseP: 52, s: 3, sites: 6 },
+      { baseP: 60, s: 4, sites: 16 }
+    ]);
+    const baseP = preset.baseP;
+    const s = preset.s;
+    const newP = baseP + s;
+    const twoPowS = Math.pow(2, s);
+    const numSites = Math.random() < 0.7 ? preset.sites : randInt(Math.pow(2, s - 1) + 1, preset.sites);
+    const nth = randInt(2, Math.min(4, twoPowS));
+
+    const h2 = randInt(1, 0xff);
+    const baseStep4th = 1 << (64 - baseP);
+    const maxBaseSlot = baseP === 48 ? 0 : Math.floor((0xFFFF + 1) / baseStep4th) - 1;
+    const h3Base = baseP === 48 ? 0 : randInt(0, Math.min(2, maxBaseSlot)) * baseStep4th;
+
+    const baseHextets = [0x2001, 0x0db8, h2, h3Base, 0, 0, 0, 0];
+    const step4th = 1 << (64 - newP);
+    const targetH3 = h3Base + (nth - 1) * step4th;
+    const targetNetHextets = [0x2001, 0x0db8, h2, targetH3, 0, 0, 0, 0];
+    const firstUsableHextets = [0x2001, 0x0db8, h2, targetH3, 0, 0, 0, 1];
+
+    q.baseNet = IPv6Utils.compress(baseHextets);
+    q.baseP = baseP;
+    q.s = s;
+    q.twoPowS = twoPowS;
+    q.newP = newP;
+    q.numSites = numSites;
+    q.nth = nth;
+    q.iface = pick(['Sw101 e0/0', 'R1 Gi0/0', 'Sw102 e0/0', 'R2 Gi0/1']);
+    q.hexStepStr = `0x${step4th.toString(16).padStart(4, '0')}`;
+    q.targetNet = IPv6Utils.compress(targetNetHextets);
+    q.firstUsable = IPv6Utils.compress(firstUsableHextets);
+    q.expectedHextets = firstUsableHextets;
+    q.expectedPrefix = newP;
+    q.answer = `${q.firstUsable}/${newP}`;
+    q.answerDisplay = `${q.firstUsable}/${newP}`;
+  } else if (roll < 0.75) {
+    if (Math.random() < 0.52) {
+      q.v6Mode = 'ANYCAST_BOUNDS_TEXT';
+      q.type = 'TEXT';
+      q.placeholderKey = 'ipv6Cidr';
+      q.ipv6MatchMode = 'SEMANTIC_IPV6';
+      q.allowOmitPrefix = true;
+
+      const h1 = pick([0x0db8, 0x0ac1]);
+      const h2 = randInt(0x10, 0xff);
+      const h3 = randInt(1, 0x00ff);
+      const netHextets = [0x2001, h1, h2, h3, 0, 0, 0, 0];
+      const firstHextets = [0x2001, h1, h2, h3, 0, 0, 0, 1];
+      const lastHextets = [0x2001, h1, h2, h3, 0xffff, 0xffff, 0xffff, 0xffff];
+
+      q.isFirst = Math.random() < 0.5;
+      q.net64 = IPv6Utils.compress(netHextets);
+      q.firstHost = IPv6Utils.compress(firstHextets);
+      q.lastHost = IPv6Utils.compress(lastHextets);
+      q.expectedHextets = q.isFirst ? firstHextets : lastHextets;
+      q.expectedPrefix = 64;
+      q.answer = `${IPv6Utils.compress(q.expectedHextets)}/64`;
+      q.answerDisplay = q.answer;
+    } else {
+      q.v6Mode = 'LOOPBACK_PREFIX_MCQ';
+      q.type = 'MCQ';
+      q.optionsProse = false;
+
+      const o2 = randInt(10, 99);
+      const o3 = randInt(10, 99);
+      const o4 = randInt(1, 250);
+      q.v4Loop = `10.${o2}.${o3}.${o4}`;
+      const hexHi = ((10 << 8) | o2).toString(16);
+      const hexLo = ((o3 << 8) | o4).toString(16).padStart(4, '0');
+      q.v6Loop = `0:0:0:0:0:ffff:${hexHi}:${hexLo}`;
+
+      const rawOpts = shuffle([
+        { isWin: true, text: '/128' },
+        { isWin: false, text: '/64' },
+        { isWin: false, text: '/96' },
+        { isWin: false, text: '/124' }
+      ]);
+      const letters = ['A', 'B', 'C', 'D'];
+      q.v6Opts = rawOpts.map((o, idx) => {
+        if (o.isWin) q.answer = letters[idx];
+        return { letter: letters[idx], text: o.text };
+      });
+    }
+  } else {
+    q.v6Mode = 'P2P_127_MCQ';
+    q.type = 'MCQ';
+    q.optionsProse = false;
+
+    const evenLast = pick([0xfa00, 0xac00, 0x1020, 0x0010, 0x0204]);
+    const h2 = pick([0x0f1b, 0xfccb, 0x0a10]);
+    const h3 = pick([0xacce, 0xfced, 0x0020]);
+    const net127H = [0x2001, 0x0db8, h2, h3, 0xabcd, 0x0001, 0x0002, evenLast];
+    const p2p1H = [0x2001, 0x0db8, h2, h3, 0xabcd, 0x0001, 0x0002, evenLast + 1];
+    const nextBlock0H = [0x2001, 0x0db8, h2, h3, 0xabcd, 0x0001, 0x0002, evenLast + 2];
+    const nextBlock1H = [0x2001, 0x0db8, h2, h3, 0xabcd, 0x0001, 0x0002, evenLast + 3];
+
+    const ispUsesZero = Math.random() < 0.5;
+    q.net127 = IPv6Utils.compress(net127H);
+    q.pair0 = IPv6Utils.compress(net127H);
+    q.pair1 = IPv6Utils.compress(p2p1H);
+    q.nextPair0 = IPv6Utils.compress(nextBlock0H);
+    q.ispIp = ispUsesZero ? q.pair0 : q.pair1;
+    const rtrIp = ispUsesZero ? q.pair1 : q.pair0;
+    q.iface = pick(['GigabitEthernet0/1', 'GigabitEthernet0/0']);
+
+    const rawOpts = shuffle([
+      { isWin: true, text: `ipv6 address ${rtrIp}/127` },
+      { isWin: false, text: `ipv6 address ${q.nextPair0}/127` },
+      { isWin: false, text: `ipv6 address ${IPv6Utils.compress(nextBlock1H)}/127` },
+      { isWin: false, text: `ipv6 address ${rtrIp}/128 link-local` }
+    ]);
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = rawOpts.map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  }
+}
+
+function buildIpv6StaticRouteQuestion(q) {
+  q.type = 'MCQ';
+  q.optionsProse = false;
+  const roll = Math.random();
+
+  if (roll < 0.36) {
+    q.v6Mode = 'STATIC_DEFAULT_MCQ';
+    const primaryAd = pick([1, 2]);
+    const winAd = primaryAd === 1 ? pick([3, 5]) : pick([5, 10]);
+    const linkPrim = `2001:db8:1200:${randInt(1, 9)}::`;
+    const linkBack = `2001:db8:1200:${randInt(10, 19)}::`;
+    q.primaryNh = `${linkPrim}2`;
+    q.backupNh = `${linkBack}2`;
+    q.primaryAd = primaryAd;
+    q.winAd = winAd;
+
+    q.cliExhibitHtml = `<pre class="cli-exhibit"><span class="cli-muted">! R1 Connected Links &amp; Primary Default Route</span>\n` +
+      `interface Gi0/0 : ${linkPrim}1/64  <span class="cli-muted">(Primary ISP R2: ${q.primaryNh})</span>\n` +
+      `interface Gi0/1 : ${linkBack}1/64  <span class="cli-muted">(Backup  ISP R3: ${q.backupNh})</span>\n` +
+      `ipv6 route ::/0 ${q.primaryNh}${primaryAd > 1 ? ' ' + primaryAd : ''}   <span class="cli-muted">(Current AD = ${primaryAd})</span></pre>`;
+
+    const rawOpts = shuffle([
+      { isWin: true, text: `R1(config)# ipv6 route ::/0 ${q.backupNh} ${winAd}` },
+      { isWin: false, text: `R1(config)# ipv6 route ::/128 ${q.backupNh} ${winAd}` },
+      { isWin: false, text: `R1(config)# ipv6 route ::/0 ${q.backupNh} ${primaryAd}` },
+      { isWin: false, text: `R1(config-if)# ipv6 route ::/0 ${q.backupNh} ${winAd}` }
+    ]);
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = rawOpts.map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  } else if (roll < 0.68) {
+    q.v6Mode = 'STATIC_HOST_MCQ';
+    const linkHex = randInt(10, 50);
+    const linkSub = `2001:db8:${linkHex}::`;
+    const localIp = `${linkSub}1`;
+    const remoteIp = `${linkSub}2`;
+    const hostSuffix = pick([14, 25, 42]);
+    const targetNet = `2001:db8:${randInt(60, 99)}::`;
+    q.targetHost = `${targetNet}${hostSuffix}`;
+    q.nextHop = remoteIp;
+    q.rtrName = 'R1';
+
+    q.cliExhibitHtml = `<pre class="cli-exhibit"><span class="cli-muted">! Topology: R1 [Gi0/0] &lt;---&gt; [Gi0/0] R2 ---&gt; Server</span>\n` +
+      `R1 Gi0/0 : ${localIp}/64\n` +
+      `R2 Gi0/0 : <span class="cli-hl">${remoteIp}/64</span>\n` +
+      `Target Server on R2 Lo1 : <span class="cli-hl">${q.targetHost}/128</span></pre>`;
+
+    const rawOpts = shuffle([
+      { isWin: true, text: `R1(config)# ipv6 route ${q.targetHost}/128 ${remoteIp}` },
+      { isWin: false, text: `R1(config)# ipv6 route ${q.targetHost}/64 ${remoteIp}` },
+      { isWin: false, text: `R1(config-if)# ipv6 route ${q.targetHost}/128 ${remoteIp}` },
+      { isWin: false, text: `R1(config)# ipv6 route ${q.targetHost}/128 ${localIp}` }
+    ]);
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = rawOpts.map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  } else if (roll < 0.85) {
+    q.v6Mode = 'UNICAST_ROUTING_MCQ';
+    const lanNet = `2001:db8:${randInt(10, 19)}::1/64`;
+    const wanSub = `2001:db8:${randInt(20, 39)}::`;
+    q.rtrLocal = `${wanSub}1`;
+    q.rtrRemote = `${wanSub}2`;
+    q.destNet = `2001:db8:${randInt(40, 69)}::/64`;
+
+    q.cliExhibitHtml = `<pre class="cli-exhibit"><span class="cli-muted">! R1 connects LAN (${lanNet}) and WAN to R2 (${wanSub}0/64)</span>\n` +
+      `R1 Gi0/0 (LAN) : ${lanNet}\n` +
+      `R1 Gi0/1 (WAN) : ${q.rtrLocal}/64  ---&gt;  R2 Gi0/1 : <span class="cli-hl">${q.rtrRemote}/64</span>\n` +
+      `Remote Network behind R2 : <span class="cli-hl">${q.destNet}</span></pre>`;
+
+    const rawOpts = shuffle([
+      { isWin: true, text: `ipv6 unicast-routing\ninterface Gi0/1\n ipv6 address ${q.rtrLocal}/64\nipv6 route ${q.destNet} ${q.rtrRemote}` },
+      { isWin: false, text: `ipv6 cef\ninterface Gi0/1\n ipv6 address ${q.rtrLocal}/64\nipv6 route ${q.destNet} ${q.rtrRemote}` },
+      { isWin: false, text: `ipv6 unicast-routing\ninterface Gi0/1\n ipv6 address ${q.rtrLocal}/64\nipv6 route ${q.destNet} ${q.rtrLocal}` },
+      { isWin: false, text: `no ip routing\ninterface Gi0/1\n ipv6 address ${q.rtrLocal}/64\nip route ${q.destNet} ${q.rtrRemote}` }
+    ]);
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = rawOpts.map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text.replace(/\n/g, ' | ');
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  } else {
+    q.v6Mode = 'IPV6_LPM_MCQ';
+    const subA = randInt(0x10, 0x50);
+    const subB = randInt(0x10, 0x80);
+    const destHostId = randInt(2, 0x20);
+    const destH = [0x2001, 0x0db8, subA, subB, 0, 0, 0, destHostId];
+    const destIp = IPv6Utils.compress(destH);
+    q.destIp = destIp;
+    q.destHextets = destH;
+
+    const p48Net = IPv6Utils.compress(IPv6Utils.applyPrefixMask(destH, 48));
+    const p64Net = IPv6Utils.compress(IPv6Utils.applyPrefixMask(destH, 64));
+    const winIsHost128 = Math.random() < 0.5;
+    q.winIsDefault = false;
+
+    let rawEntries;
+    if (winIsHost128) {
+      rawEntries = [
+        { isWinner: true, isDefault: false, matches: true, prefix: 128, net: destIp, proto: 'O', adMetric: '[110/20]' },
+        { isWinner: false, isDefault: false, matches: true, prefix: 64, net: p64Net, proto: 'D', adMetric: '[90/2816]' },
+        { isWinner: false, isDefault: false, matches: true, prefix: 48, net: p48Net, proto: 'S', adMetric: '[1/0]' },
+        { isWinner: false, isDefault: true, matches: true, prefix: 0, net: '::', proto: 'S*', adMetric: '[1/0]' }
+      ];
+    } else {
+      const trapHostH = [0x2001, 0x0db8, subA, subB, 0, 0, 0, destHostId + 1];
+      const trapHost = IPv6Utils.compress(trapHostH);
+      rawEntries = [
+        { isWinner: true, isDefault: false, matches: true, prefix: 64, net: p64Net, proto: 'R', adMetric: '[120/2]' },
+        { isWinner: false, isDefault: false, matches: false, prefix: 128, net: trapHost, proto: 'S', adMetric: '[1/0]' },
+        { isWinner: false, isDefault: false, matches: true, prefix: 48, net: p48Net, proto: 'D', adMetric: '[90/2816]' },
+        { isWinner: false, isDefault: true, matches: true, prefix: 0, net: '::', proto: 'S*', adMetric: '[1/0]' }
+      ];
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    q.routes = shuffle(rawEntries).map((r, idx) => {
+      const letter = letters[idx];
+      const nh = `fe80::${idx + 1}`;
+      const iface = `Gi0/${idx}`;
+      const routeNetStr = `${r.net}/${r.prefix}`;
+      const tableLine = `${r.proto.padEnd(3, ' ')} ${routeNetStr} ${r.adMetric} via ${nh}, ${iface}`;
+      if (r.isWinner) {
+        q.answer = letter;
+        q.winRouteDisplay = `${r.proto} ${routeNetStr} ${r.adMetric} via ${nh}`;
+      }
+      return Object.assign({}, r, { letter, nh, iface, routeNetStr, tableLine });
+    });
+  }
+}
+
+function buildIpv6AddrTypesQuestion(q) {
+  q.type = 'MCQ';
+  if (Math.random() < 0.45) {
+    q.v6Mode = 'ADDR_CLASSIFY_MCQ';
+    q.optionsProse = true;
+
+    const pools = [
+      { key: 'GUA', sample: `2001:${pick(['db8', '701'])}:${randInt(10, 99).toString(16)}::1/64`, distractors: ['ULA', 'LLA', 'MCAST_SOLICITED'] },
+      { key: 'ULA', sample: `fd${randInt(10, 99).toString(16)}:${randInt(100, 999).toString(16)}::1/64`, distractors: ['GUA', 'LLA', 'LOOPBACK'] },
+      { key: 'LLA', sample: `fe80::${randInt(1, 99).toString(16)}:${randInt(1000, 9999).toString(16)}/10`, distractors: ['ULA', 'GUA', 'MCAST_NODES'] },
+      { key: 'MCAST_NODES', sample: pick(['ff02::1', 'ff02:0:0:0:0:0:0:1']), distractors: ['MCAST_ROUTERS', 'MCAST_SOLICITED', 'LLA'] },
+      { key: 'MCAST_ROUTERS', sample: 'ff02::2', distractors: ['MCAST_NODES', 'MCAST_SOLICITED', 'LOOPBACK'] },
+      { key: 'MCAST_SOLICITED', sample: `ff02::1:ff${randInt(10, 99).toString(16)}:${randInt(1000, 9999).toString(16)}/104`, distractors: ['MCAST_NODES', 'LLA', 'GUA'] },
+      { key: 'LOOPBACK', sample: '::1/128', distractors: ['LLA', 'ULA', 'MCAST_NODES'] }
+    ];
+
+    const chosen = pick(pools);
+    q.sampleAddr = chosen.sample;
+    q.addrTypeKey = chosen.key;
+
+    const rawKeys = shuffle([chosen.key].concat(chosen.distractors));
+    const letters = ['A', 'B', 'C', 'D'];
+    q.typeOrder = rawKeys;
+    q.answer = letters[rawKeys.indexOf(chosen.key)];
+  } else {
+    q.v6Mode = 'SCOPE_CLI_MCQ';
+    q.optionsProse = false;
+    q.scopeGoal = pick(['ULA_SVI', 'GUA_WAN', 'ANYCAST_DNS']);
+
+    const randHex2 = randInt(10, 99).toString(16);
+    const randHex3 = randInt(100, 999).toString(16);
+    let rawOpts;
+    if (q.scopeGoal === 'ULA_SVI') {
+      q.ifaceName = pick(['interface Vlan2000', 'interface Vlan100']);
+      rawOpts = [
+        { isWin: true, text: `ipv6 address fd${randHex2}::${randHex3}:2343/64` },
+        { isWin: false, text: `ipv6 address fe80:0000:aaaa::${randHex3}:2343/64` },
+        { isWin: false, text: `ipv6 address ff00:0000:aaaa::${randHex3}:2343/64` },
+        { isWin: false, text: `ipv6 address fc00:0000:aaaa::${randHex3}:2343/64` }
+      ];
+    } else if (q.scopeGoal === 'GUA_WAN') {
+      q.ifaceName = pick(['R2 GigabitEthernet0/0', 'R1 Serial0/0/0']);
+      rawOpts = [
+        { isWin: true, text: `ipv6 address 2001:db8:${randHex2}:45::4/64` },
+        { isWin: false, text: `ipv6 address fe80::260:3eff:fe11:${randHex3} link-local` },
+        { isWin: false, text: `ipv6 address fd00:${randHex2}:45::4/64` },
+        { isWin: false, text: `ipv6 address 2001::${randHex2}:1204b::4/64` }
+      ];
+    } else {
+      q.ifaceName = 'Distributed DNS Nodes';
+      rawOpts = [
+        { isWin: true, text: `2001:db8:0${randHex2}:${randHex3}::1/128` },
+        { isWin: false, text: `ff00:0${randHex2}:${randHex3}::1/12` },
+        { isWin: false, text: `fe80::${randHex2}:${randHex3}:1/10` },
+        { isWin: false, text: `ff02::1/128` }
+      ];
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    q.v6Opts = shuffle(rawOpts).map((o, idx) => {
+      if (o.isWin) {
+        q.answer = letters[idx];
+        q.winCmd = o.text;
+      }
+      return { letter: letters[idx], text: o.text };
+    });
+  }
+}
+
+function populateIpv6QuestionTexts(q, t) {
+  switch (q.category) {
+    case 'IPV6_COMPRESS':
+      q.badge = t.categories.IPV6_COMPRESS;
+      if (q.v6Mode === 'COMPRESS_INPUT') {
+        q.prompt = t.questions.V6_COMPRESS_INPUT(q.fullAddr, q.hasPrefix, q.prefixLen);
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6FullAddr}</span><code>${q.fullAddr}${q.hasPrefix ? '/' + q.prefixLen : ''}</code></div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6LeadZero}</span>${t.explanations.v6LeadZeroStep(q.fullAddr, q.leadTrimmed)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6ZeroCollapse}</span>${t.explanations.v6CollapseStep(q.answer, q.zeroRunCount)}</div>
+        `;
+      } else {
+        q.prompt = t.questions.V6_COMPRESS_CLI(q.fullAddr, q.iface);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6LeadZero}</span>${t.explanations.v6LeadZeroStep(q.fullAddr, q.leadTrimmed)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6CliCompare}</span>${t.explanations.v6CompressCliTrap(q.winCmd, true)}</div>
+        `;
+      }
+      break;
+
+    case 'IPV6_EUI64': {
+      q.badge = t.categories.IPV6_EUI64;
+      const euiExhibit = `<pre class="cli-exhibit">Router# show interface ${q.iface}\n  Hardware is Gigabit Ethernet, address is <span class="cli-hl">${q.eui.ciscoMac}</span> (bia ${q.eui.ciscoMac})</pre>`;
+      if (q.v6Mode === 'EUI64_TEXT') {
+        q.prompt = t.questions.V6_EUI64_TEXT(q.prefix64, euiExhibit);
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6MacSplit}</span>${t.explanations.v6EuiMacStep(q.eui.ciscoMac, q.eui.left24, q.eui.right24, q.eui.rawIidStr)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6BitFlip}</span>${t.explanations.v6EuiFlipStep(q.eui.b0Hex, q.eui.b0BinBefore, q.eui.b0BinAfter, q.eui.b0FlippedHex)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6FinalAddr}</span><code>${q.answerDisplay}</code></div>
+        `;
+      } else if (q.v6Mode === 'EUI64_MCQ') {
+        q.prompt = t.questions.V6_EUI64_MCQ(q.prefix64, euiExhibit);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winText}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6MacSplit}</span>${t.explanations.v6EuiMacStep(q.eui.ciscoMac, q.eui.left24, q.eui.right24, q.eui.rawIidStr)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6BitFlip}</span>${t.explanations.v6EuiFlipStep(q.eui.b0Hex, q.eui.b0BinBefore, q.eui.b0BinAfter, q.eui.b0FlippedHex)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6FinalAddr}</span><code>${q.winText}</code></div>
+        `;
+      } else {
+        q.prompt = t.questions.V6_DYN_CLI(q.dynModeType, q.prefix64, q.iface);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6CliCompare}</span>${t.explanations.v6DynCliExplain(q.dynModeType, q.prefix64, q.winCmd)}</div>
+        `;
+      }
+      break;
+    }
+
+    case 'IPV6_SUBNET_LAB':
+      q.badge = t.categories.IPV6_SUBNET_LAB;
+      if (q.v6Mode === 'SITE_SUBNET_TEXT') {
+        const nthStr = t.ordinal(q.nth);
+        q.prompt = t.questions.V6_SITE_SUBNET_TEXT(q.baseNet, q.baseP, q.numSites, nthStr, q.iface);
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6SubnetBorrow}</span>${t.explanations.v6SiteBorrowStep(q.numSites, q.s, q.twoPowS, q.baseP, q.newP)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6HextetStep}</span>${t.explanations.v6SiteHextetStep(4, q.newP - 48, q.hexStepStr.replace(/^0x/i, ''))}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6SubnetTarget}</span>${t.explanations.v6SiteTargetStep(nthStr, q.targetNet, q.newP, q.firstUsable)}</div>
+        `;
+      } else if (q.v6Mode === 'ANYCAST_BOUNDS_TEXT') {
+        q.prompt = t.questions.V6_ANYCAST_BOUNDS_TEXT(q.net64, q.isFirst);
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6SubnetTarget}</span>${t.explanations.v6AnycastExplain(q.net64, q.firstHost, q.lastHost, q.isFirst)}</div>
+        `;
+      } else if (q.v6Mode === 'LOOPBACK_PREFIX_MCQ') {
+        q.prompt = t.questions.V6_LOOPBACK_PREFIX_MCQ(q.v4Loop, q.v6Loop);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] /128`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6ScopeRule}</span>${t.explanations.v6LoopbackExplain(q.v4Loop, q.v6Loop)}</div>
+        `;
+      } else {
+        q.prompt = t.questions.V6_P2P_127_MCQ(q.net127, q.ispIp, q.iface);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6SubnetTarget}</span>${t.explanations.v6P2p127Explain(q.net127, q.pair0, q.pair1, q.nextPair0)}</div>
+        `;
+      }
+      break;
+
+    case 'IPV6_STATIC_ROUTE':
+      q.badge = t.categories.IPV6_STATIC_ROUTE;
+      if (q.v6Mode === 'STATIC_DEFAULT_MCQ') {
+        q.prompt = t.questions.V6_STATIC_DEFAULT_MCQ(q.cliExhibitHtml, q.backupNh, q.primaryAd);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6RouteRule}</span>${t.explanations.v6DefaultRouteExplain(q.backupNh, q.primaryAd, q.winAd)}</div>
+        `;
+      } else if (q.v6Mode === 'STATIC_HOST_MCQ') {
+        q.prompt = t.questions.V6_STATIC_HOST_MCQ(q.cliExhibitHtml, q.targetHost, q.rtrName);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6RouteRule}</span>${t.explanations.v6HostRouteExplain(q.targetHost, q.nextHop)}</div>
+        `;
+      } else if (q.v6Mode === 'UNICAST_ROUTING_MCQ') {
+        q.prompt = t.questions.V6_UNICAST_ROUTING_MCQ(q.cliExhibitHtml, q.destNet, q.rtrLocal, q.rtrRemote);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6RouteRule}</span>${t.explanations.v6UnicastExplain(q.rtrRemote, q.rtrLocal)}</div>
+        `;
+      } else {
+        const cliTable = `<pre class="cli-exhibit"><span class="cli-muted">Router# show ipv6 route</span>\n` +
+          q.routes.map(r => escapeHtml(r.tableLine)).join('\n') + `</pre>`;
+        q.prompt = t.questions.V6_LPM_MCQ(q.destIp, cliTable);
+        q.options = q.routes.map(r => ({ key: r.letter, text: `${r.proto} ${r.routeNetStr} ${r.adMetric} via ${r.nh} (${r.iface})` }));
+        q.answerDisplay = `[${q.answer}] ${q.winRouteDisplay}`;
+
+        const evalHtml = q.routes.map(r => {
+          const shortRoute = `${r.routeNetStr} (${r.proto} ${r.adMetric})`;
+          if (r.isDefault) {
+            return `<div class="eval-item ${r.isWinner ? 'win' : ''}">${t.explanations.v6LpmDefaultLine(r.letter, shortRoute, r.isWinner)}</div>`;
+          }
+          if (r.matches) {
+            return `<div class="eval-item ${r.isWinner ? 'win' : ''}">${t.explanations.v6LpmMatchLine(r.letter, shortRoute, r.prefix, r.isWinner)}</div>`;
+          }
+          return `<div class="eval-item miss">${t.explanations.v6LpmMissLine(r.letter, shortRoute, q.destIp)}</div>`;
+        }).join('');
+
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6RouteRule}</span>${t.explanations.lpmRuleText}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6RouteCheck}</span><div class="eval-list">${evalHtml}</div></div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6FinalAddr}</span>${t.explanations.v6LpmWinner(q.answer, q.winRouteDisplay, q.winIsDefault)}</div>
+        `;
+      }
+      break;
+
+    case 'IPV6_ADDR_TYPES': {
+      q.badge = t.categories.IPV6_ADDR_TYPES;
+      const letters = ['A', 'B', 'C', 'D'];
+      if (q.v6Mode === 'ADDR_CLASSIFY_MCQ') {
+        q.prompt = t.questions.V6_ADDR_CLASSIFY_MCQ(q.sampleAddr);
+        q.options = q.typeOrder.map((k, idx) => ({ key: letters[idx], text: t.v6McqOptions.addrTypes[k] }));
+        const winLabel = t.v6McqOptions.addrTypes[q.addrTypeKey];
+        q.answerDisplay = `[${q.answer}] ${winLabel}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6ScopeRule}</span>${t.explanations.v6AddrClassifyExplain(q.sampleAddr, winLabel, t.explanations.v6AddrClassifyRules[q.addrTypeKey])}</div>
+        `;
+      } else {
+        q.prompt = t.questions.V6_SCOPE_CLI_MCQ(q.scopeGoal, q.ifaceName);
+        q.options = q.v6Opts.map(o => ({ key: o.letter, text: o.text }));
+        q.answerDisplay = `[${q.answer}] ${q.winCmd}`;
+        q.explanation = `
+          <div class="magic-step"><span class="step-label">${t.stepLabels.v6ScopeRule}</span>${t.explanations.v6ScopeCliExplain(q.scopeGoal, q.winCmd)}</div>
+        `;
+      }
+      break;
+    }
+  }
+}
+
+
+/**
  * Global Application State (Default: JA, Timer OFF)
  */
 const state = {
@@ -1680,7 +3285,7 @@ function pickPrefix(scope) {
     return Math.random() < 0.35 ? pick([8, 12]) : randInt(8, 15);
   }
   if (r < 0.50) {
-    // Class B (/16 ~ /23), extra weight on /19 ~ /23 (SIM labs & Campus SVIs)
+    // Class B (/16 ~ /23), extra weight on /19 ~ /23 (Multi-site design labs & Campus SVIs)
     return Math.random() < 0.65 ? randInt(19, 23) : randInt(16, 23);
   }
   // Class C (/24 ~ /30), focus on subnetted /25 ~ /30 while including /24
@@ -1761,11 +3366,22 @@ function generateValidHostIP(prefix, allowTrickyEdge = true) {
 function pickCategory(selectedCat) {
   const coreCats = ['NET_ID', 'BROADCAST', 'HOST_BOUNDS', 'MASK_CONVERT', 'VALID_HOSTS', 'SAME_SUBNET'];
   const examCats = ['LPM_ROUTING', 'LPM_ROUTING', 'SIM_SUBNET_LAB', 'VLSM_DESIGN', 'WILDCARD_ACL', 'ROUTE_SUMMARY', 'IP_TROUBLESHOOT'];
+  const ipv6Cats = ['IPV6_COMPRESS', 'IPV6_EUI64', 'IPV6_EUI64', 'IPV6_SUBNET_LAB', 'IPV6_STATIC_ROUTE', 'IPV6_STATIC_ROUTE', 'IPV6_ADDR_TYPES'];
 
   if (selectedCat === 'CORE_DRILL') return pick(coreCats);
   if (selectedCat === 'EXAM_HARD') return pick(examCats);
+  if (selectedCat === 'IPV4_ALL') return Math.random() < 0.65 ? pick(examCats) : pick(coreCats);
+  if (selectedCat === 'IPV6_ALL') return pick(ipv6Cats);
   if (selectedCat === 'ALL') {
-    // 65% applied networking scenario questions (7-12), 35% upgraded core speed drills (1-6)
+    const scopeSel = document.getElementById('prefixScope');
+    const scope = (scopeSel && scopeSel.value) || 'ALL';
+    if (scope !== 'ALL') {
+      // Honor explicit IPv4 Class A/B/C prefix filters
+      return Math.random() < 0.65 ? pick(examCats) : pick(coreCats);
+    }
+    if (Math.random() < 0.40) {
+      return pick(ipv6Cats);
+    }
     return Math.random() < 0.65 ? pick(examCats) : pick(coreCats);
   }
   return selectedCat;
@@ -1926,6 +3542,31 @@ function createQuestion() {
 
     case 'IP_TROUBLESHOOT': {
       buildTroubleshootQuestion(q, scope);
+      break;
+    }
+
+    case 'IPV6_COMPRESS': {
+      buildIpv6CompressQuestion(q);
+      break;
+    }
+
+    case 'IPV6_EUI64': {
+      buildIpv6Eui64Question(q);
+      break;
+    }
+
+    case 'IPV6_SUBNET_LAB': {
+      buildIpv6SubnetLabQuestion(q);
+      break;
+    }
+
+    case 'IPV6_STATIC_ROUTE': {
+      buildIpv6StaticRouteQuestion(q);
+      break;
+    }
+
+    case 'IPV6_ADDR_TYPES': {
+      buildIpv6AddrTypesQuestion(q);
       break;
     }
   }
@@ -2878,6 +4519,14 @@ function populateQuestionTexts(q) {
       }
       break;
     }
+
+    case 'IPV6_COMPRESS':
+    case 'IPV6_EUI64':
+    case 'IPV6_SUBNET_LAB':
+    case 'IPV6_STATIC_ROUTE':
+    case 'IPV6_ADDR_TYPES':
+      populateIpv6QuestionTexts(q, t);
+      break;
   }
 }
 
@@ -2939,12 +4588,36 @@ function normalizeTextInput(val) {
 
 function checkIsCorrect(q, userVal) {
   if (userVal === null || userVal === undefined) return false;
-  const norm = normalizeTextInput(userVal);
-  if (!norm) return false;
+  const raw = String(userVal).trim();
+  if (!raw) return false;
 
   if (q.type === 'CHOICE' || q.type === 'MCQ') {
-    return norm === q.answer.toUpperCase();
+    return raw.toUpperCase() === q.answer.toUpperCase();
   }
+
+  // Strict RFC 5952 canonical compression check (uncompressed/non-minimal forms fail)
+  if (q.ipv6MatchMode === 'STRICT_RFC5952') {
+    const norm = raw.toLowerCase().replace(/\s*\/\s*/g, '/');
+    const accepted = (q.acceptAnswers && q.acceptAnswers.length > 0) ? q.acceptAnswers : [q.answer];
+    return accepted.some(a => norm === String(a).trim().toLowerCase());
+  }
+
+  // Semantic 128-bit IPv6 comparison (accepts compressed or expanded equivalents)
+  if (q.ipv6MatchMode === 'SEMANTIC_IPV6') {
+    const norm = raw.toLowerCase().replace(/\s*\/\s*/g, '/');
+    const slashParts = norm.split('/');
+    if (slashParts.length > 2) return false;
+    const parsed = IPv6Utils.parse(slashParts[0]);
+    if (!parsed || !IPv6Utils.equal(parsed, q.expectedHextets)) return false;
+    if (slashParts.length === 2) {
+      if (!/^\d{1,3}$/.test(slashParts[1])) return false;
+      return Number(slashParts[1]) === q.expectedPrefix;
+    }
+    return !!q.allowOmitPrefix;
+  }
+
+  const norm = normalizeTextInput(userVal);
+  if (!norm) return false;
 
   // Check against all accepted answer representations
   const accepted = (q.acceptAnswers && q.acceptAnswers.length > 0) ? q.acceptAnswers : [q.answer];
@@ -3019,8 +4692,19 @@ function updateChoiceButtonStates(q) {
 /**
  * Load & Render New Question
  */
+function updateScopeControlState() {
+  const catSel = document.getElementById('categorySelect');
+  const scopeSel = document.getElementById('prefixScope');
+  if (!catSel || !scopeSel) return;
+  const catVal = catSel.value || 'ALL';
+  const isIpv6Only = (catVal === 'IPV6_ALL' || catVal.startsWith('IPV6_'));
+  scopeSel.disabled = isIpv6Only;
+  scopeSel.style.opacity = isIpv6Only ? '0.5' : '1';
+}
+
 function loadNewQuestion() {
   const t = getT();
+  updateScopeControlState();
   state.answered = false;
   state.lastResult = null;
   state.currentQuestion = createQuestion();
@@ -3185,17 +4869,42 @@ function updateLanguageUI() {
 
   const headEl = document.getElementById('cheatTableHead');
   if (headEl) {
-    headEl.innerHTML = t.cheatHeadCols.map(col => `<th>${col}</th>`).join('');
+    headEl.innerHTML = t.cheatHeadCols.map(col => `<th>${escapeHtml(col)}</th>`).join('');
   }
   const bodyEl = document.getElementById('cheatTableBody');
   if (bodyEl) {
     bodyEl.innerHTML = t.cheatRows.map(row => `
       <tr>
-        <td><code>${row[0]}</code></td>
-        <td><strong>${row[1]}</strong></td>
-        <td><strong>${row[2]}</strong></td>
-        <td><code>${row[3]}</code></td>
-        <td>${row[4]}</td>
+        <td><code>${escapeHtml(row[0])}</code></td>
+        <td><strong>${escapeHtml(row[1])}</strong></td>
+        <td><strong>${escapeHtml(row[2])}</strong></td>
+        <td><code>${escapeHtml(row[3])}</code></td>
+        <td>${escapeHtml(row[4])}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Sync IPv6 cheat sheet drawer
+  const v6TitleEl = document.getElementById('ipv6CheatSheetTitle');
+  if (v6TitleEl) v6TitleEl.textContent = t.ipv6CheatTitle;
+  const v6TipEl = document.getElementById('ipv6CheatSheetTip');
+  if (v6TipEl) v6TipEl.innerHTML = t.ipv6CheatTip;
+  const v6Content = document.getElementById('ipv6CheatSheetContent');
+  const isV6Open = v6Content && v6Content.style.display === 'block';
+  const v6Arrow = document.getElementById('ipv6CheatArrow');
+  if (v6Arrow) v6Arrow.textContent = isV6Open ? t.cheatClose : t.cheatOpen;
+  const v6HeadEl = document.getElementById('ipv6CheatTableHead');
+  if (v6HeadEl) {
+    v6HeadEl.innerHTML = t.ipv6CheatHeadCols.map(col => `<th>${escapeHtml(col)}</th>`).join('');
+  }
+  const v6BodyEl = document.getElementById('ipv6CheatTableBody');
+  if (v6BodyEl) {
+    v6BodyEl.innerHTML = t.ipv6CheatRows.map(row => `
+      <tr>
+        <td><strong>${escapeHtml(row[0])}</strong></td>
+        <td><code>${escapeHtml(row[1])}</code></td>
+        <td>${escapeHtml(row[2])}</td>
+        <td><code>${escapeHtml(row[3])}</code></td>
       </tr>
     `).join('');
   }
@@ -3345,6 +5054,19 @@ document.getElementById('modeSelect').addEventListener('change', loadNewQuestion
 document.getElementById('cheatSheetToggle').addEventListener('click', () => {
   const content = document.getElementById('cheatSheetContent');
   const arrow = document.getElementById('cheatArrow');
+  const t = getT();
+  if (content.style.display === 'block') {
+    content.style.display = 'none';
+    arrow.textContent = t.cheatOpen;
+  } else {
+    content.style.display = 'block';
+    arrow.textContent = t.cheatClose;
+  }
+});
+
+document.getElementById('ipv6CheatSheetToggle').addEventListener('click', () => {
+  const content = document.getElementById('ipv6CheatSheetContent');
+  const arrow = document.getElementById('ipv6CheatArrow');
   const t = getT();
   if (content.style.display === 'block') {
     content.style.display = 'none';

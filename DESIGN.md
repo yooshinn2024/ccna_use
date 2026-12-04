@@ -1,65 +1,65 @@
-# CCNA Subnet Master v3.0.1 - System Architecture & Engineering Specification
+# CCNA Subnet Master v3.1.0 - System Architecture & Engineering Specification
 
 ## 1. Vision & Educational Engineering Objectives
 
-**CCNA Subnet Master** is a high-speed IPv4 subnetting drill engine and procedural networking practice environment engineered specifically for networking students and Cisco Certified Network Associate (CCNA 200-301) candidates.
+**CCNA Subnet Master** is a high-speed dual-stack IPv4 and IPv6 subnetting drill engine and procedural networking practice environment engineered specifically for networking students and Cisco Certified Network Associate (CCNA 200-301) candidates.
 
 ### 1.1 The CCNA 200-301 Time-Constraint Challenge
 * **Exam Reality**: The CCNA 200-301 exam presents approximately 100 questions within a 120-minute window, providing an average of ~72 seconds per item.
-* **Subnetting as a Foundational Skill**: Subnet calculations are rarely tested in isolation; they are embedded prerequisites for:
-  - Routing table evaluations (`show ip route` Longest Prefix Match lookups).
-  - Multi-floor VLSM address assignments and router interface configurations.
+* **Subnetting as a Foundational Skill**: IPv4 and IPv6 addressing calculations are rarely tested in isolation; they are embedded prerequisites for:
+  - Routing table evaluations (`show ip route` and `show ipv6 route` Longest Prefix Match lookups).
+  - Multi-floor VLSM address assignments, IPv6 prefix subnetting, and router interface configurations.
   - Access Control List (ACL) and OSPF wildcard mask statements.
-  - Layer 2 / Layer 3 gateway mismatch troubleshooting.
-* **Speed Target**: Candidates must resolve IPv4 subnet boundaries, usable host limits, and routing decisions in **15 to 25 seconds** using pure mental math without physical scratch paper or calculators.
+  - Modified EUI-64 interface IDs, SLAAC/DHCPv6 CLI selection, and Layer 2 / Layer 3 gateway mismatch troubleshooting.
+* **Speed Target**: Candidates must resolve IPv4/IPv6 subnet boundaries, usable host limits, and routing decisions in **15 to 25 seconds** using pure mental math without physical scratch paper or calculators.
 
 ### 1.2 Limitations of Static Question Banks vs Procedural Generation
 * **Static Question Banks**: Encourage superficial pattern recognition and rote memorization rather than deep algorithmic understanding.
-* **Procedural Engine (v3.0.1)**: Procedurally synthesizes billions of unique, mathematically verified topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method.
+* **Procedural Engine (v3.1.0)**: Procedurally synthesizes billions of unique, mathematically verified IPv4 and IPv6 topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method for IPv4 or deterministic **8-Hextet / Bitwise** step-by-step derivations for IPv6.
 
 ---
 
 ## 2. System Architecture
 
 ```
-+-------------------------------------------------------------------------------------------------+
-|                                      Browser Client (PWA)                                       |
-|                                                                                                 |
-|   +-------------------------------------+     +---------------------------------------------+   |
-|   |         UI Presentation Layer       |     |           State & Event Controller          |   |
-|   | - Cisco IOS Terminal Exhibit Blocks |     | - Single-Source-of-Truth App State          |   |
-|   | - 4-Option Multiple Choice ([A]-[D])|     | - Debounced Event Loop (350ms anti-jump)    |   |
-|   | - Flexible Text Input (IP/CIDR)     |     | - Optional Stopwatch Speed Drill Timer      |   |
-|   | - Flashcard Mental Math Toggle      |     | - Streak Counter & Accuracy Metrics         |   |
-|   | - Multi-Octet Cheat Sheet (/8~/32)  |     | - In-Place Reactive i18n Translation        |   |
-|   +------------------^------------------+     +----------------------^----------------------+   |
-|                      |                                               |                          |
-|   +------------------v-----------------------------------------------v----------------------+   |
-|   |                         Procedural Question Generation Engine                           |   |
-|   |   Suite 1: Core Speed Drills (1–6)         |   Suite 2: Applied Networking Scenarios    |   |
-|   |   1. Network Address (.0/.255 pitfalls)    |   7. Longest Prefix Match (show ip route)  |   |
-|   |   2. Directed Broadcast Address            |   8. Multi-Site Subnet Design Lab          |   |
-|   |   3. Usable Host Bounds (DHCP Gateway)     |   9. VLSM Capacity & Alignment Planning    |   |
-|   |   4. Mask / CIDR / 32-Bit Binary           |   10. Wildcard Mask & OSPF / ACL Matching  |   |
-|   |   5. Usable Hosts (2^H-2) & Subnets (2^S)  |   11. CIDR Route Summarization             |   |
-|   |   6. Same Subnet L2 Check                  |   12. Cisco IOS 'Bad mask' Troubleshooter  |   |
-|   +---------------------------------------------^-------------------------------------------+   |
-|                                                 |                                               |
-|   +---------------------------------------------v-------------------------------------------+   |
-|   |                              Bitwise Algorithmic Core                                   |   |
-|   |   - Unsigned 32-Bit Math (uint32 bitwise operations via >>> 0)                          |   |
-|   |   - Multi-Octet Magic Number Engine (Class A, B, and C Octet Localization)              |   |
-|   |   - Longest Prefix Match (LPM) Evaluation Hierarchy (LPM > AD > Metric)                 |   |
-|   |   - Route Summarization Analyzer (Bitwise XOR Common Prefix Extractor)                  |   |
-|   |   - Inverted Wildcard Mask & Bitwise ACL Matching Rules                                 |   |
-|   |   - RFC 3021 Point-to-Point (/31) and Host Route (/32) Edge Case Evaluators             |   |
-|   +-----------------------------------------------------------------------------------------+   |
-+-------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------+
+|                                          Browser Client (PWA)                                            |
+|                                                                                                          |
+|   +-----------------------------------------+     +--------------------------------------------------+   |
+|   |          UI Presentation Layer          |     |            State & Event Controller              |   |
+|   | - Cisco IOS IPv4 & IPv6 Terminal Blocks |     | - Single-Source-of-Truth App State               |   |
+|   | - 4-Option Multiple Choice ([A]-[D])    |     | - Debounced Event Loop (350ms anti-jump)         |   |
+|   | - Flexible Text Input (IPv4 & IPv6)     |     | - Optional Stopwatch Speed Drill Timer           |   |
+|   | - Flashcard Mental Math Toggle          |     | - Streak Counter & Accuracy Metrics              |   |
+|   | - Dual Cheat Sheets (IPv4 & IPv6)       |     | - In-Place Reactive i18n Translation             |   |
+|   +-------------------^---------------------+     +-----------------------^--------------------------+   |
+|                       |                                                   |                              |
+|   +-------------------v---------------------------------------------------v--------------------------+   |
+|   |                         Procedural Dual-Stack Question Generation Engine                         |   |
+|   |  Suite 1: IPv4 Core (1–6) | Suite 2: IPv4 Applied (7–12) | Suite 3: IPv6 Suite (13–17)           |   |
+|   |  1. Network Address       | 7. LPM (show ip route)       | 13. RFC 5952 Compression & IOS CLI    |   |
+|   |  2. Directed Broadcast    | 8. Multi-Site Design Lab     | 14. Modified EUI-64 & SLAAC/DHCPv6    |   |
+|   |  3. Usable Host Bounds    | 9. VLSM Capacity & Alignment | 15. /48–/64, /127 Links & Anycast     |   |
+|   |  4. Mask / CIDR / Binary  | 10. Wildcard & OSPF / ACL    | 16. IPv6 Static, ::/0, Floating & LPM |   |
+|   |  5. Hosts & Subnets Count | 11. CIDR Route Summarization | 17. Address Types & Scope CLI         |   |
+|   |  6. Same Subnet L2 Check  | 12. IOS 'Bad mask' Troubleshoot                                      |   |
+|   +-------------------------------------------------^------------------------------------------------+   |
+|                                                     |                                                    |
+|   +-------------------------------------------------v------------------------------------------------+   |
+|   |                            Dual-Stack Bitwise Algorithmic Core                                   |   |
+|   |   [IPv4 Engine]                                 |  [IPv6Utils 8-Hextet Core]                     |   |
+|   |   - Unsigned 32-Bit Math (uint32 via >>> 0)     |  - 8 x 16-bit Tuple ([0..0xFFFF] x 8)            |   |
+|   |   - Multi-Octet Magic Number Engine             |  - RFC 5952 Longest-Run State Machine          |   |
+|   |   - IPv4 LPM (LPM > AD > Metric)                |  - 128-Bit Prefix Masking & Non-Nibble Steps   |   |
+|   |   - XOR Route Summarization & Wildcard Rules    |  - macToEui64 Bit-Flip (byte0 ^ 0x02) + FF:FE  |   |
+|   |   - RFC 3021 (/31) & Host Route (/32)           |  - 128-Bit IPv6 LPM & RFC 6164 (/127)          |   |
+|   +--------------------------------------------------------------------------------------------------+   |
++----------------------------------------------------------------------------------------------------------+
 ```
 
 ### Architectural Principles
 1. **Zero Backend & 100% Offline Capable**: Zero server-side API requests, zero npm bundles, and zero third-party script dependencies. The entire application runs inside the client browser sandbox.
-2. **Pure Bitwise Arithmetic**: All IP calculations, prefix manipulations, routing lookups, and wildcard matches execute as unsigned 32-bit integers (`uint32`).
+2. **Pure Bitwise & Tuple Arithmetic**: All IPv4 calculations, prefix manipulations, routing lookups, and wildcard matches execute as unsigned 32-bit integers (`uint32`), while all 128-bit IPv6 operations execute on deterministic 8 × 16-bit integer tuples (`[0..0xFFFF] × 8`) inside `IPv6Utils`.
 3. **Viewport Stability**: DOM updates are strictly localized. Revealing solutions or cycling questions dynamically expands content without triggering window scrolling or viewport jumping.
 4. **Strict Privacy**: Zero tracking cookies, zero analytics beacons, and zero telemetry.
 
@@ -76,6 +76,16 @@ The procedural generator samples prefixes across the IPv4 space according to a b
 | **Class A** | `/8` ~ `/15` | 2nd Octet | Enterprise core backbones, ISP supernetting, large-scale route summarization. |
 | **Mixed Mode** | `/8` ~ `/30` | Multi-Octet | Balanced scope reflecting enterprise networking and CCNA 200-301 syllabus domains. |
 | **Edge Cases** | `/0`, `/31`, `/32` | Boundary Cases | Routing and ACL scenarios: `/0` default route (`0.0.0.0/0`), `/31` RFC 3021 point-to-point links (2 usable hosts, 0 network/broadcast IDs reserved), and `/32` host routes / loopback interfaces. |
+
+### 3.1 IPv6 Prefix & Scope Distribution Model
+
+For Suite 3 (Categories 13–17), the generator samples prefixes and scopes aligned with enterprise dual-stack deployments and CCNA 200-301 IPv6 objectives:
+
+| IPv6 Scope | Prefix / Range | Boundary Focus | Practical Networking Distribution |
+| :--- | :--- | :--- | :--- |
+| **Site & Subnet Prefixing** | `/48` ~ `/64` | 4th Hextet (Nibble & Non-Nibble) | Campus/branch allocations (`2001:db8::/48`, `/56`), nibble (`/52`, `/60`, `/64`) and non-nibble (`/50`→`/54`, `/56`→`/62`) borrowing, avoiding `::0` Subnet-Router Anycast. |
+| **Point-to-Point & Host** | `/127`, `/128`, `::/0` | 8th Hextet & Default Route | RFC 6164 `/127` inter-router links, `/128` loopback/host routes, `::/0` default static routing. |
+| **Address Scope Matrix** | `2000::/3`, `FC00::/7`, `FE80::/10`, `FF00::/8`, `::1/128` | Type & CLI Scope | Global Unicast (GUA), Unique Local (`FD00::/8` ULA), Link-Local (LLA), Multicast (`FF02::1`, `FF02::2`, `FF02::1:FF00:0/104`), and Loopback. |
 
 ---
 
@@ -218,7 +228,49 @@ Category 12 evaluates Cisco IOS CLI configuration errors:
 
 ---
 
-## 5. Detailed Specifications of the 12 Networking Question Categories
+### 4.8 `IPv6Utils` 8-Hextet Algorithmic Core
+
+Because JavaScript native bitwise operators truncate operands to signed 32-bit integers, 128-bit IPv6 math cannot rely on `>>> 0` alone, and avoiding `BigInt` preserves broad compatibility and clean per-hextet hex formatting. `IPv6Utils` models every IPv6 address as an **8 × 16-bit unsigned integer tuple**:
+
+$$H = [h_0, h_1, h_2, h_3, h_4, h_5, h_6, h_7], \quad h_i \in [0, \text{0xFFFF}]$$
+
+#### 4.8.1 RFC 5952 Longest-Run Compression State Machine
+To produce canonical RFC 5952 compressed IPv6 strings from an 8-hextet tuple $H$:
+1. **Leading-Zero Omission**: Format each 16-bit hextet $h_i$ as lowercase hexadecimal without leading zeros (`0db8` $\rightarrow$ `db8`, `0000` $\rightarrow$ `0`), while preserving trailing zeros (`0db0` $\rightarrow$ `db0`).
+2. **Zero-Run Scan**: Traverse $i = 0 \dots 7$ tracking contiguous runs where $h_i == 0$, recording `(currentStart, currentLen)` and `(bestStart, bestLen)`.
+3. **Longest-Run & Leftmost Tie-Break**: Update the winning run only when `currentLen > bestLen` (strict inequality ensures leftmost tie-breaking when two runs share identical length).
+4. **Single `::` Collapse Guard**: Apply `::` substitution **only if** `bestLen >= 2`. A lone `0` hextet (`bestLen === 1`) MUST NOT be collapsed to `::`.
+
+#### 4.8.2 128-Bit Prefix Masking & Nibble / Non-Nibble Subnet Stepping
+Given an 8-hextet tuple $H$ and prefix length $p \in [0, 128]$:
+* **Prefix Mask Application**:
+  Let $k = \lfloor p / 16 \rfloor$ be the boundary hextet index and $r = p \bmod 16$ be the kept bits within $h_k$. The masked network tuple $N = [n_0, \dots, n_7]$ is computed as:
+  $$n_i = \begin{cases} h_i & i < k \\ h_i \;\&\; \left( (\text{0xFFFF} \ll (16 - r)) \;\&\; \text{0xFFFF} \right) & i = k \\ 0 & i > k \end{cases}$$
+* **Subnet Block Step ($\Delta$)**:
+  When borrowing bits from parent prefix $p_{\text{base}}$ to target prefix $p_{\text{new}}$ (for both nibble boundaries such as `/56` $\rightarrow$ `/60` and non-nibble boundaries such as `/50` $\rightarrow$ `/54` or `/56` $\rightarrow$ `/62`), the increment within boundary hextet $k_{\text{new}} = \lfloor p_{\text{new}} / 16 \rfloor$ is:
+  $$\Delta = \begin{cases} 1 & p_{\text{new}} \bmod 16 = 0 \\ 2^{16 - (p_{\text{new}} \bmod 16)} & p_{\text{new}} \bmod 16 > 0 \end{cases}$$
+  For example, on `/50` $\rightarrow$ `/54` ($k=3$, $r=6$), $\Delta = 2^{16 - 6} = 2^{10} = 1024$ (`0x0400` in the 4th hextet).
+* **Subnet-Router Anycast Avoidance & `/127` Links**:
+  Per RFC 4291, the all-zeros interface ID (`::0`) of a `/48`–`/64` subnet is reserved as the **Subnet-Router Anycast** address; therefore, the generator sets the first usable unicast interface IP to `::1` ($h_7 = 1$). On RFC 6164 `/127` point-to-point router links, Subnet-Router Anycast is inapplicable, so both addresses (`...::0` and `...::1`, or even/odd pair) are valid router interface endpoints.
+
+#### 4.8.3 `macToEui64` Bit-Flip Formula
+Given a 48-bit MAC address represented as six octets $[b_0, b_1, b_2, b_3, b_4, b_5]$:
+1. **Split & Insert `FF:FE`**: Split between $b_2$ and $b_3$ and insert `0xFF`, `0xFE`:
+   $$[b_0, b_1, b_2, \text{0xFF}, \text{0xFE}, b_3, b_4, b_5]$$
+2. **7th-Bit (U/L Bit) Inversion**: Flip the Universal/Local bit (2nd least-significant bit of $b_0$, mask `0x02`):
+   $$b_0' = b_0 \oplus \text{0x02}$$
+3. **Pack 64-Bit Interface ID Hextets ($h_4 \dots h_7$)**:
+   $$h_4 = (b_0' \ll 8) \mid b_1, \quad h_5 = (b_2 \ll 8) \mid \text{0xFF}, \quad h_6 = (\text{0xFE} \ll 8) \mid b_3, \quad h_7 = (b_4 \ll 8) \mid b_5$$
+
+#### 4.8.4 128-Bit IPv6 LPM & Floating Static Evaluation
+Category 16 applies the same Cisco forwarding decision hierarchy ($\text{LPM} \succ \text{AD} \succ \text{Metric}$) across 128-bit prefixes by comparing masked tuples $(D \;\&\; M_p) == R_p$:
+* Evaluates `/128` host routes, `/48`–`/64` network routes, and `::/0` default routes in `show ipv6 route` tables.
+* Verifies the mandatory global command `ipv6 unicast-routing` before a router forwards IPv6 packets or evaluates static routes.
+* Validates floating static routes (`ipv6 route <prefix> <next-hop> <AD>`) by confirming $\text{AD}_{\text{floating}} > \text{AD}_{\text{primary}}$.
+
+---
+
+## 5. Detailed Specifications of the 17 Dual-Stack Networking Question Categories
 
 ### Suite 1: Core Speed Drills
 
@@ -264,6 +316,30 @@ Category 12 evaluates Cisco IOS CLI configuration errors:
 
 #### Category 12: Cisco IOS `Bad Mask` & Gateway/Subnet Mismatch Troubleshooting
 * **Objective**: Analyze Cisco IOS configuration snippets and identify configuration faults: invalid subnet masks, overlapping router interfaces, or host/default-gateway subnet mismatches.
+
+---
+
+### Suite 3: IPv6 Addressing, Configuration & Routing Suite (13–17)
+
+#### Category 13: IPv6 Address Compression & IOS Interface CLI (RFC 5952)
+* **Objective**: Compress expanded 128-bit IPv6 addresses into canonical RFC 5952 form (or expand compressed forms) and validate `ipv6 address <addr>/<prefix>` interface configurations.
+* **Rules Tested**: Leading-zero omission, single `::` zero-run collapsing with leftmost tie-breaking, prohibiting `::` on a single `0` hextet, and preserving trailing zeros.
+
+#### Category 14: Modified EUI-64 & Dynamic IPv6 Assignment CLI
+* **Objective**: Derive a 64-bit Modified EUI-64 Interface ID from a 48-bit MAC address and select the proper Cisco IOS interface assignment command.
+* **Rules Tested**: Splitting the MAC address, inserting `FF:FE`, inverting the 7th U/L bit (`byte0 ^ 0x02`), and distinguishing `ipv6 address <prefix>/64 eui-64`, `ipv6 address autoconfig` (SLAAC), and `ipv6 address dhcp`.
+
+#### Category 15: IPv6 Multi-Site Prefix Subnetting (`/48`–`/64`), `/127` Links & Subnet-Router Anycast
+* **Objective**: Subdivide site prefixes across nibble boundaries (`/48`→`/52`, `/56`→`/60`, `/60`→`/64`) and non-nibble boundaries (`/50`→`/54`, `/56`→`/62`) to determine the $N$-th subnet and first usable unicast IP.
+* **Boundary Pitfalls**: Reserving `::0` as the Subnet-Router Anycast address (selecting `::1` as the first usable host/interface IP), RFC 6164 `/127` point-to-point router links, and `/128` loopback migrations.
+
+#### Category 16: IPv6 Static, Default (`::/0`), Floating Static Routing & LPM
+* **Objective**: Configure IPv6 routing prerequisites and evaluate `show ipv6 route` tables to select the winning forwarding path.
+* **Rules Tested**: Requiring `ipv6 unicast-routing`, configuring next-hop static, host (`/128`), default (`::/0`), and floating static routes ($\text{AD}_{\text{backup}} > \text{AD}_{\text{primary}}$), and resolving 128-bit Longest Prefix Match ($\text{LPM} \succ \text{AD} \succ \text{Metric}$).
+
+#### Category 17: IPv6 Address Types & Scope CLI (`GUA` / `ULA` / `LLA` / `Multicast` / `Anycast`)
+* **Objective**: Classify IPv6 addresses by prefix scope and choose valid Cisco IOS interface configurations for each role.
+* **Scopes Tested**: `2000::/3` (Global Unicast), `FC00::/7` / `FD00::/8` (Unique Local), `FE80::/10` (Link-Local), `FF00::/8` (`FF02::1` All-Nodes, `FF02::2` All-Routers, `FF02::1:FF00:0/104` Solicited-Node Multicast), `::1/128` (Loopback), and Anycast routing concepts.
 
 ---
 
@@ -344,6 +420,12 @@ The application provides instantaneous tri-lingual switching across English (`EN
 | **Wildcard Mask** | Wildcard Mask | ワイルドカードマスク | 反掩码 / 通配符掩码 |
 | **Route Summarization**| Route Summarization | ルート集約 | 路由汇总 |
 | **Same Subnet Check** | Same Subnet Check | 同一サブネット判定 | 同子网判定 |
+| **Global Unicast** | Global Unicast Address (GUA) | グローバルユニキャストアドレス (GUA) | 全局单播地址 (GUA) |
+| **Unique Local** | Unique Local Address (ULA) | ユニークローカルアドレス (ULA) | 唯一本地地址 (ULA) |
+| **Link-Local** | Link-Local Address (LLA) | リンクローカルアドレス (LLA) | 链路本地地址 (LLA) |
+| **Modified EUI-64** | Modified EUI-64 | 修正 EUI-64 | 改进型 EUI-64 |
+| **Solicited-Node Multicast** | Solicited-Node Multicast | 要請ノードマルチキャスト | 被请求节点组播 |
+| **`ipv6 unicast-routing`** | `ipv6 unicast-routing` (IPv6 Routing Enable) | `ipv6 unicast-routing` (IPv6 ルーティング有効化) | `ipv6 unicast-routing` (启用 IPv6 路由) |
 
 ---
 
@@ -351,12 +433,12 @@ The application provides instantaneous tri-lingual switching across English (`EN
 
 ### 8.1 Cisco IOS Terminal Exhibits
 The UI includes a high-fidelity Cisco terminal renderer styled after standard dark-mode network consoles:
-- Renders `Router# show ip route` output with authentic protocol codes (`C`, `S`, `O`, `D`, `B`, `S*`).
-- Formats interface configuration blocks and diagnostic `% Bad mask` alerts with fixed-width typography.
+- Renders `Router# show ip route` and `Router# show ipv6 route` outputs with authentic protocol codes (`C`, `S`, `O`, `D`, `B`, `S*`, `L`).
+- Formats IPv4 and IPv6 interface configuration blocks (`ipv6 unicast-routing`, `ipv6 address`, `ipv6 route`) and diagnostic `% Bad mask` alerts with fixed-width typography.
 
 ### 8.2 Dual Input System & Keyboard Workflows
 - **Multiple Choice Mode**: 4 options rendered with keyboard hotkeys `[A]`, `[B]`, `[C]`, `[D]` (and numerical equivalents `[1]`, `[2]`, `[3]`, `[4]`).
-- **Flexible Text Input**: Tolerant parser accepting both CIDR notation (`10.0.1.0/24`) and IP/Mask notation (`10.0.1.0 255.255.255.0`).
+- **Flexible Text Input**: Tolerant parser accepting IPv4 CIDR notation (`10.0.1.0/24`), IPv4 IP/Mask notation (`10.0.1.0 255.255.255.0`), and RFC 5952 / expanded IPv6 notation.
 - **Flashcard Mode**: Pure mental math mode for rapid 10-second drill loops.
 - **Keyboard Navigation**:
   - `[Enter]`: Submits typed answers or advances to the next question.
@@ -366,11 +448,18 @@ The UI includes a high-fidelity Cisco terminal renderer styled after standard da
 - Submitting an answer or toggling explanations locks the input container height and smoothly animates the explanation drawer below.
 - Built-in **350ms keydown debounce** prevents accidental double-submissions when holding down `[Enter]`.
 
-### 8.4 Multi-Octet Reference Drawer
-The cheat sheet drawer covers `/8` through `/32` with columns for:
-- Prefix Length (`/XX`)
-- Subnet Mask (`255.X.X.X`)
-- Borrowed Bits ($S$)
-- Magic Number (Block Size)
-- Usable Hosts ($2^H - 2$)
-- Wildcard Byte
+### 8.4 Collapsible Dual Cheat Sheets (IPv4 & IPv6)
+Two independent, collapsible reference drawers support rapid lookup during dual-stack drills:
+
+1. **IPv4 Multi-Octet Magic Number Drawer (`/8` – `/32`)**:
+   - Prefix Length (`/XX`)
+   - Subnet Mask (`255.X.X.X`)
+   - Borrowed Bits ($S$)
+   - Magic Number (Block Size)
+   - Usable Hosts ($2^H - 2$)
+   - Wildcard Byte
+2. **IPv6 Prefix, EUI-64 & Routing CLI Drawer**:
+   - **RFC 5952 Compression Checklist**: Leading-zero omission, single `::` longest-run collapse (leftmost tie-break), single-zero retention, and trailing-zero preservation.
+   - **Prefix & Boundary Reference**: Nibble (`/52`, `/56`, `/60`, `/64`) and non-nibble (`/50`→`/54`, `/56`→`/62`) stepping rules, `::0` Subnet-Router Anycast vs `::1` first usable unicast, `/127` RFC 6164 p2p links, and `/128` loopback routes.
+   - **Modified EUI-64 Bit-Flip Guide**: 48-bit MAC split, `FF:FE` insertion, and 7th-bit inversion (`byte0 ^ 0x02`).
+   - **Address Scopes & IOS CLI Syntax**: `2000::/3` (GUA), `FC00::/7` / `FD00::/8` (ULA), `FE80::/10` (LLA), `FF00::/8` (`FF02::1`, `FF02::2`, `FF02::1:FF00:0/104`), `ipv6 unicast-routing`, `ipv6 address`, and `ipv6 route` (static, `::/0` default, and floating static AD).
