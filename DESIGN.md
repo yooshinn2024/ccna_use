@@ -1,4 +1,4 @@
-# CCNA Subnet Master v3.1.0 - System Architecture & Engineering Specification
+# CCNA Subnet Master v3.2.0 - System Architecture & Engineering Specification
 
 ## 1. Vision & Educational Engineering Objectives
 
@@ -15,7 +15,7 @@
 
 ### 1.2 Limitations of Static Question Banks vs Procedural Generation
 * **Static Question Banks**: Encourage superficial pattern recognition and rote memorization rather than deep algorithmic understanding.
-* **Procedural Engine (v3.1.0)**: Procedurally synthesizes billions of unique, mathematically verified IPv4 and IPv6 topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method for IPv4 or deterministic **8-Hextet / Bitwise** step-by-step derivations for IPv6.
+* **Procedural Engine (v3.2.0)**: Procedurally synthesizes billions of unique, mathematically verified IPv4 and IPv6 topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method for IPv4 or deterministic **8-Hextet / Bitwise** step-by-step derivations for IPv6.
 
 ---
 
@@ -27,11 +27,11 @@
 |                                                                                                          |
 |   +-----------------------------------------+     +--------------------------------------------------+   |
 |   |          UI Presentation Layer          |     |            State & Event Controller              |   |
-|   | - Cisco IOS IPv4 & IPv6 Terminal Blocks |     | - Single-Source-of-Truth App State               |   |
-|   | - 4-Option Multiple Choice ([A]-[D])    |     | - Debounced Event Loop (350ms anti-jump)         |   |
-|   | - Flexible Text Input (IPv4 & IPv6)     |     | - Optional Stopwatch Speed Drill Timer           |   |
-|   | - Flashcard Mental Math Toggle          |     | - Streak Counter & Accuracy Metrics              |   |
-|   | - Dual Cheat Sheets (IPv4 & IPv6)       |     | - In-Place Reactive i18n Translation             |   |
+|   | - 3 Eye-Care Themes (Nord/Sepia/Day)    |     | - Single-Source-of-Truth App State               |   |
+|   | - Theme-Adaptive CLI Exhibits           |     | - localStorage Theme Persistence & Drawer Pin    |   |
+|   | - 2-Tier 4-Track Tabs & Sub-Topic Pills |     | - Debounced Event Loop (350ms anti-jump)         |   |
+|   | - Slim Header & 1-Click Mode Pills      |     | - 1-Click Stopwatch & Flashcard Mode Toggles     |   |
+|   | - Unified [IPv4] / [IPv6] Ref Drawer    |     | - In-Place Reactive i18n & Scope Auto-Hide       |   |
 |   +-------------------^---------------------+     +-----------------------^--------------------------+   |
 |                       |                                                   |                              |
 |   +-------------------v---------------------------------------------------v--------------------------+   |
@@ -429,14 +429,26 @@ The application provides instantaneous tri-lingual switching across English (`EN
 
 ---
 
-## 8. UI/UX & Interactive Exhibit Engineering
+## 8. UI/UX & Interactive Exhibit Engineering (v3.2.0 Minimalist Eye-Care Overhaul)
 
-### 8.1 Cisco IOS Terminal Exhibits
-The UI includes a high-fidelity Cisco terminal renderer styled after standard dark-mode network consoles:
-- Renders `Router# show ip route` and `Router# show ipv6 route` outputs with authentic protocol codes (`C`, `S`, `O`, `D`, `B`, `S*`, `L`).
-- Formats IPv4 and IPv6 interface configuration blocks (`ipv6 unicast-routing`, `ipv6 address`, `ipv6 route`) and diagnostic `% Bad mask` alerts with fixed-width typography.
+### 8.1 Eye-Friendly Color Themes (`localStorage` Persisted) & Adaptive `cli-exhibit` Blocks
+To reduce eye strain during extended study sessions in varying ambient lighting, v3.2.0 introduces three curated color palettes persisted via `localStorage`:
+- **Soft Nord Dark (Default)**: Low-glare slate-blue dark palette with warm off-white text and ice-blue accents for extended evening practice.
+- **Warm Sepia Paper**: E-reader warm paper palette with deep charcoal ink and forest sage accents for daytime reading comfort.
+- **Clean Daylight**: Crisp cloud-gray light theme with soft indigo accents.
 
-### 8.2 Dual Input System & Keyboard Workflows
+**Theme-Adaptive Cisco IOS Terminal Exhibits (`cli-exhibit`)**:
+- Renders `Router# show ip route` and `Router# show ipv6 route` outputs with authentic protocol codes (`C`, `S`, `O`, `D`, `B`, `S*`, `L`), interface configuration blocks (`ipv6 unicast-routing`, `ipv6 address`, `ipv6 route`), and diagnostic `% Bad mask` alerts in fixed-width typography.
+- Surface, border, and syntax highlight tokens adapt to the active theme so light themes (**Warm Sepia Paper** and **Clean Daylight**) avoid harsh high-contrast black terminal boxes.
+
+### 8.2 Two-Tier Topic Navigation, Slim Header & 1-Click Mode Pills
+- **Two-Tier Topic Navigation**: Replaces the 22-item monolithic category dropdown with a 4-track segmented tab bar (**All Mixed**, **IPv4 Core 1–6**, **IPv4 Applied 7–12**, **IPv6 Suite 13–17**) plus an on-demand row of concise sub-topic pill chips.
+  - The sub-topic chip row remains hidden when **All Mixed** is selected to minimize visual clutter.
+  - Selecting **IPv6 Suite 13–17** automatically hides the IPv4 Class A/B/C scope selector so only relevant controls are displayed.
+- **Slim Header & Compact Statistics**: Consolidates streak, attempt count, and accuracy into a compact inline header statistics pill alongside the language and theme controls.
+- **1-Click Mode Pills**: Dedicated **Flashcard Mode** and **Stopwatch Timer** toggle pills sit directly in the control bar for instant switching without nested menus.
+
+### 8.3 Dual Input System & Keyboard Workflows
 - **Multiple Choice Mode**: 4 options rendered with keyboard hotkeys `[A]`, `[B]`, `[C]`, `[D]` (and numerical equivalents `[1]`, `[2]`, `[3]`, `[4]`).
 - **Flexible Text Input**: Tolerant parser accepting IPv4 CIDR notation (`10.0.1.0/24`), IPv4 IP/Mask notation (`10.0.1.0 255.255.255.0`), and RFC 5952 / expanded IPv6 notation.
 - **Flashcard Mode**: Pure mental math mode for rapid 10-second drill loops.
@@ -444,21 +456,22 @@ The UI includes a high-fidelity Cisco terminal renderer styled after standard da
   - `[Enter]`: Submits typed answers or advances to the next question.
   - `[Space]`: Reveals solution breakdown in Flashcard mode.
 
-### 8.3 Anti-Jitter Viewport Stability
+### 8.4 Anti-Jitter Viewport Stability
 - Submitting an answer or toggling explanations locks the input container height and smoothly animates the explanation drawer below.
 - Built-in **350ms keydown debounce** prevents accidental double-submissions when holding down `[Enter]`.
 
-### 8.4 Collapsible Dual Cheat Sheets (IPv4 & IPv6)
-Two independent, collapsible reference drawers support rapid lookup during dual-stack drills:
+### 8.5 Unified Collapsible Quick-Reference Drawer (`[IPv4]` / `[IPv6]`)
+Replaces the prior dual-drawer layout with a **Single Collapsible Quick-Reference Drawer** organized under internal **`[IPv4]`** and **`[IPv6]`** tabs:
+- **Context-Aware Auto-Switch & Manual Pinning**: The active drawer tab automatically follows the current question's IP family (`[IPv4]` for Categories 1–12, `[IPv6]` for Categories 13–17) unless manually pinned by the user.
 
-1. **IPv4 Multi-Octet Magic Number Drawer (`/8` – `/32`)**:
+1. **`[IPv4]` Multi-Octet Magic Number Tab (`/8` – `/32`)**:
    - Prefix Length (`/XX`)
    - Subnet Mask (`255.X.X.X`)
    - Borrowed Bits ($S$)
    - Magic Number (Block Size)
    - Usable Hosts ($2^H - 2$)
    - Wildcard Byte
-2. **IPv6 Prefix, EUI-64 & Routing CLI Drawer**:
+2. **`[IPv6]` Prefix, EUI-64 & Routing CLI Tab**:
    - **RFC 5952 Compression Checklist**: Leading-zero omission, single `::` longest-run collapse (leftmost tie-break), single-zero retention, and trailing-zero preservation.
    - **Prefix & Boundary Reference**: Nibble (`/52`, `/56`, `/60`, `/64`) and non-nibble (`/50`→`/54`, `/56`→`/62`) stepping rules, `::0` Subnet-Router Anycast vs `::1` first usable unicast, `/127` RFC 6164 p2p links, and `/128` loopback routes.
    - **Modified EUI-64 Bit-Flip Guide**: 48-bit MAC split, `FF:FE` insertion, and 7th-bit inversion (`byte0 ^ 0x02`).

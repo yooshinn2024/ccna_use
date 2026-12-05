@@ -1,23 +1,95 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="nord">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subnet Master v3.1.0 - IPv4 &amp; IPv6 Subnetting &amp; Routing Practice</title>
+  <title>Subnet Master v3.2.0 - IPv4 &amp; IPv6 Subnetting &amp; Routing Practice</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --card-border: #334155;
-      --terminal-bg: #090e17;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --success: #34d399;
-      --danger: #f87171;
-      --warning: #fbbf24;
-      --tag-bg: #334155;
+    /* Theme 1 (Default): Soft Nord Dark — low-glare slate blue for comfortable focus */
+    :root, [data-theme="nord"] {
+      --bg: #181c24;
+      --card-bg: #212733;
+      --card-border: #323b4c;
+      --panel-subtle: #1b202b;
+      --eval-bg: #262e3d;
+      --tag-bg: #2b3446;
+      --text-main: #dce3ec;
+      --text-muted: #93a1b5;
+      --accent: #6cb6ff;
+      --accent-hover: #539bf5;
+      --on-accent: #0f141c;
+      --accent-soft: rgba(108, 182, 255, 0.14);
+      --accent-border: rgba(108, 182, 255, 0.35);
+      --success: #57ab5a;
+      --success-soft: rgba(87, 171, 90, 0.14);
+      --danger: #e5534b;
+      --danger-soft: rgba(229, 83, 75, 0.14);
+      --warning: #d29922;
+      --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.28);
+      --terminal-bg: #131720;
+      --terminal-border: #2c3545;
+      --terminal-text: #d5dde8;
+      --terminal-muted: #768396;
+      --terminal-hl: #6cb6ff;
+      --terminal-warn: #f47067;
+    }
+
+    /* Theme 2: Warm Sepia Paper — low blue-light e-reader palette for long daytime study */
+    [data-theme="sepia"] {
+      --bg: #f3efe6;
+      --card-bg: #fbf9f4;
+      --card-border: #ddd5c7;
+      --panel-subtle: #f4efe6;
+      --eval-bg: #efe9dc;
+      --tag-bg: #e7dfd0;
+      --text-main: #2c302e;
+      --text-muted: #6e6a61;
+      --accent: #1f6f5c;
+      --accent-hover: #175748;
+      --on-accent: #ffffff;
+      --accent-soft: rgba(31, 111, 92, 0.11);
+      --accent-border: rgba(31, 111, 92, 0.30);
+      --success: #216e39;
+      --success-soft: rgba(33, 110, 57, 0.12);
+      --danger: #b8322a;
+      --danger-soft: rgba(184, 50, 42, 0.11);
+      --warning: #9a6700;
+      --shadow-card: 0 6px 20px rgba(82, 68, 44, 0.08);
+      --terminal-bg: #efe9db;
+      --terminal-border: #d5cbb8;
+      --terminal-text: #2a2e2c;
+      --terminal-muted: #787266;
+      --terminal-hl: #175c4b;
+      --terminal-warn: #a62822;
+    }
+
+    /* Theme 3: Clean Daylight — crisp cloud-gray light mode */
+    [data-theme="daylight"] {
+      --bg: #f2f5f9;
+      --card-bg: #ffffff;
+      --card-border: #dbe2ea;
+      --panel-subtle: #f7f9fc;
+      --eval-bg: #eff3f8;
+      --tag-bg: #e8eef5;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent: #3b6fd8;
+      --accent-hover: #2d5ec2;
+      --on-accent: #ffffff;
+      --accent-soft: rgba(59, 111, 216, 0.10);
+      --accent-border: rgba(59, 111, 216, 0.30);
+      --success: #1a7f37;
+      --success-soft: rgba(26, 127, 55, 0.10);
+      --danger: #cf222e;
+      --danger-soft: rgba(207, 34, 46, 0.10);
+      --warning: #9a6700;
+      --shadow-card: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --terminal-bg: #f1f5f9;
+      --terminal-border: #cbd5e1;
+      --terminal-text: #1e293b;
+      --terminal-muted: #64748b;
+      --terminal-hl: #2557bd;
+      --terminal-warn: #cf222e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +101,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.35rem 1rem 2.75rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -37,139 +110,225 @@
       max-width: 880px;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
-    /* Top Navigation, Language Switcher & Stats */
+    /* Slim Header: Brand, Compact Stats Pill, Theme & Language Switchers */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--card-border);
-      padding-bottom: 1rem;
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
     h1 {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent);
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
     .badge {
-      font-size: 0.75rem;
-      background: rgba(56, 189, 248, 0.15);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
       color: var(--accent);
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    /* Language Switcher */
-    .lang-switcher {
-      display: flex;
+    /* Compact Inline Stats Pill */
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      overflow: hidden;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
-    .lang-btn {
+    .stats-pill strong { font-weight: 700; color: var(--text-main); }
+    .stats-pill .streak-val { color: var(--warning); }
+    .stats-pill .acc-val { color: var(--success); }
+    .stats-sep { opacity: 0.4; }
+
+    /* Segmented Switchers (Theme & Language) */
+    .segmented-group {
+      display: inline-flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 0.35rem 0.65rem;
-      font-size: 0.8rem;
+      padding: 0.28rem 0.58rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
       cursor: pointer;
       font-weight: 500;
-      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.18s, color 0.18s;
+      white-space: nowrap;
     }
-    .lang-btn:hover { color: var(--text-main); }
-    .lang-btn.active {
+    .seg-btn:hover { color: var(--text-main); }
+    .seg-btn.active {
       background: var(--accent);
-      color: #0f172a;
+      color: var(--on-accent);
       font-weight: 700;
     }
 
-    /* Stats Bar */
-    .stats-bar {
-      display: flex;
-      gap: 1rem;
+    /* Two-Tier Navigation Panel */
+    .nav-panel {
       background: var(--card-bg);
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
       border: 1px solid var(--card-border);
-      font-size: 0.85rem;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
     }
-    .stat-item { display: flex; flex-direction: column; align-items: center; }
-    .stat-val { font-weight: bold; font-size: 1.05rem; }
-    .stat-val.streak { color: var(--warning); }
-    .stat-val.accuracy { color: var(--success); }
-    .stat-label { font-size: 0.7rem; color: var(--text-muted); }
-
-    /* Control Panel */
-    .controls {
+    .nav-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      background: var(--card-bg);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      font-size: 0.85rem;
+      gap: 0.65rem;
     }
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .track-tabs {
+      display: inline-flex;
+      background: var(--panel-subtle);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
       flex-wrap: wrap;
     }
-    label { color: var(--text-muted); white-space: nowrap; }
-    select, button.btn-secondary {
-      background: var(--bg);
+    .track-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.38rem 0.72rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+    .track-tab:hover { color: var(--text-main); }
+    .track-tab.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .pill-select, .pill-toggle {
+      background: var(--panel-subtle);
       color: var(--text-main);
       border: 1px solid var(--card-border);
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      outline: none;
-      font-size: 0.85rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
-      max-width: 100%;
+      outline: none;
+      transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+      white-space: nowrap;
     }
-    select:focus { border-color: var(--accent); }
-    button.btn-secondary:hover { border-color: var(--text-muted); }
-    button.btn-secondary.active {
+    .pill-select:focus { border-color: var(--accent); }
+    .pill-toggle:hover { border-color: var(--text-muted); }
+    .pill-toggle.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pill-toggle.timer-on.active {
+      background: transparent;
       border-color: var(--warning);
       color: var(--warning);
     }
 
-    /* Question Card */
+    /* Tier 2 Sub-Topic Chips Row */
+    .sub-topic-row {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--card-border);
+      animation: slideDownFade 0.22s ease-out;
+    }
+    .sub-topic-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 0.15rem;
+    }
+    .topic-chip {
+      background: var(--panel-subtle);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .topic-chip:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+    .topic-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Focus Question Card */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.85rem 1.75rem;
+      border-radius: 14px;
+      padding: 1.75rem 1.75rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      gap: 1.25rem;
+      box-shadow: var(--shadow-card);
       min-width: 0;
     }
     .q-meta {
@@ -178,104 +337,102 @@
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
     .q-category {
       background: var(--tag-bg);
       color: var(--accent);
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
       font-weight: 600;
     }
     .timer-badge {
-      font-family: monospace;
-      font-size: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
       color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 0.35rem;
     }
-    .timer-badge.active { color: var(--warning); }
+    .timer-badge.active { color: var(--warning); font-weight: 600; }
     .q-prompt {
-      font-size: 1.2rem;
-      line-height: 1.65;
+      font-size: 1.15rem;
+      line-height: 1.68;
       font-weight: 600;
       min-width: 0;
       overflow-wrap: break-word;
     }
     .highlight-ip {
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 0.1rem 0.4rem;
-      border-radius: 4px;
+      background: var(--accent-soft);
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.96em;
+      font-size: 0.94em;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
-    /* Cisco IOS CLI / Topology Exhibit Block */
+    /* Cisco IOS CLI / Topology Exhibit Block (Theme-Adaptive) */
     .cli-exhibit {
       margin-top: 0.85rem;
       background: var(--terminal-bg);
-      border: 1px solid #263348;
+      border: 1px solid var(--terminal-border);
       border-left: 3px solid var(--accent);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 0.85rem 1rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 400;
-      line-height: 1.55;
-      color: #e2e8f0;
+      line-height: 1.58;
+      color: var(--terminal-text);
       overflow-x: auto;
       white-space: pre;
     }
-    .cli-exhibit .cli-muted { color: #64748b; }
-    .cli-exhibit .cli-hl { color: #38bdf8; font-weight: 600; }
-    .cli-exhibit .cli-warn { color: #f87171; font-weight: 600; }
+    .cli-exhibit .cli-muted { color: var(--terminal-muted); }
+    .cli-exhibit .cli-hl { color: var(--terminal-hl); font-weight: 600; }
+    .cli-exhibit .cli-warn { color: var(--terminal-warn); font-weight: 600; }
 
     /* Interaction Area */
     .interaction-area {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
       min-width: 0;
     }
     .input-row {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
     input[type="text"] {
       flex: 1;
       min-width: 0;
-      background: var(--bg);
+      background: var(--panel-subtle);
       border: 2px solid var(--card-border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 0.75rem 1rem;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    input[type="text"]:focus {
-      border-color: var(--accent);
-    }
+    input[type="text"]:focus { border-color: var(--accent); }
     input[type="text"].wrong { border-color: var(--danger); }
     input[type="text"].correct { border-color: var(--success); }
 
     .btn-primary {
       background: var(--accent);
       flex-shrink: 0;
-      color: #0f172a;
+      color: var(--on-accent);
       border: none;
-      padding: 0.75rem 1.5rem;
-      font-size: 1rem;
+      padding: 0.75rem 1.45rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.18s;
       white-space: nowrap;
     }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -284,41 +441,42 @@
       background: transparent;
       color: var(--text-muted);
       border: 1px dashed var(--card-border);
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
+      padding: 0.48rem 0.95rem;
+      border-radius: 7px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       align-self: flex-start;
+      transition: color 0.18s, border-color 0.18s;
     }
     .btn-reveal:hover { color: var(--text-main); border-color: var(--text-muted); }
 
     /* Binary Choice (Yes / No) */
     .choice-group {
       display: flex;
-      gap: 1rem;
+      gap: 0.85rem;
     }
     .choice-btn {
       flex: 1;
-      background: var(--bg);
+      background: var(--panel-subtle);
       border: 2px solid var(--card-border);
       color: var(--text-main);
-      padding: 0.85rem;
-      font-size: 1.05rem;
+      padding: 0.82rem;
+      font-size: 1rem;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: border-color 0.18s, background-color 0.18s;
     }
     .choice-btn:hover:not(.locked) { border-color: var(--accent); }
-    .choice-btn.correct { border-color: var(--success); background: rgba(52, 211, 153, 0.12); color: var(--success); }
-    .choice-btn.wrong { border-color: var(--danger); background: rgba(248, 113, 113, 0.12); color: var(--danger); }
+    .choice-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
     .choice-btn.locked { cursor: default; }
 
-    /* 4-Option Exam Multiple Choice (A / B / C / D) */
+    /* 4-Option Multiple Choice (A / B / C / D) */
     .mcq-group {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
     .mcq-btn {
       width: 100%;
@@ -327,32 +485,32 @@
       align-items: flex-start;
       gap: 0.75rem;
       text-align: left;
-      background: var(--bg);
-      border: 2px solid var(--card-border);
+      background: var(--panel-subtle);
+      border: 1.5px solid var(--card-border);
       color: var(--text-main);
-      padding: 0.75rem 1rem;
-      font-size: 0.95rem;
-      line-height: 1.45;
-      border-radius: 8px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.93rem;
+      line-height: 1.48;
+      border-radius: 9px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.18s, background-color 0.18s;
     }
     .mcq-btn:hover:not(.locked) {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.05);
+      background: var(--accent-soft);
     }
     .mcq-key {
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.65rem;
-      height: 1.65rem;
+      width: 1.6rem;
+      height: 1.6rem;
       border-radius: 5px;
       background: var(--tag-bg);
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     .mcq-text {
@@ -368,60 +526,63 @@
     }
     .mcq-btn.correct {
       border-color: var(--success);
-      background: rgba(52, 211, 153, 0.12);
+      background: var(--success-soft);
     }
     .mcq-btn.correct .mcq-key {
       background: var(--success);
-      color: #0f172a;
+      color: #ffffff;
     }
     .mcq-btn.wrong {
       border-color: var(--danger);
-      background: rgba(248, 113, 113, 0.12);
+      background: var(--danger-soft);
     }
     .mcq-btn.wrong .mcq-key {
       background: var(--danger);
-      color: #0f172a;
+      color: #ffffff;
     }
     .mcq-btn.locked { cursor: default; }
 
-    /* Answer & CCNA Breakdown Section */
+    /* Answer & Step-by-Step Breakdown Section */
     .answer-box {
       border-top: 1px solid var(--card-border);
-      padding-top: 1.25rem;
+      padding-top: 1.15rem;
       display: none;
-      animation: slideDownFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: slideDownFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes slideDownFade {
-      from { opacity: 0; transform: translateY(-8px); }
+      from { opacity: 0; transform: translateY(-6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .result-badge {
       display: inline-block;
-      font-weight: bold;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.7rem;
     }
-    .result-correct { background: rgba(52, 211, 153, 0.2); color: var(--success); }
-    .result-wrong { background: rgba(248, 113, 113, 0.2); color: var(--danger); }
+    .result-correct { background: var(--success-soft); color: var(--success); }
+    .result-wrong { background: var(--danger-soft); color: var(--danger); }
+    .result-revealed { background: var(--tag-bg); color: var(--text-main); }
     .correct-answer-text {
-      font-size: 1.05rem;
-      font-weight: bold;
-      margin-bottom: 1rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
       line-height: 1.5;
     }
 
-    /* CCNA Magic Number Breakdown Panel */
+    /* Breakdown Panel */
     .ccna-breakdown {
-      background: rgba(15, 23, 42, 0.7);
-      border-left: 4px solid var(--accent);
-      padding: 1rem 1.25rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.9rem;
-      line-height: 1.7;
+      background: var(--panel-subtle);
+      border: 1px solid var(--card-border);
+      border-left: 3.5px solid var(--accent);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.89rem;
+      line-height: 1.68;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
       overflow-x: auto;
     }
     .magic-step {
@@ -432,7 +593,7 @@
     }
     .step-label {
       color: var(--accent);
-      font-weight: bold;
+      font-weight: 700;
       min-width: 150px;
     }
     .eval-list {
@@ -442,34 +603,35 @@
       width: 100%;
       margin-top: 0.2rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
     .eval-item {
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(30, 41, 59, 0.7);
+      padding: 0.28rem 0.55rem;
+      border-radius: 5px;
+      background: var(--eval-bg);
     }
     .eval-item.win {
       border-left: 3px solid var(--success);
-      background: rgba(52, 211, 153, 0.1);
+      background: var(--success-soft);
     }
     .eval-item.miss {
       opacity: 0.85;
       border-left: 3px solid var(--danger);
+      background: var(--danger-soft);
     }
 
-    /* Bottom Action Row */
     .action-row {
       display: flex;
       justify-content: flex-end;
       gap: 0.75rem;
+      margin-top: 1.15rem;
     }
 
-    /* CCNA Cheat Sheet Collapsible Panel */
+    /* Unified Quick Reference Drawer */
     .cheat-sheet-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
     }
     .cheat-sheet-header {
@@ -480,15 +642,39 @@
       align-items: center;
       gap: 0.5rem;
       user-select: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--accent);
     }
     .cheat-sheet-content {
-      padding: 1rem;
+      padding: 0.95rem 1rem 1.05rem;
       border-top: 1px solid var(--card-border);
       display: none;
       overflow-x: auto;
+    }
+    .ref-tabs {
+      display: inline-flex;
+      background: var(--panel-subtle);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+    .ref-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.16s, color 0.16s;
+    }
+    .ref-tab.active {
+      background: var(--accent);
+      color: var(--on-accent);
     }
     table.cheat-table {
       width: 100%;
@@ -498,200 +684,141 @@
     }
     table.cheat-table th, table.cheat-table td {
       border: 1px solid var(--card-border);
-      padding: 0.4rem 0.5rem;
+      padding: 0.42rem 0.5rem;
     }
-    table.cheat-table th { background: rgba(56, 189, 248, 0.1); color: var(--accent); }
-    table.cheat-table tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    table.cheat-table th { background: var(--accent-soft); color: var(--accent); }
+    table.cheat-table tr:nth-child(even) { background: var(--panel-subtle); }
 
     .shortcut-hint {
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-top: 0.5rem;
+      margin-top: 0.25rem;
       line-height: 1.5;
     }
 
     /* Mobile Responsive Layout */
     @media (max-width: 640px) {
-      body {
-        padding: 0.75rem 0.5rem 2rem;
-      }
-      .container {
-        gap: 0.85rem;
-      }
+      body { padding: 0.75rem 0.55rem 2rem; }
+      .container { gap: 0.8rem; }
       header {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.75rem;
+        gap: 0.65rem;
       }
-      .header-left {
-        justify-content: space-between;
-      }
+      .header-left { justify-content: space-between; }
       .header-right {
-        justify-content: space-between;
         width: 100%;
-        gap: 0.5rem;
+        justify-content: space-between;
+        gap: 0.45rem;
       }
-      .lang-switcher {
-        flex-shrink: 0;
+      .theme-label { display: none; }
+      .nav-panel { padding: 0.65rem 0.7rem; }
+      .track-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
       }
-      .stats-bar {
-        flex: 1;
-        justify-content: space-around;
-        padding: 0.35rem 0.5rem;
-        gap: 0.5rem;
-      }
-      .controls {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.6rem;
-        padding: 0.75rem;
-      }
-      .control-group {
+      .track-tab { text-align: center; padding: 0.42rem 0.45rem; font-size: 0.8rem; }
+      .nav-tools {
         width: 100%;
         justify-content: space-between;
       }
-      .control-group select {
-        flex: 1;
-        min-width: 0;
-        max-width: 65%;
-      }
+      .pill-select { flex: 1; min-width: 0; }
       .card {
         padding: 1.2rem 0.95rem;
-        gap: 1.15rem;
-        border-radius: 10px;
+        gap: 1.05rem;
+        border-radius: 12px;
       }
-      .q-prompt {
-        font-size: 1.05rem;
-        line-height: 1.55;
-      }
-      .cli-exhibit {
-        font-size: 0.75rem;
-        padding: 0.65rem 0.75rem;
-      }
-      /* Stack input and submit button vertically on mobile to prevent horizontal overflow */
+      .q-prompt { font-size: 1.04rem; line-height: 1.55; }
+      .cli-exhibit { font-size: 0.75rem; padding: 0.65rem 0.75rem; }
       .input-row {
         flex-direction: column;
         width: 100%;
-        gap: 0.65rem;
+        gap: 0.6rem;
       }
       input[type="text"] {
         width: 100%;
         min-width: 0;
-        padding: 0.75rem 0.85rem;
+        padding: 0.72rem 0.85rem;
         font-size: 1rem;
       }
       .btn-primary {
         width: 100%;
-        padding: 0.8rem 1rem;
-        text-align: center;
+        padding: 0.78rem 1rem;
         display: flex;
         align-items: center;
         justify-content: center;
       }
-      .btn-reveal {
-        width: 100%;
-        text-align: center;
-        padding: 0.65rem 1rem;
-      }
-      .choice-group {
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-      .mcq-btn {
-        padding: 0.65rem 0.75rem;
-        font-size: 0.85rem;
-        gap: 0.55rem;
-      }
-      .action-row {
-        width: 100%;
-      }
-      .action-row .btn-primary {
-        width: 100%;
-      }
-      .magic-step {
-        flex-direction: column;
-        gap: 0.2rem;
-      }
-      .step-label {
-        min-width: auto;
-      }
-      .cheat-sheet-content {
-        padding: 0.5rem;
-      }
-      table.cheat-table {
-        font-size: 0.72rem;
-      }
-      table.cheat-table th, table.cheat-table td {
-        padding: 0.35rem 0.2rem;
-      }
+      .btn-reveal { width: 100%; text-align: center; padding: 0.6rem 1rem; }
+      .choice-group { flex-direction: column; gap: 0.6rem; }
+      .mcq-btn { padding: 0.65rem 0.75rem; font-size: 0.85rem; gap: 0.55rem; }
+      .action-row { width: 100%; }
+      .magic-step { flex-direction: column; gap: 0.2rem; }
+      .step-label { min-width: auto; }
+      .cheat-sheet-content { padding: 0.65rem 0.55rem; }
+      table.cheat-table { font-size: 0.72rem; }
+      table.cheat-table th, table.cheat-table td { padding: 0.35rem 0.22rem; }
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Header: Title, Language Switcher & Stats -->
+  <!-- Slim Header: Brand, Compact Stats Pill, Theme Switcher & Language Switcher -->
   <header>
     <div class="header-left">
-      <h1>Subnet Master <span class="badge" id="appBadge">IPv4 / IPv6 実践演習 v3.1.0</span></h1>
+      <h1>Subnet Master <span class="badge" id="appBadge">IPv4 / IPv6 v3.2</span></h1>
+      <div class="stats-pill">
+        <span>🔥 <strong class="streak-val" id="statStreak">0</strong> <span id="labelStreak">連続</span></span>
+        <span class="stats-sep">·</span>
+        <span>✓ <strong class="acc-val" id="statAccuracy">0%</strong> (<span id="statTotal">0</span>)</span>
+      </div>
     </div>
+
     <div class="header-right">
-      <!-- Language Switcher (Default: Japanese) -->
-      <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="ja">日本語</button>
-        <button class="lang-btn" data-lang="en">English</button>
-        <button class="lang-btn" data-lang="zh">中文</button>
+      <!-- Theme Switcher (Default: Soft Nord Dark) -->
+      <div class="segmented-group" id="themeSwitcher" role="group">
+        <button type="button" class="seg-btn theme-btn active" data-theme-val="nord" title="Soft Nord Dark">🌙 <span class="theme-label" id="themeLabelNord">暗夜</span></button>
+        <button type="button" class="seg-btn theme-btn" data-theme-val="sepia" title="Warm Sepia Paper">📖 <span class="theme-label" id="themeLabelSepia">暖紙</span></button>
+        <button type="button" class="seg-btn theme-btn" data-theme-val="daylight" title="Clean Daylight">☀️ <span class="theme-label" id="themeLabelDaylight">ライト</span></button>
       </div>
 
-      <div class="stats-bar">
-        <div class="stat-item">
-          <span class="stat-val streak" id="statStreak">0</span>
-          <span class="stat-label" id="labelStreak">連続正解</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-val" id="statTotal">0</span>
-          <span class="stat-label" id="labelTotal">回答数</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-val accuracy" id="statAccuracy">0%</span>
-          <span class="stat-label" id="labelAccuracy">正答率</span>
-        </div>
+      <!-- Language Switcher (Default: Japanese) -->
+      <div class="segmented-group" id="langSwitcher" role="group">
+        <button type="button" class="seg-btn lang-btn active" data-lang="ja">日本語</button>
+        <button type="button" class="seg-btn lang-btn" data-lang="en">EN</button>
+        <button type="button" class="seg-btn lang-btn" data-lang="zh">中文</button>
       </div>
     </div>
   </header>
 
-  <!-- Controls & Filters -->
-  <div class="controls">
-    <div class="control-group">
-      <label for="categorySelect" id="labelCategory">出題タイプ：</label>
-      <select id="categorySelect">
-        <!-- Options dynamically injected via JS i18n -->
-      </select>
+  <!-- Two-Tier Navigation Panel (Track Tabs + On-Demand Sub-Topic Chips) -->
+  <nav class="nav-panel">
+    <div class="nav-top-row">
+      <div class="track-tabs" id="trackTabs" role="tablist">
+        <button type="button" class="track-tab active" data-track="MIXED" id="trackBtnMIXED">🔀 総合混合</button>
+        <button type="button" class="track-tab" data-track="V4_CORE" id="trackBtnV4_CORE">⚡ IPv4 基礎</button>
+        <button type="button" class="track-tab" data-track="V4_APPLIED" id="trackBtnV4_APPLIED">🛠️ IPv4 応用</button>
+        <button type="button" class="track-tab" data-track="IPV6" id="trackBtnIPV6">🌐 IPv6 演習</button>
+      </div>
+
+      <div class="nav-tools">
+        <div id="prefixScopeWrap">
+          <select id="prefixScope" class="pill-select" aria-label="Prefix Scope"></select>
+        </div>
+        <button type="button" class="pill-toggle" id="flashcardToggleBtn">🃏 暗算: OFF</button>
+        <button type="button" class="pill-toggle timer-on" id="timerToggleBtn">⏱ タイマー: OFF</button>
+      </div>
     </div>
 
-    <div class="control-group">
-      <label for="prefixScope" id="labelScope">プレフィックス範囲：</label>
-      <select id="prefixScope">
-        <!-- Options dynamically injected via JS i18n -->
-      </select>
+    <div class="sub-topic-row" id="subTopicRow">
+      <!-- Dynamically populated sub-topic chips -->
     </div>
+  </nav>
 
-    <div class="control-group">
-      <label for="modeSelect" id="labelMode">モード：</label>
-      <select id="modeSelect">
-        <!-- Options dynamically injected via JS i18n -->
-      </select>
-    </div>
-
-    <!-- Stopwatch Toggle (Default: OFF) -->
-    <div class="control-group">
-      <button class="btn-secondary" id="timerToggleBtn">⏱ タイマー: OFF</button>
-    </div>
-  </div>
-
-  <!-- Main Question Card -->
-  <div class="card">
+  <!-- Focus Question Card -->
+  <main class="card">
     <div class="q-meta">
       <span class="q-category" id="qTypeBadge">サブネット計算</span>
       <span class="timer-badge" id="timerDisplay">⏱ <span id="timerVal">OFF</span></span>
@@ -703,92 +830,72 @@
 
     <!-- User Interaction Area -->
     <div class="interaction-area" id="interactionArea">
-      <!-- Text Input Mode -->
       <div class="input-row" id="textInputRow">
         <input type="text" id="answerInput" placeholder="回答を入力してEnter" autocomplete="off" spellcheck="false">
-        <button class="btn-primary" id="submitBtn">送信 (Enter)</button>
+        <button type="button" class="btn-primary" id="submitBtn">送信 (Enter)</button>
       </div>
 
-      <!-- Binary Choice Mode (Yes / No) -->
       <div class="choice-group" id="choiceGroup" style="display: none;">
-        <button class="choice-btn" id="choiceBtnYes" data-choice="YES">はい (同一サブネット)</button>
-        <button class="choice-btn" id="choiceBtnNo" data-choice="NO">いいえ (別サブネット)</button>
+        <button type="button" class="choice-btn" id="choiceBtnYes" data-choice="YES">はい (同一サブネット)</button>
+        <button type="button" class="choice-btn" id="choiceBtnNo" data-choice="NO">いいえ (別サブネット)</button>
       </div>
 
-      <!-- 4-Option Multiple Choice Mode (A / B / C / D) -->
-      <div class="mcq-group" id="mcqGroup" style="display: none;">
-        <!-- Dynamically rendered A, B, C, D buttons -->
-      </div>
+      <div class="mcq-group" id="mcqGroup" style="display: none;"></div>
 
-      <button class="btn-reveal" id="revealBtn">🤔 解説を見る (またはSpace)</button>
+      <button type="button" class="btn-reveal" id="revealBtn">🤔 解説を見る (諦める)</button>
     </div>
 
-    <!-- Answer Result & CCNA Explanation -->
+    <!-- Expandable Solution Breakdown -->
     <div class="answer-box" id="answerBox">
       <div id="resultStatus"></div>
       <div class="correct-answer-text">
         <span id="targetAnswerLabel">正解:</span> <span class="highlight-ip" id="targetAnswer"></span>
       </div>
 
-      <div class="ccna-breakdown" id="ccnaBreakdown">
-        <!-- Dynamically injected step-by-step breakdown -->
-      </div>
+      <div class="ccna-breakdown" id="ccnaBreakdown"></div>
 
-      <div class="action-row" style="margin-top: 1.25rem;">
-        <button class="btn-primary" id="nextBtn">次の問題 (Enter)</button>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="nextBtn">次の問題 (Enter)</button>
       </div>
     </div>
-  </div>
+  </main>
 
-  <!-- CCNA Cheat Sheet: Magic Number & Wildcard Reference -->
-  <div class="cheat-sheet-card">
+  <!-- Single Unified Quick Reference Drawer (IPv4 + IPv6 Tabs) -->
+  <div class="cheat-sheet-card" id="cheatSheetCard">
     <div class="cheat-sheet-header" id="cheatSheetToggle">
-      <span id="cheatSheetTitle">📖 CCNA 必須：マジックナンバー・ワイルドカード早見表</span>
+      <span id="cheatSheetTitle">📖 クイックリファレンス (IPv4 早見表 / IPv6 要点)</span>
       <span id="cheatArrow">▼ クリックして展開</span>
     </div>
     <div class="cheat-sheet-content" id="cheatSheetContent">
-      <table class="cheat-table">
-        <thead>
-          <tr id="cheatTableHead"></tr>
-        </thead>
-        <tbody id="cheatTableBody"></tbody>
-      </table>
-      <div id="cheatSheetTip" style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;">
-        <!-- Dynamically populated via i18n -->
+      <div class="ref-tabs" role="tablist">
+        <button type="button" class="ref-tab active" id="refTabIpv4" data-ref-tab="ipv4">IPv4 マジックナンバー</button>
+        <button type="button" class="ref-tab" id="refTabIpv6" data-ref-tab="ipv6">IPv6 プレフィックス・CLI</button>
+      </div>
+
+      <div id="refPaneIpv4">
+        <table class="cheat-table">
+          <thead><tr id="cheatTableHead"></tr></thead>
+          <tbody id="cheatTableBody"></tbody>
+        </table>
+        <div id="cheatSheetTip" style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;"></div>
+      </div>
+
+      <div id="refPaneIpv6" style="display: none;">
+        <table class="cheat-table">
+          <thead><tr id="ipv6CheatTableHead"></tr></thead>
+          <tbody id="ipv6CheatTableBody"></tbody>
+        </table>
+        <div id="ipv6CheatSheetTip" style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;"></div>
       </div>
     </div>
   </div>
 
-  <!-- IPv6 Cheat Sheet: Prefixes, EUI-64 & Routing Reference -->
-  <div class="cheat-sheet-card" id="ipv6CheatSheetCard">
-    <div class="cheat-sheet-header" id="ipv6CheatSheetToggle">
-      <span id="ipv6CheatSheetTitle">📖 IPv6 クイックリファレンス</span>
-      <span id="ipv6CheatArrow">▼ クリックして展開</span>
-    </div>
-    <div class="cheat-sheet-content" id="ipv6CheatSheetContent">
-      <table class="cheat-table">
-        <thead>
-          <tr id="ipv6CheatTableHead"></tr>
-        </thead>
-        <tbody id="ipv6CheatTableBody"></tbody>
-      </table>
-      <div id="ipv6CheatSheetTip" style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;">
-        <!-- Dynamically populated via i18n -->
-      </div>
-    </div>
-  </div>
-
-  <div class="shortcut-hint" id="shortcutHint">
-    ショートカット: [Enter] 送信 / 次の問題 | [Space] 答え・解説表示 | [A-D / 1-4] 選択肢回答
-  </div>
-  <div class="shortcut-hint" id="disclaimerNote" style="opacity: 0.72; margin-top: -0.5rem;">
-    ※ 本ツールの問題はすべてアルゴリズムにより自動生成された独自の演習であり、実際の試験問題ではありません。
-  </div>
+  <div class="shortcut-hint" id="shortcutHint"></div>
+  <div class="shortcut-hint" id="disclaimerNote" style="opacity: 0.72; margin-top: -0.35rem;"></div>
 </div>
-
 <script>
 /**
- * Subnet Master v3.1.0 - Dual-Stack IPv4 & IPv6 Internationalization Dictionary
+ * Subnet Master v3.2.0 - Dual-Stack IPv4 & IPv6 Internationalization Dictionary
  * Supports Japanese (JA), English (EN), and Simplified Chinese (ZH)
  * Designed for Cisco Certified Network Associate (CCNA 200-301) study & practice.
  */
@@ -2227,6 +2334,179 @@ Object.keys(IPV6_I18N_PATCH).forEach(langKey => {
   };
 });
 
+// Subnet Master v3.2.0 UI i18n patch (ja, en, zh)
+const V320_UI_PATCH = {
+  ja: {
+    appBadge: "IPv4 / IPv6 v3.2",
+    themes: {
+      nord: "暗夜",
+      sepia: "暖紙",
+      daylight: "ライト"
+    },
+    tracks: {
+      MIXED: "🔀 総合混合",
+      V4_CORE: "⚡ IPv4 基礎",
+      V4_APPLIED: "🛠️ IPv4 応用",
+      IPV6: "🌐 IPv6 演習"
+    },
+    shortScopes: {
+      ALL: "/8 〜 /30 (全範囲)",
+      CLASS_C: "Class C (/24~/30)",
+      CLASS_B: "Class B (/16~/23)",
+      CLASS_A: "Class A (/8~/15)"
+    },
+    flashcardBtnOff: "🃏 暗算: OFF",
+    flashcardBtnOn: "🃏 暗算: ON",
+    timerShortOff: "⏱ タイマー: OFF",
+    timerShortOn: "⏱ タイマー: ON",
+    chipAll: "すべて (ランダム)",
+    subTopicLabel: "テーマ:",
+    chips: {
+      NET_ID: "ネットワークID",
+      BROADCAST: "ブロードキャスト",
+      HOST_BOUNDS: "利用可能ホスト範囲",
+      MASK_CONVERT: "マスク / CIDR / 2進数",
+      VALID_HOSTS: "ホスト数・サブネット数",
+      SAME_SUBNET: "同一サブネット判定",
+      LPM_ROUTING: "ルーティング LPM 検索",
+      SIM_SUBNET_LAB: "N番目サブネット・IF",
+      VLSM_DESIGN: "VLSM 設計・境界整列",
+      WILDCARD_ACL: "ワイルドカード・ACL",
+      ROUTE_SUMMARY: "CIDR 経路集約",
+      IP_TROUBLESHOOT: "マスク・GW 障害修正",
+      IPV6_COMPRESS: "RFC 5952 短縮表記",
+      IPV6_EUI64: "EUI-64・動的設定 CLI",
+      IPV6_SUBNET_LAB: "/48〜/64・/127 分割",
+      IPV6_STATIC_ROUTE: "静的/フローティング・LPM",
+      IPV6_ADDR_TYPES: "GUA / ULA / LLA 種別"
+    },
+    unifiedCheatTitle: "📖 クイックリファレンス (IPv4 早見表 / IPv6 要点)",
+    refTabs: {
+      ipv4: "IPv4 マジックナンバー",
+      ipv6: "IPv6 プレフィックス・CLI"
+    }
+  },
+  en: {
+    appBadge: "IPv4 & IPv6 v3.2",
+    themes: {
+      nord: "Nord",
+      sepia: "Sepia",
+      daylight: "Light"
+    },
+    tracks: {
+      MIXED: "🔀 All Mixed",
+      V4_CORE: "⚡ IPv4 Core",
+      V4_APPLIED: "🛠️ IPv4 Applied",
+      IPV6: "🌐 IPv6 Suite"
+    },
+    shortScopes: {
+      ALL: "/8 ~ /30 (All)",
+      CLASS_C: "Class C (/24~/30)",
+      CLASS_B: "Class B (/16~/23)",
+      CLASS_A: "Class A (/8~/15)"
+    },
+    flashcardBtnOff: "🃏 Flashcard: OFF",
+    flashcardBtnOn: "🃏 Flashcard: ON",
+    timerShortOff: "⏱ Timer: OFF",
+    timerShortOn: "⏱ Timer: ON",
+    chipAll: "All Random",
+    subTopicLabel: "Topic:",
+    chips: {
+      NET_ID: "Network ID",
+      BROADCAST: "Broadcast Address",
+      HOST_BOUNDS: "Usable Host Bounds",
+      MASK_CONVERT: "Mask / CIDR / Binary",
+      VALID_HOSTS: "Hosts & Subnets Count",
+      SAME_SUBNET: "Same Subnet Check",
+      LPM_ROUTING: "Routing LPM Lookup",
+      SIM_SUBNET_LAB: "Nth Subnet & Interface",
+      VLSM_DESIGN: "VLSM & Alignment",
+      WILDCARD_ACL: "Wildcard & OSPF/ACL",
+      ROUTE_SUMMARY: "CIDR Summarization",
+      IP_TROUBLESHOOT: "Bad Mask & Gateway Fix",
+      IPV6_COMPRESS: "RFC 5952 Compression",
+      IPV6_EUI64: "EUI-64 & Dynamic CLI",
+      IPV6_SUBNET_LAB: "Prefix /48-/64 & /127",
+      IPV6_STATIC_ROUTE: "Static/Floating & LPM",
+      IPV6_ADDR_TYPES: "GUA / ULA / LLA Scope"
+    },
+    unifiedCheatTitle: "📖 Quick Reference (IPv4 & IPv6 Cheat Sheet)",
+    refTabs: {
+      ipv4: "IPv4 Subnetting",
+      ipv6: "IPv6 Prefixes & CLI"
+    }
+  },
+  zh: {
+    appBadge: "IPv4 / IPv6 v3.2",
+    themes: {
+      nord: "柔和暗夜",
+      sepia: "暖纸护眼",
+      daylight: "清新浅色"
+    },
+    tracks: {
+      MIXED: "🔀 双栈混合",
+      V4_CORE: "⚡ IPv4 基础",
+      V4_APPLIED: "🛠️ IPv4 进阶",
+      IPV6: "🌐 IPv6 专项"
+    },
+    shortScopes: {
+      ALL: "/8 ~ /30 (全范围)",
+      CLASS_C: "Class C (/24~/30)",
+      CLASS_B: "Class B (/16~/23)",
+      CLASS_A: "Class A (/8~/15)"
+    },
+    flashcardBtnOff: "🃏 翻牌: OFF",
+    flashcardBtnOn: "🃏 翻牌: ON",
+    timerShortOff: "⏱ 计时: OFF",
+    timerShortOn: "⏱ 计时: ON",
+    chipAll: "全部随机",
+    subTopicLabel: "题型:",
+    chips: {
+      NET_ID: "网络地址",
+      BROADCAST: "广播地址",
+      HOST_BOUNDS: "可用主机范围",
+      MASK_CONVERT: "掩码 / CIDR / 二进制",
+      VALID_HOSTS: "主机与子网数量",
+      SAME_SUBNET: "同网段判定",
+      LPM_ROUTING: "路由 LPM 查找",
+      SIM_SUBNET_LAB: "第 N 子网与接口",
+      VLSM_DESIGN: "VLSM 规划与对齐",
+      WILDCARD_ACL: "通配符与 OSPF/ACL",
+      ROUTE_SUMMARY: "CIDR 路由汇总",
+      IP_TROUBLESHOOT: "掩码与网关排错",
+      IPV6_COMPRESS: "RFC 5952 地址压缩",
+      IPV6_EUI64: "EUI-64 与动态 CLI",
+      IPV6_SUBNET_LAB: "/48-/64 与 /127 划分",
+      IPV6_STATIC_ROUTE: "静态/浮动路由与 LPM",
+      IPV6_ADDR_TYPES: "GUA / ULA / LLA 类型"
+    },
+    unifiedCheatTitle: "📖 速查手册 (IPv4 魔术数字 & IPv6 速查)",
+    refTabs: {
+      ipv4: "IPv4 魔术数字",
+      ipv6: "IPv6 前缀与 CLI"
+    }
+  }
+};
+
+
+Object.keys(V320_UI_PATCH).forEach(langKey => {
+  const base = I18N[langKey];
+  const p32 = V320_UI_PATCH[langKey];
+  base.appBadge = p32.appBadge;
+  base.themes = p32.themes;
+  base.tracks = p32.tracks;
+  base.shortScopes = p32.shortScopes;
+  base.flashcardBtnOff = p32.flashcardBtnOff;
+  base.flashcardBtnOn = p32.flashcardBtnOn;
+  base.timerShortOff = p32.timerShortOff;
+  base.timerShortOn = p32.timerShortOn;
+  base.chipAll = p32.chipAll;
+  base.subTopicLabel = p32.subTopicLabel;
+  base.chips = p32.chips;
+  base.unifiedCheatTitle = p32.unifiedCheatTitle;
+  base.refTabs = p32.refTabs;
+});
+
 /**
  * IPv4 & IPv6 Bitwise Subnetting and Routing Calculation Core
  */
@@ -3246,9 +3526,21 @@ function populateIpv6QuestionTexts(q, t) {
 /**
  * Global Application State (Default: JA, Timer OFF)
  */
+const TRACK_ITEMS = {
+  V4_CORE: ['NET_ID', 'BROADCAST', 'HOST_BOUNDS', 'MASK_CONVERT', 'VALID_HOSTS', 'SAME_SUBNET'],
+  V4_APPLIED: ['LPM_ROUTING', 'SIM_SUBNET_LAB', 'VLSM_DESIGN', 'WILDCARD_ACL', 'ROUTE_SUMMARY', 'IP_TROUBLESHOOT'],
+  IPV6: ['IPV6_COMPRESS', 'IPV6_EUI64', 'IPV6_SUBNET_LAB', 'IPV6_STATIC_ROUTE', 'IPV6_ADDR_TYPES']
+};
+
 const state = {
   lang: 'ja',
+  theme: 'nord',
+  activeTrack: 'MIXED',
+  activeSubTopic: 'TRACK_ALL',
+  flashcardMode: false,
   timerEnabled: false,
+  refTab: 'ipv4',
+  userPinnedRefTab: false,
   currentQuestion: null,
   answered: false,
   answeredAt: 0,
@@ -3390,9 +3682,21 @@ function pickCategory(selectedCat) {
 /**
  * Question Data Builders (Language-Independent Mathematical Structures)
  */
+function resolveActiveCategory() {
+  if (state.activeTrack === 'MIXED') return 'ALL';
+  if (state.activeSubTopic && state.activeSubTopic !== 'TRACK_ALL') {
+    return state.activeSubTopic;
+  }
+  if (state.activeTrack === 'V4_CORE') return 'CORE_DRILL';
+  if (state.activeTrack === 'V4_APPLIED') return 'EXAM_HARD';
+  if (state.activeTrack === 'IPV6') return 'IPV6_ALL';
+  return 'ALL';
+}
+
 function createQuestion() {
-  const scope = document.getElementById('prefixScope').value || 'ALL';
-  const rawCategory = document.getElementById('categorySelect').value || 'ALL';
+  const scopeEl = document.getElementById('prefixScope');
+  const scope = (scopeEl && scopeEl.value) || 'ALL';
+  const rawCategory = resolveActiveCategory();
   const category = pickCategory(rawCategory);
 
   let q = {
@@ -4692,19 +4996,161 @@ function updateChoiceButtonStates(q) {
 /**
  * Load & Render New Question
  */
-function updateScopeControlState() {
-  const catSel = document.getElementById('categorySelect');
-  const scopeSel = document.getElementById('prefixScope');
-  if (!catSel || !scopeSel) return;
-  const catVal = catSel.value || 'ALL';
-  const isIpv6Only = (catVal === 'IPV6_ALL' || catVal.startsWith('IPV6_'));
-  scopeSel.disabled = isIpv6Only;
-  scopeSel.style.opacity = isIpv6Only ? '0.5' : '1';
+function initTheme() {
+  let saved = 'nord';
+  try {
+    const val = window.localStorage && window.localStorage.getItem('subnet_master_theme');
+    if (val && ['nord', 'sepia', 'daylight'].includes(val)) saved = val;
+  } catch (e) {}
+  setTheme(saved, false);
 }
 
+function setTheme(theme, persist = true) {
+  if (!['nord', 'sepia', 'daylight'].includes(theme)) theme = 'nord';
+  state.theme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-theme-val') === theme);
+  });
+  if (persist) {
+    try {
+      if (window.localStorage) window.localStorage.setItem('subnet_master_theme', theme);
+    } catch (e) {}
+  }
+}
+
+function setRefTab(tab, isManual = false) {
+  if (!['ipv4', 'ipv6'].includes(tab)) return;
+  state.refTab = tab;
+  if (isManual) state.userPinnedRefTab = true;
+
+  const t4 = document.getElementById('refTabIpv4');
+  const t6 = document.getElementById('refTabIpv6');
+  const p4 = document.getElementById('refPaneIpv4');
+  const p6 = document.getElementById('refPaneIpv6');
+  if (t4) t4.classList.toggle('active', tab === 'ipv4');
+  if (t6) t6.classList.toggle('active', tab === 'ipv6');
+  if (p4) p4.style.display = tab === 'ipv4' ? 'block' : 'none';
+  if (p6) p6.style.display = tab === 'ipv6' ? 'block' : 'none';
+}
+
+function renderNavControls() {
+  const t = getT();
+
+  // Sync Tier 1 track tabs
+  document.querySelectorAll('.track-tab').forEach(btn => {
+    const tr = btn.getAttribute('data-track');
+    btn.classList.toggle('active', tr === state.activeTrack);
+    if (t.tracks && t.tracks[tr]) {
+      btn.textContent = t.tracks[tr];
+    }
+  });
+
+  // Hide IPv4 scope selector completely when IPv6 track is active
+  const scopeWrap = document.getElementById('prefixScopeWrap');
+  const scopeSel = document.getElementById('prefixScope');
+  if (scopeWrap) {
+    scopeWrap.style.display = (state.activeTrack === 'IPV6') ? 'none' : 'block';
+  }
+  if (scopeSel) {
+    scopeSel.disabled = (state.activeTrack === 'IPV6');
+  }
+
+  // Sync Tier 2 sub-topic chips
+  const subRow = document.getElementById('subTopicRow');
+  if (!subRow) return;
+  if (state.activeTrack === 'MIXED' || !TRACK_ITEMS[state.activeTrack]) {
+    subRow.style.display = 'none';
+    subRow.innerHTML = '';
+    return;
+  }
+
+  const items = TRACK_ITEMS[state.activeTrack];
+  if (state.activeSubTopic !== 'TRACK_ALL' && !items.includes(state.activeSubTopic)) {
+    state.activeSubTopic = 'TRACK_ALL';
+  }
+
+  const allChip = `<button type="button" class="topic-chip ${state.activeSubTopic === 'TRACK_ALL' ? 'active' : ''}" data-sub="TRACK_ALL">${escapeHtml(t.chipAll)}</button>`;
+  const itemChips = items.map(catKey =>
+    `<button type="button" class="topic-chip ${state.activeSubTopic === catKey ? 'active' : ''}" data-sub="${catKey}">${escapeHtml(t.chips[catKey])}</button>`
+  ).join('');
+
+  subRow.innerHTML = `<span class="sub-topic-label">${escapeHtml(t.subTopicLabel)}</span>${allChip}${itemChips}`;
+  subRow.style.display = 'flex';
+
+  subRow.querySelectorAll('.topic-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      setSubTopic(chip.getAttribute('data-sub'));
+    });
+  });
+}
+
+function setTrack(track) {
+  if (!['MIXED', 'V4_CORE', 'V4_APPLIED', 'IPV6'].includes(track)) return;
+  state.activeTrack = track;
+  state.activeSubTopic = 'TRACK_ALL';
+  renderNavControls();
+  loadNewQuestion();
+}
+
+function setSubTopic(subKey) {
+  state.activeSubTopic = subKey || 'TRACK_ALL';
+  renderNavControls();
+  loadNewQuestion();
+}
+
+function syncInteractionVisibility() {
+  const t = getT();
+  const q = state.currentQuestion;
+  if (!q) return;
+
+  const textRow = document.getElementById('textInputRow');
+  const choiceGroup = document.getElementById('choiceGroup');
+  const mcqGroup = document.getElementById('mcqGroup');
+  const inputEl = document.getElementById('answerInput');
+  const revealBtn = document.getElementById('revealBtn');
+
+  if (state.flashcardMode) {
+    textRow.style.display = 'none';
+    choiceGroup.style.display = 'none';
+    mcqGroup.style.display = 'none';
+    revealBtn.textContent = t.revealBtnFlashcard;
+  } else {
+    revealBtn.textContent = t.revealBtnPractice;
+    if (q.type === 'MCQ') {
+      textRow.style.display = 'none';
+      choiceGroup.style.display = 'none';
+      mcqGroup.style.display = 'flex';
+    } else if (q.type === 'CHOICE') {
+      textRow.style.display = 'none';
+      mcqGroup.style.display = 'none';
+      choiceGroup.style.display = 'flex';
+    } else {
+      choiceGroup.style.display = 'none';
+      mcqGroup.style.display = 'none';
+      textRow.style.display = 'flex';
+      if (!state.answered && inputEl) inputEl.focus();
+    }
+  }
+}
+
+function toggleFlashcardMode() {
+  state.flashcardMode = !state.flashcardMode;
+  const t = getT();
+  const fcBtn = document.getElementById('flashcardToggleBtn');
+  if (fcBtn) {
+    fcBtn.textContent = state.flashcardMode ? t.flashcardBtnOn : t.flashcardBtnOff;
+    fcBtn.classList.toggle('active', state.flashcardMode);
+  }
+  syncInteractionVisibility();
+}
+
+/**
+ * Load & Render New Question
+ */
 function loadNewQuestion() {
   const t = getT();
-  updateScopeControlState();
+  renderNavControls();
   state.answered = false;
   state.lastResult = null;
   state.currentQuestion = createQuestion();
@@ -4712,6 +5158,10 @@ function loadNewQuestion() {
   const q = state.currentQuestion;
   document.getElementById('qTypeBadge').textContent = q.badge;
   document.getElementById('qPrompt').innerHTML = q.prompt;
+
+  if (!state.userPinnedRefTab) {
+    setRefTab(q.category.startsWith('IPV6_') ? 'ipv6' : 'ipv4', false);
+  }
 
   // Reset answer box and input state (preserving viewport stability)
   document.getElementById('answerBox').style.display = 'none';
@@ -4721,36 +5171,9 @@ function loadNewQuestion() {
   inputEl.className = '';
   inputEl.placeholder = q.placeholder;
 
-  const textRow = document.getElementById('textInputRow');
-  const choiceGroup = document.getElementById('choiceGroup');
-  const mcqGroup = document.getElementById('mcqGroup');
-  const mode = document.getElementById('modeSelect').value;
-
   updateChoiceButtonStates(q);
-
-  if (q.type === 'MCQ') {
-    textRow.style.display = 'none';
-    choiceGroup.style.display = 'none';
-    mcqGroup.style.display = 'flex';
-    renderMcqOptions(q);
-  } else if (q.type === 'CHOICE') {
-    textRow.style.display = 'none';
-    mcqGroup.style.display = 'none';
-    choiceGroup.style.display = mode === 'FLASHCARD' ? 'none' : 'flex';
-  } else {
-    choiceGroup.style.display = 'none';
-    mcqGroup.style.display = 'none';
-    if (mode === 'FLASHCARD') {
-      textRow.style.display = 'none';
-    } else {
-      textRow.style.display = 'flex';
-      inputEl.focus();
-    }
-  }
-
-  document.getElementById('revealBtn').textContent = (mode === 'FLASHCARD')
-    ? t.revealBtnFlashcard
-    : t.revealBtnPractice;
+  if (q.type === 'MCQ') renderMcqOptions(q);
+  syncInteractionVisibility();
 
   // Stopwatch handling (disabled by default)
   clearInterval(state.timerInterval);
@@ -4804,7 +5227,7 @@ function handleAnswer(userVal) {
   const inputEl = document.getElementById('answerInput');
 
   if (isRevealed) {
-    resultStatus.innerHTML = `<span class="result-badge" style="background:#475569; color:#f8fafc;">${t.resRevealed}</span>`;
+    resultStatus.innerHTML = `<span class="result-badge result-revealed">${t.resRevealed}</span>`;
   } else if (isCorrect) {
     resultStatus.innerHTML = `<span class="result-badge result-correct">${t.resCorrect}</span>`;
     if (q.type === 'TEXT') inputEl.classList.add('correct');
@@ -4844,21 +5267,26 @@ function updateLanguageUI() {
 
   document.getElementById('appBadge').textContent = t.appBadge;
   document.getElementById('labelStreak').textContent = t.labelStreak;
-  document.getElementById('labelTotal').textContent = t.labelTotal;
-  document.getElementById('labelAccuracy').textContent = t.labelAccuracy;
-  document.getElementById('labelCategory').textContent = t.labelCategory;
-  document.getElementById('labelScope').textContent = t.labelScope;
-  document.getElementById('labelMode').textContent = t.labelMode;
   document.getElementById('submitBtn').textContent = t.submitBtn;
   document.getElementById('nextBtn').textContent = t.nextBtn;
   document.getElementById('choiceBtnYes').textContent = t.choiceYes;
   document.getElementById('choiceBtnNo').textContent = t.choiceNo;
-  document.getElementById('cheatSheetTitle').textContent = t.cheatTitle;
-  document.getElementById('cheatSheetTip').innerHTML = t.cheatTip;
   document.getElementById('shortcutHint').textContent = t.shortcutHint;
   const discEl = document.getElementById('disclaimerNote');
   if (discEl) discEl.textContent = t.disclaimerNote;
   document.getElementById('targetAnswerLabel').textContent = t.targetAnswerLabel;
+
+  // Theme labels
+  document.getElementById('themeLabelNord').textContent = t.themes.nord;
+  document.getElementById('themeLabelSepia').textContent = t.themes.sepia;
+  document.getElementById('themeLabelDaylight').textContent = t.themes.daylight;
+
+  // Unified Quick Reference Drawer
+  document.getElementById('cheatSheetTitle').textContent = t.unifiedCheatTitle;
+  document.getElementById('refTabIpv4').textContent = t.refTabs.ipv4;
+  document.getElementById('refTabIpv6').textContent = t.refTabs.ipv6;
+  document.getElementById('cheatSheetTip').innerHTML = t.cheatTip;
+  document.getElementById('ipv6CheatSheetTip').innerHTML = t.ipv6CheatTip;
 
   const cheatContent = document.getElementById('cheatSheetContent');
   const isCheatOpen = cheatContent && cheatContent.style.display === 'block';
@@ -4884,15 +5312,6 @@ function updateLanguageUI() {
     `).join('');
   }
 
-  // Sync IPv6 cheat sheet drawer
-  const v6TitleEl = document.getElementById('ipv6CheatSheetTitle');
-  if (v6TitleEl) v6TitleEl.textContent = t.ipv6CheatTitle;
-  const v6TipEl = document.getElementById('ipv6CheatSheetTip');
-  if (v6TipEl) v6TipEl.innerHTML = t.ipv6CheatTip;
-  const v6Content = document.getElementById('ipv6CheatSheetContent');
-  const isV6Open = v6Content && v6Content.style.display === 'block';
-  const v6Arrow = document.getElementById('ipv6CheatArrow');
-  if (v6Arrow) v6Arrow.textContent = isV6Open ? t.cheatClose : t.cheatOpen;
   const v6HeadEl = document.getElementById('ipv6CheatTableHead');
   if (v6HeadEl) {
     v6HeadEl.innerHTML = t.ipv6CheatHeadCols.map(col => `<th>${escapeHtml(col)}</th>`).join('');
@@ -4909,46 +5328,43 @@ function updateLanguageUI() {
     `).join('');
   }
 
+  // Toggle buttons (Flashcard & Timer)
+  const fcBtn = document.getElementById('flashcardToggleBtn');
+  if (fcBtn) {
+    fcBtn.textContent = state.flashcardMode ? t.flashcardBtnOn : t.flashcardBtnOff;
+    fcBtn.classList.toggle('active', state.flashcardMode);
+  }
+
   const timerBtn = document.getElementById('timerToggleBtn');
   if (state.timerEnabled) {
-    timerBtn.textContent = t.timerBtnOn;
+    timerBtn.textContent = t.timerShortOn;
     timerBtn.classList.add('active');
   } else {
-    timerBtn.textContent = t.timerBtnOff;
+    timerBtn.textContent = t.timerShortOff;
     timerBtn.classList.remove('active');
     const timerVal = document.getElementById('timerVal');
     if (timerVal) timerVal.textContent = t.timerDisplayOff;
   }
 
-  // Refresh dropdown options while preserving current selections
-  const catSel = document.getElementById('categorySelect');
-  const curCat = catSel.value || 'ALL';
-  catSel.innerHTML = Object.entries(t.categories)
-    .map(([k, v]) => `<option value="${k}" ${k === curCat ? 'selected' : ''}>${v}</option>`)
-    .join('');
-
+  // Refresh compact IPv4 scope selector preserving current value
   const scopeSel = document.getElementById('prefixScope');
   const curScope = scopeSel.value || 'ALL';
-  scopeSel.innerHTML = Object.entries(t.scopes)
+  scopeSel.innerHTML = Object.entries(t.shortScopes)
     .map(([k, v]) => `<option value="${k}" ${k === curScope ? 'selected' : ''}>${v}</option>`)
     .join('');
 
-  const modeSel = document.getElementById('modeSelect');
-  const curMode = modeSel.value || 'INPUT';
-  modeSel.innerHTML = Object.entries(t.modes)
-    .map(([k, v]) => `<option value="${k}" ${k === curMode ? 'selected' : ''}>${v}</option>`)
-    .join('');
+  renderNavControls();
 
   const revealBtn = document.getElementById('revealBtn');
   if (revealBtn) {
-    revealBtn.textContent = (curMode === 'FLASHCARD') ? t.revealBtnFlashcard : t.revealBtnPractice;
+    revealBtn.textContent = state.flashcardMode ? t.revealBtnFlashcard : t.revealBtnPractice;
   }
 
   if (state.answered && state.lastResult) {
     const resultStatus = document.getElementById('resultStatus');
     if (resultStatus) {
       if (state.lastResult.isRevealed) {
-        resultStatus.innerHTML = `<span class="result-badge" style="background:#475569; color:#f8fafc;">${t.resRevealed}</span>`;
+        resultStatus.innerHTML = `<span class="result-badge result-revealed">${t.resRevealed}</span>`;
       } else if (state.lastResult.isCorrect) {
         resultStatus.innerHTML = `<span class="result-badge result-correct">${t.resCorrect}</span>`;
       } else {
@@ -4996,7 +5412,7 @@ function toggleTimer() {
   const timerVal = document.getElementById('timerVal');
 
   if (state.timerEnabled) {
-    timerBtn.textContent = t.timerBtnOn;
+    timerBtn.textContent = t.timerShortOn;
     timerBtn.classList.add('active');
     timerBadge.classList.add('active');
     state.startTime = Date.now();
@@ -5007,7 +5423,7 @@ function toggleTimer() {
       timerVal.textContent = `${elapsed}s`;
     }, 100);
   } else {
-    timerBtn.textContent = t.timerBtnOff;
+    timerBtn.textContent = t.timerShortOff;
     timerBtn.classList.remove('active');
     timerBadge.classList.remove('active');
     clearInterval(state.timerInterval);
@@ -5030,7 +5446,20 @@ document.getElementById('nextBtn').addEventListener('click', () => {
   loadNewQuestion();
 });
 
+document.getElementById('flashcardToggleBtn').addEventListener('click', toggleFlashcardMode);
 document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+
+document.querySelectorAll('.track-tab').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    setTrack(e.currentTarget.getAttribute('data-track'));
+  });
+});
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    setTheme(e.currentTarget.getAttribute('data-theme-val'));
+  });
+});
 
 document.querySelectorAll('.choice-btn').forEach(btn => {
   btn.addEventListener('click', (e) => {
@@ -5047,26 +5476,14 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   });
 });
 
-document.getElementById('categorySelect').addEventListener('change', loadNewQuestion);
 document.getElementById('prefixScope').addEventListener('change', loadNewQuestion);
-document.getElementById('modeSelect').addEventListener('change', loadNewQuestion);
+
+document.getElementById('refTabIpv4').addEventListener('click', () => setRefTab('ipv4', true));
+document.getElementById('refTabIpv6').addEventListener('click', () => setRefTab('ipv6', true));
 
 document.getElementById('cheatSheetToggle').addEventListener('click', () => {
   const content = document.getElementById('cheatSheetContent');
   const arrow = document.getElementById('cheatArrow');
-  const t = getT();
-  if (content.style.display === 'block') {
-    content.style.display = 'none';
-    arrow.textContent = t.cheatOpen;
-  } else {
-    content.style.display = 'block';
-    arrow.textContent = t.cheatClose;
-  }
-});
-
-document.getElementById('ipv6CheatSheetToggle').addEventListener('click', () => {
-  const content = document.getElementById('ipv6CheatSheetContent');
-  const arrow = document.getElementById('ipv6CheatArrow');
   const t = getT();
   if (content.style.display === 'block') {
     content.style.display = 'none';
@@ -5090,7 +5507,7 @@ document.addEventListener('keydown', (e) => {
       if (now - (state.answeredAt || 0) > 350) {
         loadNewQuestion();
       }
-    } else if (q && q.type === 'TEXT') {
+    } else if (!state.flashcardMode && q && q.type === 'TEXT') {
       state.answeredAt = now;
       handleAnswer(document.getElementById('answerInput').value);
     }
@@ -5108,7 +5525,7 @@ document.addEventListener('keydown', (e) => {
   }
 
   // Keyboard shortcuts [A-D] or [1-4] for Multiple Choice & [Y/N] for Binary Choice
-  if (!state.answered && !isTyping && q) {
+  if (!state.answered && !state.flashcardMode && !isTyping && q) {
     const keyUpper = e.key.toUpperCase();
     if (q.type === 'MCQ') {
       const mapNum = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
@@ -5132,7 +5549,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Initialize Application (Default: Japanese, Timer OFF)
+// Initialize Application (Default: Soft Nord Dark theme, Japanese, Timer OFF, Dual-Stack Mixed)
+initTheme();
 updateLanguageUI();
 loadNewQuestion();
 

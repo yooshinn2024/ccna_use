@@ -1,10 +1,10 @@
-# CCNA Subnet Master v3.1.0
+# CCNA Subnet Master v3.2.0
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-brightgreen.svg)]()
 [![Exam](https://img.shields.io/badge/Exam-Cisco%20CCNA%20200--301-049fd9.svg)]()
 [![Languages](https://img.shields.io/badge/Languages-JA%20%7C%20EN%20%7C%20ZH-orange.svg)]()
-[![Version](https://img.shields.io/badge/Version-3.1.0-blueviolet.svg)]()
+[![Version](https://img.shields.io/badge/Version-3.2.0-blueviolet.svg)]()
 
 > An enterprise-grade, zero-dependency procedural IPv4 & IPv6 dual-stack subnetting trainer and algorithmic practice engine purpose-built for networking students and Cisco Certified Network Associate (CCNA 200-301) candidates.
 
@@ -17,16 +17,22 @@
 
 ---
 
-## 🚀 What's New in v3.1.0
+## 🚀 What's New in v3.2.0
 
-Version 3.1.0 expands **CCNA Subnet Master** into a full **Dual-Stack IPv4 & IPv6 Algorithmic Practice Suite (17 Categories)**. Alongside the established 12 IPv4 speed-drill and applied-networking tracks, v3.1.0 introduces an 8-hextet IPv6 algorithmic core, Cisco IOS IPv6 CLI exhibits, RFC 5952 compression drills, Modified EUI-64 derivations, multi-site IPv6 prefix subnetting, and 128-bit Longest Prefix Match routing evaluations.
+Version 3.2.0 introduces a **Minimalist Eye-Care UI Overhaul** designed for long, distraction-free study sessions across lighting environments, building on the **17-Category Dual-Stack IPv4 & IPv6 Algorithmic Practice Suite** introduced in the v3.x architecture.
 
-### Highlights of v3.1.0
-- **17 Dual-Stack Networking Practice Categories**: Organized into **Suite 1: IPv4 Core Speed Drills (1–6)**, **Suite 2: IPv4 Applied Networking Scenarios (7–12)**, and **Suite 3: IPv6 Addressing, Configuration & Routing Suite (13–17)**.
-- **Full IPv4 (`/8` ~ `/30` + `/0`, `/31`, `/32`) & IPv6 (`/0`, `/48`–`/64`, `/127`, `/128`) Coverage**: Balanced IPv4 Class A/B/C drills with RFC 3021 `/31` links alongside IPv6 nibble and non-nibble prefix boundaries, RFC 6164 `/127` point-to-point router links, Subnet-Router Anycast (`::0`) avoidance, and `/128` loopback host routes.
-- **Interactive Cisco IOS Terminal Exhibits (IPv4 & IPv6)**: Renders authentic `show ip route`, `show ipv6 route`, `show ip interface brief`, `ipv6 unicast-routing`, interface assignment CLI blocks, and `% Bad mask` diagnostic errors.
-- **Dual Input Modes & Keyboard-First Navigation**: Seamlessly switch between **4-Option Multiple Choice** (with `[A]`–`[D]` / `[1]`–`[4]` shortcuts), **Flexible Text Input** (supporting `IP/CIDR`, `IP Mask`, and compressed/canonical IPv6 syntax), and **Mental Math Flashcard Mode**.
-- **Collapsible Dual Reference Cheat Sheets**: Quick-reference drawers featuring both the **IPv4 Multi-Octet Magic Number Drawer** (`/8` through `/32`) and the **IPv6 Prefix, EUI-64 & Routing CLI Drawer** (RFC 5952 rules, `FF:FE` + 7th-bit inversion, scope prefixes, and IOS commands).
+### Highlights of v3.2.0
+- **Two-Tier Topic Navigation**: Replaces the 22-item monolithic dropdown with a 4-track segmented tab bar (**All Mixed**, **IPv4 Core 1–6**, **IPv4 Applied 7–12**, **IPv6 Suite 13–17**) paired with an on-demand row of concise sub-topic pill chips. The chip row stays hidden in **All Mixed**, and the IPv4 Class A/B/C scope selector automatically hides when **IPv6 Suite 13–17** is active.
+- **Three Eye-Friendly Color Themes (`localStorage` Persisted)**:
+  - **Soft Nord Dark (Default)**: Low-glare slate-blue dark palette with warm off-white text and ice-blue accents for extended evening practice.
+  - **Warm Sepia Paper**: E-reader warm paper palette with deep charcoal ink and forest sage accents for daytime reading comfort.
+  - **Clean Daylight**: Crisp cloud-gray light theme with soft indigo accents.
+  - **Theme-Adaptive Cisco IOS Exhibits (`cli-exhibit`)**: Terminal exhibit blocks adapt smoothly to the active palette so light themes avoid harsh high-contrast black boxes.
+- **Slim Header, 1-Click Mode Pills & Unified Quick-Reference Drawer**:
+  - Compact inline header statistics pill to maximize question viewport space.
+  - 1-click **Flashcard Mode** and **Stopwatch Timer** toggle pills right in the practice controls.
+  - **Single Collapsible Quick-Reference Drawer** unifying IPv4 Magic Numbers and IPv6 Prefixes/CLI under internal `[IPv4]` / `[IPv6]` tabs, auto-switching with the active question unless manually pinned.
+- **17 Dual-Stack Networking Practice Categories**: Organized across **IPv4 Core 1–6**, **IPv4 Applied 7–12**, and **IPv6 Suite 13–17**, covering full IPv4 (`/8`–`/30` + `/0`, `/31`, `/32`) and IPv6 (`/0`, `/48`–`/64`, `/127`, `/128`) arithmetic, RFC 5952 compression, Modified EUI-64, Subnet-Router Anycast avoidance, and 128-bit Longest Prefix Match routing.
 
 ---
 
@@ -95,23 +101,24 @@ In accordance with Cisco Official Cert Guides (Wendell Odom) and Jeremy's IT Lab
 
 ---
 
-## 🖥️ Interactive Cisco IOS Exhibits & Keyboard Workflow
+## 🖥️ Eye-Care UI, Cisco IOS Exhibits & Keyboard Workflow
 
-- **Authentic Cisco Terminal Blocks**: Styled terminal panels rendering standard Cisco IOS command outputs (`show ip route`, `show ipv6 route`, `show ip interface brief`, `ipv6 unicast-routing`, `ipv6 address` blocks, and CLI syntax diagnostics).
+- **Two-Tier Topic Navigation**: A 4-track segmented tab bar (**All Mixed**, **IPv4 Core 1–6**, **IPv4 Applied 7–12**, **IPv6 Suite 13–17**) pairs with an on-demand row of concise sub-topic pill chips (hidden in **All Mixed**, and automatically hiding the IPv4 Class A/B/C scope selector in **IPv6 Suite 13–17**).
+- **Three Eye-Friendly Color Themes (`localStorage` Persisted)**: Switch anytime between **Soft Nord Dark (Default)** (low-glare slate-blue dark palette with warm off-white text and ice-blue accents), **Warm Sepia Paper** (e-reader warm paper palette with deep charcoal ink and forest sage accents), and **Clean Daylight** (crisp cloud-gray light theme with soft indigo accents).
+- **Theme-Adaptive Cisco IOS Terminal Blocks (`cli-exhibit`)**: Styled terminal panels rendering standard Cisco IOS command outputs (`show ip route`, `show ipv6 route`, `show ip interface brief`, `ipv6 unicast-routing`, `ipv6 address` blocks, and CLI syntax diagnostics) with palette-matched contrast so light themes avoid harsh black boxes.
+- **Slim Header & 1-Click Mode Pills**: A compact inline header statistics pill saves vertical space, while 1-click **Flashcard Mode** and **Stopwatch Timer** toggle pills let you switch between unhurried study and sub-20-second speed drills immediately.
 - **Dual Input Methods**:
   - **Multiple Choice**: Standard 4-option questions with keyboard shortcuts `[A]`, `[B]`, `[C]`, `[D]` (or `[1]`, `[2]`, `[3]`, `[4]`).
   - **Flexible Text Input**: High-speed entry accepting IPv4 CIDR notation (`192.168.1.0/24`), traditional IPv4 IP/Mask format (`192.168.1.0 255.255.255.0`), and RFC 5952 IPv6 notation.
-- **Mental Math Flashcard Mode**: Hide inputs and practice pure mental deduction with one-key answer reveals.
-- **Speed Drills & Optional Timer**: Stopwatch timer is disabled by default for deliberate study, and can be toggled on for sub-20-second speed drills.
 - **Zero-Jump Layout**: Viewport locking and a 350ms anti-bounce mechanism prevent layout shifts when revealing answers.
 
 ---
 
-## 📊 Collapsible Dual Reference Cheat Sheets
+## 📊 Unified Collapsible Quick-Reference Drawer
 
-Two collapsible in-app reference drawers provide instant lookups for both IPv4 and IPv6 drills:
+A **Single Collapsible Quick-Reference Drawer** combines both IPv4 and IPv6 study tables under internal **`[IPv4]`** and **`[IPv6]`** tabs. The drawer automatically switches to match the active question's IP family unless manually pinned by the learner:
 
-### IPv4 Multi-Octet Magic Number Drawer (`/8` – `/32`)
+### `[IPv4]` Magic Number & Wildcard Reference (`/8` – `/32`)
 - Prefix length (`/8` through `/32`)
 - Dotted-decimal subnet masks
 - Borrowed host/subnet bits
@@ -119,11 +126,11 @@ Two collapsible in-app reference drawers provide instant lookups for both IPv4 a
 - Usable host counts ($2^H - 2$)
 - Inverted wildcard mask bytes
 
-### IPv6 Prefix, EUI-64 & Routing CLI Drawer
+### `[IPv6]` Prefix, EUI-64 & Routing CLI Reference
 - **RFC 5952 Compression Rules**: Leading-zero suppression, single `::` longest-run rule (leftmost tie-break), and trailing-zero preservation
 - **Nibble & Bit-Level Prefix Stepping**: `/48`–`/64` subnet increments (including non-nibble boundaries like `/50`→`/54` and `/56`→`/62`), `/127` RFC 6164 p2p links, `/128` host routes, and `::0` Subnet-Router Anycast awareness
 - **Modified EUI-64 Conversion**: 48-bit MAC split + `FF:FE` insertion + 7th-bit (U/L bit) inversion (`byte0 ^ 0x02`)
-- **IPv6 Address Scopes & IOS CLI**: `2000::/3` (GUA), `FC00::/7` / `FD00::/8` (ULA), `FE80::/10` (LLA), `FF00::/8` (`FF02::1`, `FF02::2`, `FF02::1:FF00:0/104`), `ipv6 unicast-routing`, `ipv6 address`, and `ipv6 route` syntax
+- **IPv6 Address Scopes & IOS CLI Syntax**: `2000::/3` (GUA), `FC00::/7` / `FD00::/8` (ULA), `FE80::/10` (LLA), `FF00::/8` (`FF02::1`, `FF02::2`, `FF02::1:FF00:0/104`), `ipv6 unicast-routing`, `ipv6 address`, and `ipv6 route` syntax
 
 ---
 
