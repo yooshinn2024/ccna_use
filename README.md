@@ -1,27 +1,27 @@
-# CCNA Subnet Master v3.2.0
+# CCNA Subnet Master v3.2.1
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Web%20%2F%20PWA-brightgreen.svg)]()
 [![Exam](https://img.shields.io/badge/Exam-Cisco%20CCNA%20200--301-049fd9.svg)]()
 [![Languages](https://img.shields.io/badge/Languages-JA%20%7C%20EN%20%7C%20ZH-orange.svg)]()
-[![Version](https://img.shields.io/badge/Version-3.2.0-blueviolet.svg)]()
+[![Version](https://img.shields.io/badge/Version-3.2.1-blueviolet.svg)]()
 
 > An enterprise-grade, zero-dependency procedural IPv4 & IPv6 dual-stack subnetting trainer and algorithmic practice engine purpose-built for networking students and Cisco Certified Network Associate (CCNA 200-301) candidates.
 
 ---
 
-## 🌐 Live Demo
+## Live Demo
 
 - **Custom Domain**: [https://subnet.yooshinngotanidea.com](https://subnet.yooshinngotanidea.com)
 - **GitHub Pages**: [https://yooshinn2024.github.io/ccna_use/](https://yooshinn2024.github.io/ccna_use/)
 
 ---
 
-## 🚀 What's New in v3.2.0
+## What's New in v3.2.1
 
-Version 3.2.0 introduces a **Minimalist Eye-Care UI Overhaul** designed for long, distraction-free study sessions across lighting environments, building on the **17-Category Dual-Stack IPv4 & IPv6 Algorithmic Practice Suite** introduced in the v3.x architecture.
+Version 3.2.1 introduces a **Minimalist Eye-Care UI Overhaul** designed for long, distraction-free study sessions across lighting environments, building on the **17-Category Dual-Stack IPv4 & IPv6 Algorithmic Practice Suite** introduced in the v3.x architecture.
 
-### Highlights of v3.2.0
+### Highlights of v3.2.1
 - **Two-Tier Topic Navigation**: Replaces the 22-item monolithic dropdown with a 4-track segmented tab bar (**All Mixed**, **IPv4 Core 1–6**, **IPv4 Applied 7–12**, **IPv6 Suite 13–17**) paired with an on-demand row of concise sub-topic pill chips. The chip row stays hidden in **All Mixed**, and the IPv4 Class A/B/C scope selector automatically hides when **IPv6 Suite 13–17** is active.
 - **Three Eye-Friendly Color Themes (`localStorage` Persisted)**:
   - **Soft Nord Dark (Default)**: Low-glare slate-blue dark palette with warm off-white text and ice-blue accents for extended evening practice.
@@ -36,7 +36,7 @@ Version 3.2.0 introduces a **Minimalist Eye-Care UI Overhaul** designed for long
 
 ---
 
-## 🎯 17 Dual-Stack Networking Practice Categories
+## 17 Dual-Stack Networking Practice Categories
 
 Questions are algorithmically generated and partitioned into three distinct preparation tracks:
 
@@ -68,7 +68,7 @@ Covers 128-bit IPv6 addressing mechanics, Cisco IOS interface configuration, and
 
 ---
 
-## ⚡ Prefix Difficulty & Practical Networking Distribution
+## Prefix Difficulty & Practical Networking Distribution
 
 | Scope | Prefix Range | Focus | Practical Networking Distribution |
 | :--- | :--- | :--- | :--- |
@@ -88,7 +88,7 @@ Covers 128-bit IPv6 addressing mechanics, Cisco IOS interface configuration, and
 
 ---
 
-## 🧠 The "Magic Number" Step-by-Step Breakdown
+## The "Magic Number" Step-by-Step Breakdown
 
 In accordance with Cisco Official Cert Guides (Wendell Odom) and Jeremy's IT Lab, the solution engine breaks down every question using the **Magic Number (Block Size)** mental math technique:
 
@@ -101,7 +101,7 @@ In accordance with Cisco Official Cert Guides (Wendell Odom) and Jeremy's IT Lab
 
 ---
 
-## 🖥️ Eye-Care UI, Cisco IOS Exhibits & Keyboard Workflow
+## Eye-Care UI, Cisco IOS Exhibits & Keyboard Workflow
 
 - **Two-Tier Topic Navigation**: A 4-track segmented tab bar (**All Mixed**, **IPv4 Core 1–6**, **IPv4 Applied 7–12**, **IPv6 Suite 13–17**) pairs with an on-demand row of concise sub-topic pill chips (hidden in **All Mixed**, and automatically hiding the IPv4 Class A/B/C scope selector in **IPv6 Suite 13–17**).
 - **Three Eye-Friendly Color Themes (`localStorage` Persisted)**: Switch anytime between **Soft Nord Dark (Default)** (low-glare slate-blue dark palette with warm off-white text and ice-blue accents), **Warm Sepia Paper** (e-reader warm paper palette with deep charcoal ink and forest sage accents), and **Clean Daylight** (crisp cloud-gray light theme with soft indigo accents).
@@ -114,7 +114,7 @@ In accordance with Cisco Official Cert Guides (Wendell Odom) and Jeremy's IT Lab
 
 ---
 
-## 📊 Unified Collapsible Quick-Reference Drawer
+## Unified Collapsible Quick-Reference Drawer
 
 A **Single Collapsible Quick-Reference Drawer** combines both IPv4 and IPv6 study tables under internal **`[IPv4]`** and **`[IPv6]`** tabs. The drawer automatically switches to match the active question's IP family unless manually pinned by the learner:
 
@@ -134,7 +134,7 @@ A **Single Collapsible Quick-Reference Drawer** combines both IPv4 and IPv6 stud
 
 ---
 
-## 🌍 Tri-Lingual Support (i18n)
+## Tri-Lingual Support (i18n)
 
 Switch languages instantaneously without resetting active streaks or question state:
 - **Japanese (`JA` - Default)**: Aligned with standard Japanese Cisco networking and CCNA 200-301 curriculum.
@@ -143,7 +143,7 @@ Switch languages instantaneously without resetting active streaks or question st
 
 ---
 
-## 🛠️ Technical Stack & Architecture
+## Technical Stack & Architecture
 
 - **Zero-Dependency Single-Page Architecture**: Written in pure HTML5, modern CSS3, and vanilla ES6 JavaScript. No build step, no npm packages, no CDN requirements.
 - **Dual-Stack Algorithmic Engines**:
@@ -155,7 +155,7 @@ For complete mathematical models, routing decision algorithms, and software arch
 
 ---
 
-## 📱 Mobile & PWA Usage
+## Mobile & PWA Usage
 
 1. Open the application in **Safari (iOS)** or **Chrome (Android)**.
 2. Tap the **Share** / **Menu** button and select **"Add to Home Screen"**.
@@ -163,7 +163,7 @@ For complete mathematical models, routing decision algorithms, and software arch
 
 ---
 
-## ⚖️ Disclaimer
+## Disclaimer
 
 > **Independent Educational Tool**: All exercises, IPv4 and IPv6 addresses, routing tables, and CLI scenarios in this project are **100% algorithmically synthesized at runtime** using standard RFC IPv4 bitwise arithmetic, RFC 4291 / RFC 5952 / RFC 6164 IPv6 addressing rules, and public networking principles. This repository contains zero actual certification exam items or proprietary materials.
 >
@@ -171,6 +171,6 @@ For complete mathematical models, routing decision algorithms, and software arch
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).

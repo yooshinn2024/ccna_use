@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subnet Master v3.2.0 - IPv4 &amp; IPv6 Subnetting &amp; Routing Practice</title>
+  <title>Subnet Master v3.2.1 - IPv4 &amp; IPv6 Subnetting &amp; Routing Practice</title>
   <style>
     /* Theme 1 (Default): Soft Nord Dark — low-glare slate blue for comfortable focus */
     :root, [data-theme="nord"] {
@@ -712,7 +712,7 @@
         justify-content: space-between;
         gap: 0.45rem;
       }
-      .theme-label { display: none; }
+      .seg-btn { padding: 0.26rem 0.46rem; font-size: 0.74rem; }
       .nav-panel { padding: 0.65rem 0.7rem; }
       .track-tabs {
         display: grid;
@@ -768,20 +768,20 @@
   <!-- Slim Header: Brand, Compact Stats Pill, Theme Switcher & Language Switcher -->
   <header>
     <div class="header-left">
-      <h1>Subnet Master <span class="badge" id="appBadge">IPv4 / IPv6 v3.2</span></h1>
+      <h1>Subnet Master <span class="badge" id="appBadge">IPv4 / IPv6 v3.2.1</span></h1>
       <div class="stats-pill">
-        <span>🔥 <strong class="streak-val" id="statStreak">0</strong> <span id="labelStreak">連続</span></span>
+        <span><span id="labelStreak">連続正解</span> <strong class="streak-val" id="statStreak">0</strong></span>
         <span class="stats-sep">·</span>
-        <span>✓ <strong class="acc-val" id="statAccuracy">0%</strong> (<span id="statTotal">0</span>)</span>
+        <span><span id="labelAccuracy">正答率</span> <strong class="acc-val" id="statAccuracy">0%</strong> (<span id="statTotal">0</span>)</span>
       </div>
     </div>
 
     <div class="header-right">
       <!-- Theme Switcher (Default: Soft Nord Dark) -->
       <div class="segmented-group" id="themeSwitcher" role="group">
-        <button type="button" class="seg-btn theme-btn active" data-theme-val="nord" title="Soft Nord Dark">🌙 <span class="theme-label" id="themeLabelNord">暗夜</span></button>
-        <button type="button" class="seg-btn theme-btn" data-theme-val="sepia" title="Warm Sepia Paper">📖 <span class="theme-label" id="themeLabelSepia">暖紙</span></button>
-        <button type="button" class="seg-btn theme-btn" data-theme-val="daylight" title="Clean Daylight">☀️ <span class="theme-label" id="themeLabelDaylight">ライト</span></button>
+        <button type="button" class="seg-btn theme-btn active" data-theme-val="nord" title="Soft Nord Dark"><span class="theme-label" id="themeLabelNord">暗夜</span></button>
+        <button type="button" class="seg-btn theme-btn" data-theme-val="sepia" title="Warm Sepia Paper"><span class="theme-label" id="themeLabelSepia">暖紙</span></button>
+        <button type="button" class="seg-btn theme-btn" data-theme-val="daylight" title="Clean Daylight"><span class="theme-label" id="themeLabelDaylight">ライト</span></button>
       </div>
 
       <!-- Language Switcher (Default: Japanese) -->
@@ -797,18 +797,18 @@
   <nav class="nav-panel">
     <div class="nav-top-row">
       <div class="track-tabs" id="trackTabs" role="tablist">
-        <button type="button" class="track-tab active" data-track="MIXED" id="trackBtnMIXED">🔀 総合混合</button>
-        <button type="button" class="track-tab" data-track="V4_CORE" id="trackBtnV4_CORE">⚡ IPv4 基礎</button>
-        <button type="button" class="track-tab" data-track="V4_APPLIED" id="trackBtnV4_APPLIED">🛠️ IPv4 応用</button>
-        <button type="button" class="track-tab" data-track="IPV6" id="trackBtnIPV6">🌐 IPv6 演習</button>
+        <button type="button" class="track-tab active" data-track="MIXED" id="trackBtnMIXED">総合混合</button>
+        <button type="button" class="track-tab" data-track="V4_CORE" id="trackBtnV4_CORE">IPv4 基礎</button>
+        <button type="button" class="track-tab" data-track="V4_APPLIED" id="trackBtnV4_APPLIED">IPv4 応用</button>
+        <button type="button" class="track-tab" data-track="IPV6" id="trackBtnIPV6">IPv6 演習</button>
       </div>
 
       <div class="nav-tools">
         <div id="prefixScopeWrap">
           <select id="prefixScope" class="pill-select" aria-label="Prefix Scope"></select>
         </div>
-        <button type="button" class="pill-toggle" id="flashcardToggleBtn">🃏 暗算: OFF</button>
-        <button type="button" class="pill-toggle timer-on" id="timerToggleBtn">⏱ タイマー: OFF</button>
+        <button type="button" class="pill-toggle" id="flashcardToggleBtn">暗算: OFF</button>
+        <button type="button" class="pill-toggle timer-on" id="timerToggleBtn">タイマー: OFF</button>
       </div>
     </div>
 
@@ -821,7 +821,7 @@
   <main class="card">
     <div class="q-meta">
       <span class="q-category" id="qTypeBadge">サブネット計算</span>
-      <span class="timer-badge" id="timerDisplay">⏱ <span id="timerVal">OFF</span></span>
+      <span class="timer-badge" id="timerDisplay"><span id="timerPrefix">時間:</span> <span id="timerVal">OFF</span></span>
     </div>
 
     <div class="q-prompt" id="qPrompt">
@@ -842,7 +842,7 @@
 
       <div class="mcq-group" id="mcqGroup" style="display: none;"></div>
 
-      <button type="button" class="btn-reveal" id="revealBtn">🤔 解説を見る (諦める)</button>
+      <button type="button" class="btn-reveal" id="revealBtn">解説を見る (諦める)</button>
     </div>
 
     <!-- Expandable Solution Breakdown -->
@@ -863,8 +863,8 @@
   <!-- Single Unified Quick Reference Drawer (IPv4 + IPv6 Tabs) -->
   <div class="cheat-sheet-card" id="cheatSheetCard">
     <div class="cheat-sheet-header" id="cheatSheetToggle">
-      <span id="cheatSheetTitle">📖 クイックリファレンス (IPv4 早見表 / IPv6 要点)</span>
-      <span id="cheatArrow">▼ クリックして展開</span>
+      <span id="cheatSheetTitle">クイックリファレンス (IPv4 早見表 / IPv6 要点)</span>
+      <span id="cheatArrow">+ 展開</span>
     </div>
     <div class="cheat-sheet-content" id="cheatSheetContent">
       <div class="ref-tabs" role="tablist">
@@ -895,7 +895,7 @@
 </div>
 <script>
 /**
- * Subnet Master v3.2.0 - Dual-Stack IPv4 & IPv6 Internationalization Dictionary
+ * Subnet Master v3.2.1 - Dual-Stack IPv4 & IPv6 Internationalization Dictionary
  * Supports Japanese (JA), English (EN), and Simplified Chinese (ZH)
  * Designed for Cisco Certified Network Associate (CCNA 200-301) study & practice.
  */
@@ -909,13 +909,14 @@ const I18N = {
     labelCategory: "出題タイプ：",
     labelScope: "プレフィックス範囲：",
     labelMode: "モード：",
-    timerBtnOff: "⏱ タイマー: OFF",
-    timerBtnOn: "⏱ タイマー: ON",
+    timerBtnOff: "タイマー: OFF",
+    timerBtnOn: "タイマー: ON",
     timerDisplayOff: "OFF",
+    timerPrefix: "時間:",
     categories: {
       ALL: "全タイプ混合 (総合演習・推奨)",
-      EXAM_HARD: "★ 応用ネットワーク設計・運用演習 (7〜12)",
-      CORE_DRILL: "⚡ 暗算・基礎計算スピード特訓 (1〜6)",
+      EXAM_HARD: "応用ネットワーク設計・運用演習 (7〜12)",
+      CORE_DRILL: "暗算・基礎計算スピード特訓 (1〜6)",
       NET_ID: "1. ネットワークアドレス (Network ID)",
       BROADCAST: "2. ダイレクトブロードキャストアドレス",
       HOST_BOUNDS: "3. 有効ホスト境界 (First / Last / DHCP)",
@@ -948,18 +949,18 @@ const I18N = {
       number: "例: 510"
     },
     submitBtn: "送信 (Enter)",
-    revealBtnPractice: "🤔 解説を見る (諦める)",
-    revealBtnFlashcard: "👁 答えを見る (またはSpace)",
+    revealBtnPractice: "解説を見る (諦める)",
+    revealBtnFlashcard: "答えを見る (またはSpace)",
     choiceYes: "はい (同一サブネット)",
     choiceNo: "いいえ (別サブネット)",
     nextBtn: "次の問題 (Enter)",
     targetAnswerLabel: "正解:",
-    resRevealed: "💡 答えと解説",
-    resCorrect: "🎉 正解！",
-    resWrong: "❌ 不正解 (あなたの回答: {val})",
-    cheatTitle: "📖 IPv4 マジックナンバー速算・ワイルドカード・借用ビット対照表",
-    cheatOpen: "▼ クリックして展開",
-    cheatClose: "▲ クリックして閉じる",
+    resRevealed: "解答・解説",
+    resCorrect: "正解",
+    resWrong: "不正解 (あなたの回答: {val})",
+    cheatTitle: "IPv4 マジックナンバー速算・ワイルドカード・借用ビット対照表",
+    cheatOpen: "+ 展開",
+    cheatClose: "− 閉じる",
     cheatHeadCols: [
       "CIDR (第2 / 第3 / 第4オクテット)",
       "マスク値 (10進)",
@@ -977,10 +978,10 @@ const I18N = {
       ["/15 | /23 | /31", ".254", "2", ".1", "2 (/31 RFC 3021) | 510 (/23) | 131,070 (/15)"],
       ["/8 | /16 | /24 | /32", ".255", "1", ".0", "1 (/32 Host) | 254 (/24) | 65,534 (/16) | 16,777,214 (/8)"]
     ],
-    cheatTip: `💡 <strong>IPv4 サブネット暗算＆ルーティング重要原則：</strong><br>` +
-      `1. <strong>着目オクテット (Interesting Octet) の特定</strong>：<code>/9〜/15</code> ➔ 第2オクテット、<code>/17〜/23</code> ➔ 第3オクテット、<code>/25〜/30</code> ➔ 第4オクテット。<br>` +
+    cheatTip: `<strong>IPv4 サブネット暗算＆ルーティング重要原則：</strong><br>` +
+      `1. <strong>着目オクテット (Interesting Octet) の特定</strong>：<code>/9〜/15</code> → 第2オクテット、<code>/17〜/23</code> → 第3オクテット、<code>/25〜/30</code> → 第4オクテット。<br>` +
       `2. <strong>マジックナンバー＆ワイルドカード</strong>：<code>Magic ＝ 256 － マスク値</code>（増分幅）、<code>Wildcard ＝ 255 － マスク値 ＝ Magic － 1</code>。<br>` +
-      `3. <strong>ルーティング経路選択の原則</strong>：パケット転送先は <strong>Longest Prefix Match (最長一致: /32 ➔ /0)</strong> が最優先！ AD (管理距離) や Metric (メトリック) は最長一致の候補間で同プレフィックス長の場合にのみ比較されます。`,
+      `3. <strong>ルーティング経路選択の原則</strong>：パケット転送先は <strong>Longest Prefix Match (最長一致: /32 → /0)</strong> が最優先！ AD (管理距離) や Metric (メトリック) は最長一致の候補間で同プレフィックス長の場合にのみ比較されます。`,
     shortcutHint: "ショートカット: [Enter] 送信 / 次の問題 | [Space] 答え・解説表示 | [A-D / 1-4] 選択肢入力 | 目安タイム: 1問15〜25秒",
     disclaimerNote: "※ 本ツールの問題はすべてアルゴリズムにより自動生成された独自の学習用演習であり、実際の試験問題ではありません。",
     octets: ["第 1 オクテット", "第 2 オクテット", "第 3 オクテット", "第 4 オクテット"],
@@ -1091,15 +1092,15 @@ const I18N = {
       validHostsFormula: (h, hosts) => `2^${h} － 2 ＝ <strong>${hosts}</strong> 個（ネットワークアドレスとブロードキャストアドレスの2個を除外）`,
       subnetCountS: (baseP, newP, s) => `新マスク /${newP} － 元マスク /${baseP} ＝ <strong>${s} ビット</strong>（借用サブネットビット数 S）`,
       subnetCountFormula: (s, count, hostsPerSub) => `2^${s} ＝ <strong>${count} 個</strong>のサブネット（各サブネットの有効ホスト数: ${hostsPerSub}）`,
-      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `プレフィックス /${prefix} は、${fullOctets} 個の全ビット1オクテット（255）と、次のオクテットの ${remBits} ビット（<code>${octBin}</code> ＝ ${octDec}）で構成されます ➔ <code>${mask}</code>`,
+      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `プレフィックス /${prefix} は、${fullOctets} 個の全ビット1オクテット（255）と、次のオクテットの ${remBits} ビット（<code>${octBin}</code> ＝ ${octDec}）で構成されます → <code>${mask}</code>`,
       sameSubnetHostA: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (ブロードキャスト: ${bc})`,
       sameSubnetHostB: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (ブロードキャスト: ${bc})`,
       sameSubnetYes: "ネットワークアドレスが一致し、同一ブロードキャストドメインに属するため、ルータを経由せず<strong>直接通信可能 (YES)</strong> です。",
       sameSubnetNo: "異なるサブネットに属しているため、同一ブロードキャストドメイン内での直接通信はできず、<strong>デフォルトゲートウェイによるルーティングが必須 (NO)</strong> です。",
       lpmRuleText: "Cisco ルータは宛先 IP をルーティングテーブルと照合する際、<strong>Longest Prefix Match (最長一致プレフィックス / 最も具体的なマスク)</strong> を持つルートを最優先で選択します。プレフィックス長が異なる場合、AD (管理距離) や Metric は比較されません。",
-      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> ➔ 範囲 [${rangeStr}] にマッチ (${isWinner ? `<strong>最長一致 /${prefix} ★ 最適経路</strong>` : `/${prefix}`})`,
-      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> ➔ 範囲 [${rangeStr}] に宛先 ${destIp} は含まれません (不一致)`,
-      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> ➔ デフォルトルート (プレフィックス /0)${isWinner ? ` (他にマッチする具体的経路がないため <strong>★ 選択</strong>)` : ` (より具体的な経路が存在するため非選択)`}`,
+      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> → 範囲 [${rangeStr}] にマッチ (${isWinner ? `<strong>最長一致 /${prefix} 最適経路</strong>` : `/${prefix}`})`,
+      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> → 範囲 [${rangeStr}] に宛先 ${destIp} は含まれません (不一致)`,
+      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> → デフォルトルート (プレフィックス /0)${isWinner ? ` (他にマッチする具体的経路がないため <strong>選択</strong>)` : ` (より具体的な経路が存在するため非選択)`}`,
       lpmWinnerText: (optLetter, routeStr, reasonMode) => {
         if (reasonMode === 'HOST32') {
           return `正解は <strong>[${optLetter}] <code>${routeStr}</code></strong> です。宛先ホストへのピンポイントな /32 ホストルートが最長一致 (/32) として優先されます。`;
@@ -1148,13 +1149,14 @@ const I18N = {
     labelCategory: "Category:",
     labelScope: "Prefix Scope:",
     labelMode: "Mode:",
-    timerBtnOff: "⏱ Timer: OFF",
-    timerBtnOn: "⏱ Timer: ON",
+    timerBtnOff: "Timer: OFF",
+    timerBtnOn: "Timer: ON",
     timerDisplayOff: "OFF",
+    timerPrefix: "Time:",
     categories: {
       ALL: "All Mixed (Comprehensive - Recommended)",
-      EXAM_HARD: "★ Applied Networking Scenarios (7-12)",
-      CORE_DRILL: "⚡ Speed Math Fundamentals Only (1-6)",
+      EXAM_HARD: "Applied Networking Scenarios (7-12)",
+      CORE_DRILL: "Speed Math Fundamentals Only (1-6)",
       NET_ID: "1. Network Address (Network ID)",
       BROADCAST: "2. Directed Broadcast Address",
       HOST_BOUNDS: "3. Usable Host Bounds (First / Last / DHCP)",
@@ -1187,18 +1189,18 @@ const I18N = {
       number: "e.g. 510"
     },
     submitBtn: "Submit (Enter)",
-    revealBtnPractice: "🤔 Reveal Explanation",
-    revealBtnFlashcard: "👁 Show Answer (or Space)",
+    revealBtnPractice: "Reveal Explanation",
+    revealBtnFlashcard: "Show Answer (or Space)",
     choiceYes: "Yes (Same Subnet)",
     choiceNo: "No (Different Subnets)",
     nextBtn: "Next Question (Enter)",
     targetAnswerLabel: "Answer:",
-    resRevealed: "💡 Solution Revealed",
-    resCorrect: "🎉 Correct!",
-    resWrong: "❌ Incorrect (Your input: {val})",
-    cheatTitle: "📖 IPv4 Cheat Sheet: Magic Number, Wildcard & Subnetting Chart",
-    cheatOpen: "▼ Click to expand",
-    cheatClose: "▲ Click to collapse",
+    resRevealed: "Solution",
+    resCorrect: "Correct",
+    resWrong: "Incorrect (Your input: {val})",
+    cheatTitle: "IPv4 Cheat Sheet: Magic Number, Wildcard & Subnetting Chart",
+    cheatOpen: "+ Expand",
+    cheatClose: "− Collapse",
     cheatHeadCols: [
       "CIDR (2nd / 3rd / 4th Octet)",
       "Mask Byte (Dec)",
@@ -1216,10 +1218,10 @@ const I18N = {
       ["/15 | /23 | /31", ".254", "2", ".1", "2 (/31 RFC 3021) | 510 (/23) | 131,070 (/15)"],
       ["/8 | /16 | /24 | /32", ".255", "1", ".0", "1 (/32 Host) | 254 (/24) | 65,534 (/16) | 16,777,214 (/8)"]
     ],
-    cheatTip: `💡 <strong>IPv4 Mental Math & Routing Core Rules:</strong><br>` +
-      `1. <strong>Identify Interesting Octet</strong>: <code>/9~/15</code> ➔ 2nd octet, <code>/17~/23</code> ➔ 3rd octet, <code>/25~/30</code> ➔ 4th octet.<br>` +
+    cheatTip: `<strong>IPv4 Mental Math & Routing Core Rules:</strong><br>` +
+      `1. <strong>Identify Interesting Octet</strong>: <code>/9~/15</code> → 2nd octet, <code>/17~/23</code> → 3rd octet, <code>/25~/30</code> → 4th octet.<br>` +
       `2. <strong>Magic Number & Wildcard</strong>: <code>Magic = 256 - Mask Byte</code> (Block Size), <code>Wildcard = 255 - Mask Byte = Magic - 1</code>.<br>` +
-      `3. <strong>Routing Path Selection Rule</strong>: Packet forwarding strictly follows <strong>Longest Prefix Match (/32 ➔ /0)</strong> first! Administrative Distance (AD) and Metric are evaluated only among routes with identical prefix length.`,
+      `3. <strong>Routing Path Selection Rule</strong>: Packet forwarding strictly follows <strong>Longest Prefix Match (/32 → /0)</strong> first! Administrative Distance (AD) and Metric are evaluated only among routes with identical prefix length.`,
     shortcutHint: "Shortcuts: [Enter] Submit / Next Question | [Space] Reveal Solution | [A-D / 1-4] Multiple Choice | Target: 15-25s per question",
     disclaimerNote: "Note: All exercises are algorithmically generated on the fly for networking study and contain zero actual certification exam items.",
     octets: ["1st Octet", "2nd Octet", "3rd Octet", "4th Octet"],
@@ -1334,15 +1336,15 @@ const I18N = {
       validHostsFormula: (h, hosts) => `2^${h} - 2 = <strong>${hosts}</strong> usable hosts (excluding Network ID and Broadcast Address)`,
       subnetCountS: (baseP, newP, s) => `New prefix /${newP} - Base prefix /${baseP} = <strong>${s} borrowed subnet bits</strong> (S)`,
       subnetCountFormula: (s, count, hostsPerSub) => `2^${s} = <strong>${count} subnets</strong> created (each supporting ${hostsPerSub} usable hosts)`,
-      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `Prefix /${prefix} consists of ${fullOctets} full octet(s) of 1s (255) followed by ${remBits} bit(s) in the next octet (<code>${octBin}</code> = ${octDec}) ➔ <code>${mask}</code>`,
+      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `Prefix /${prefix} consists of ${fullOctets} full octet(s) of 1s (255) followed by ${remBits} bit(s) in the next octet (<code>${octBin}</code> = ${octDec}) → <code>${mask}</code>`,
       sameSubnetHostA: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (Broadcast: ${bc})`,
       sameSubnetHostB: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (Broadcast: ${bc})`,
       sameSubnetYes: "Both hosts share identical network IDs and broadcast domains: <strong>Direct L2 communication succeeds without a router (YES)</strong>.",
       sameSubnetNo: "The hosts belong to different subnets: <strong>Requires default gateway routing to communicate (NO)</strong>.",
       lpmRuleText: "When forwarding a packet, Cisco IOS strictly selects the matching route with the <strong>Longest Prefix Match (longest prefix length / most specific mask)</strong>. Administrative Distance (AD) and metric are never evaluated across different prefix lengths.",
-      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> ➔ Matches range [${rangeStr}] (${isWinner ? `<strong>Longest Match /${prefix} ★ Selected</strong>` : `/${prefix}`})`,
-      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> ➔ Range [${rangeStr}] does NOT cover destination ${destIp} (No match)`,
-      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> ➔ Default route (/0 prefix)${isWinner ? ` (Selected: <strong>★ Gateway of Last Resort</strong>)` : ` (Suppressed by more specific route)`}`,
+      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> → Matches range [${rangeStr}] (${isWinner ? `<strong>Longest Match /${prefix} Selected</strong>` : `/${prefix}`})`,
+      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> → Range [${rangeStr}] does NOT cover destination ${destIp} (No match)`,
+      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> → Default route (/0 prefix)${isWinner ? ` (Selected: <strong>Gateway of Last Resort</strong>)` : ` (Suppressed by more specific route)`}`,
       lpmWinnerText: (optLetter, routeStr, reasonMode) => {
         if (reasonMode === 'HOST32') {
           return `Correct answer is <strong>[${optLetter}] <code>${routeStr}</code></strong>. The /32 host route represents the most specific match possible.`;
@@ -1391,13 +1393,14 @@ const I18N = {
     labelCategory: "训练题型：",
     labelScope: "前缀范围：",
     labelMode: "模式：",
-    timerBtnOff: "⏱ 计时器: 关闭",
-    timerBtnOn: "⏱ 计时器: 开启",
+    timerBtnOff: "计时器: 关闭",
+    timerBtnOn: "计时器: 开启",
     timerDisplayOff: "关闭",
+    timerPrefix: "用时:",
     categories: {
       ALL: "全部题型混合 (综合进阶・推荐)",
-      EXAM_HARD: "★ 综合网络工程场景专练 (7-12)",
-      CORE_DRILL: "⚡ 心算・基础极速特训 (1-6)",
+      EXAM_HARD: "综合网络工程场景专练 (7-12)",
+      CORE_DRILL: "心算・基础极速特训 (1-6)",
       NET_ID: "1. 网络地址 (Network ID)",
       BROADCAST: "2. 定向广播地址 (Directed Broadcast)",
       HOST_BOUNDS: "3. 可用主机范围 (First / Last / DHCP)",
@@ -1430,18 +1433,18 @@ const I18N = {
       number: "例: 510"
     },
     submitBtn: "提交答案 (Enter)",
-    revealBtnPractice: "🤔 查看解析 (跳过本题)",
-    revealBtnFlashcard: "👁 揭晓答案 (或按空格)",
+    revealBtnPractice: "查看解析 (跳过本题)",
+    revealBtnFlashcard: "揭晓答案 (或按空格)",
     choiceYes: "是 (在同一子网)",
     choiceNo: "否 (在不同子网)",
     nextBtn: "下一题 (Enter)",
     targetAnswerLabel: "标准答案:",
-    resRevealed: "💡 查看解析",
-    resCorrect: "🎉 回答正确！",
-    resWrong: "❌ 回答错误 (你的输入: {val})",
-    cheatTitle: "📖 IPv4 魔术数字速算・反掩码・借位对照表",
-    cheatOpen: "▼ 点击展开",
-    cheatClose: "▲ 点击收起",
+    resRevealed: "解析",
+    resCorrect: "回答正确",
+    resWrong: "回答错误 (你的输入: {val})",
+    cheatTitle: "IPv4 魔术数字速算・反掩码・借位对照表",
+    cheatOpen: "+ 展开",
+    cheatClose: "− 收起",
     cheatHeadCols: [
       "CIDR (第 2 / 3 / 4 字节)",
       "掩码字节 (十进制)",
@@ -1459,10 +1462,10 @@ const I18N = {
       ["/15 | /23 | /31", ".254", "2", ".1", "2 (/31 RFC 3021) | 510 (/23) | 131,070 (/15)"],
       ["/8 | /16 | /24 | /32", ".255", "1", ".0", "1 (/32 单机) | 254 (/24) | 65,534 (/16) | 16,777,214 (/8)"]
     ],
-    cheatTip: `💡 <strong>IPv4 极速心算与路由转发核心法则：</strong><br>` +
-      `1. <strong>定位关键字节 (Interesting Octet)</strong>：<code>/9~/15</code> ➔ 第 2 字节，<code>/17~/23</code> ➔ 第 3 字节，<code>/25~/30</code> ➔ 第 4 字节。<br>` +
+    cheatTip: `<strong>IPv4 极速心算与路由转发核心法则：</strong><br>` +
+      `1. <strong>定位关键字节 (Interesting Octet)</strong>：<code>/9~/15</code> → 第 2 字节，<code>/17~/23</code> → 第 3 字节，<code>/25~/30</code> → 第 4 字节。<br>` +
       `2. <strong>魔术数字与反掩码公式</strong>：<code>魔术数字 = 256 - 掩码字节</code> (块大小/步长)，<code>反掩码 = 255 - 掩码字节 = 魔术数字 - 1</code>。<br>` +
-      `3. <strong>路由转发核心原则</strong>：路由器转发首先严格遵循 <strong>最长前缀匹配 (Longest Prefix Match: /32 ➔ /0)</strong>！管理距离 (AD) 和度量值 (Metric) 仅在相同掩码长度的候选路由间比较。`,
+      `3. <strong>路由转发核心原则</strong>：路由器转发首先严格遵循 <strong>最长前缀匹配 (Longest Prefix Match: /32 → /0)</strong>！管理距离 (AD) 和度量值 (Metric) 仅在相同掩码长度的候选路由间比较。`,
     shortcutHint: "快捷键: [Enter] 提交或下一题 | [Space] 翻牌揭晓 | [A-D / 1-4] 快速单选 | 建议熟练度目标: 每题 15~25 秒",
     disclaimerNote: "注：本站所有练习题均由算法实时随机生成，仅供网络技术学习交流，不包含任何真实认证考题。",
     octets: ["第 1 字节", "第 2 字节", "第 3 字节", "第 4 字节"],
@@ -1573,15 +1576,15 @@ const I18N = {
       validHostsFormula: (h, hosts) => `2^${h} - 2 = <strong>${hosts}</strong> 个可用地址（减去网络地址与广播地址共 2 个）`,
       subnetCountS: (baseP, newP, s) => `新子网前缀 /${newP} - 原前缀 /${baseP} = <strong>${s} 位</strong>（借用的子网位数 S）`,
       subnetCountFormula: (s, count, hostsPerSub) => `2^${s} = <strong>${count} 个</strong>子网（每个子网容纳可用主机数: ${hostsPerSub}）`,
-      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `前缀 /${prefix} 包含 ${fullOctets} 个全 1 字节 (255) 以及下一字节的 ${remBits} 个借位 (<code>${octBin}</code> = ${octDec}) ➔ <code>${mask}</code>`,
+      maskBinBreakdown: (fullOctets, remBits, octBin, octDec, mask, prefix) => `前缀 /${prefix} 包含 ${fullOctets} 个全 1 字节 (255) 以及下一字节的 ${remBits} 个借位 (<code>${octBin}</code> = ${octDec}) → <code>${mask}</code>`,
       sameSubnetHostA: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (广播: ${bc})`,
       sameSubnetHostB: (net, prefix, bc) => `<strong>${net}/${prefix}</strong> (广播: ${bc})`,
       sameSubnetYes: "两台主机属于相同的网络地址与广播域：<strong>无需路由器即可进行二层直接通信 (YES)</strong>。",
       sameSubnetNo: "两台主机属于不同的子网：二层直连无法通信，<strong>必须通过默认网关路由转发 (NO)</strong>。",
       lpmRuleText: "Cisco 路由器在根据路由表转发数据包时，严格优先匹配<strong>最长前缀掩码 (Longest Prefix Match / 前缀长度最长)</strong> 的路由条目。当掩码长度不同时，完全不比较管理距离 (AD) 或度量值 (Metric)。",
-      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> ➔ 命中范围 [${rangeStr}] (${isWinner ? `<strong>最长前缀 /${prefix} ★ 最优转发</strong>` : `/${prefix}`})`,
-      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> ➔ 范围 [${rangeStr}] 不包含目的 IP ${destIp} (不匹配)`,
-      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> ➔ 默认路由 (/0 前缀)${isWinner ? ` (因无更长匹配项，<strong>★ 作为最终网关命中</strong>)` : ` (存在更长前缀匹配项，被抑制)`}`,
+      lpmMatchLine: (label, routeStr, rangeStr, prefix, isWinner) => `${label}: <code>${routeStr}</code> → 命中范围 [${rangeStr}] (${isWinner ? `<strong>最长前缀 /${prefix} 最优转发</strong>` : `/${prefix}`})`,
+      lpmMissLine: (label, routeStr, rangeStr, destIp) => `${label}: <code>${routeStr}</code> → 范围 [${rangeStr}] 不包含目的 IP ${destIp} (不匹配)`,
+      lpmDefaultLine: (label, routeStr, isWinner) => `${label}: <code>${routeStr}</code> → 默认路由 (/0 前缀)${isWinner ? ` (因无更长匹配项，<strong>作为最终网关命中</strong>)` : ` (存在更长前缀匹配项，被抑制)`}`,
       lpmWinnerText: (optLetter, routeStr, reasonMode) => {
         if (reasonMode === 'HOST32') {
           return `标准答案为 <strong>[${optLetter}] <code>${routeStr}</code></strong>。/32 单主机路由拥有最长前缀，优先精确匹配。`;
@@ -1636,8 +1639,8 @@ const IPV6_I18N_PATCH = {
     disclaimerNote: "本ツールの IPv4・IPv6 演習問題はすべてアルゴリズムにより動的生成された学習用データであり、実際の認定試験問題は一切含まれていません。",
     categories: {
       ALL: "デュアルスタック全範囲混合 (IPv4 + IPv6 総合・推奨)",
-      IPV6_ALL: "🌐 IPv6 全カテゴリ混合 (13〜17)",
-      IPV4_ALL: "🔷 IPv4 全カテゴリ混合 (1〜12)",
+      IPV6_ALL: "IPv6 全カテゴリ混合 (13〜17)",
+      IPV4_ALL: "IPv4 全カテゴリ混合 (1〜12)",
       IPV6_COMPRESS: "13. [IPv6] RFC 5952 アドレス圧縮 ＆ IOS 設定",
       IPV6_EUI64: "14. [IPv6] Modified EUI-64 ＆ 動的インターフェース CLI",
       IPV6_SUBNET_LAB: "15. [IPv6] プレフィックス分割 (/48-/64)、/127 ＆ エニーキャスト",
@@ -1648,7 +1651,7 @@ const IPV6_I18N_PATCH = {
       ipv6: "例: 2001:db8::500:a:400f:583b",
       ipv6Cidr: "例: 2001:db8:0:400::1/54"
     },
-    ipv6CheatTitle: "📖 IPv6 クイックリファレンス：プレフィックス・EUI-64・RFC 5952・経路制御 CLI",
+    ipv6CheatTitle: "IPv6 クイックリファレンス：プレフィックス・EUI-64・RFC 5952・経路制御 CLI",
     ipv6CheatHeadCols: [
       "プレフィックス / トピック",
       "アドレス範囲 / スコープ",
@@ -1700,12 +1703,12 @@ const IPV6_I18N_PATCH = {
       ],
       [
         "Modified EUI-64",
-        "MAC ➔ FFFE 挿入 + 第7ビット反転",
+        "MAC → FFFE 挿入 + 第7ビット反転",
         "48-bit MAC の中央に FFFE を挿入し、先頭バイトの U/L ビット (0x02) を XOR 反転",
         "ipv6 address 2001:db8:1::/64 eui-64"
       ]
     ],
-    ipv6CheatTip: `💡 <strong>IPv6 重要ルールまとめ：</strong><br>` +
+    ipv6CheatTip: `<strong>IPv6 重要ルールまとめ：</strong><br>` +
       `1. <strong>RFC 5952 圧縮規則</strong>：各ヘクステットの<strong>先頭の 0 のみ</strong>を省略（末尾の 0 は削除しない）、連続する 2 個以上の 0 ヘクステットの最長区間に <code>::</code> を <strong>1 回だけ</strong>使用（同長の場合は左側を優先）。<br>` +
       `2. <strong>Modified EUI-64 生成手順</strong>：MAC アドレスの前半 24bit と後半 24bit の間に <code>FF:FE</code> を挿入し、先頭バイトを <code>0x02</code> と XOR（左から 7 ビット目を反転）します。<br>` +
       `3. <strong>IPv6 ルーティング CLI</strong>：グローバル設定で <code>ipv6 unicast-routing</code> が必須。デフォルトルートは <code>ipv6 route ::/0 &lt;next-hop&gt;</code>、転送先は <strong>LPM (/128 &gt; /64 &gt; ::/0)</strong> で決定されます。`,
@@ -1781,17 +1784,17 @@ const IPV6_I18N_PATCH = {
     },
     explanations: {
       v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
-        `元の表記 <code>${fullAddr}</code> の各 16bit ヘクステットから<strong>先頭の 0 のみ</strong>を削除します（末尾の 0 や、すべて 0 の場合は <code>0</code> を 1 つ残す）➔ <code>${leadZeroTrimmed}</code>`,
+        `元の表記 <code>${fullAddr}</code> の各 16bit ヘクステットから<strong>先頭の 0 のみ</strong>を削除します（末尾の 0 や、すべて 0 の場合は <code>0</code> を 1 つ残す）→ <code>${leadZeroTrimmed}</code>`,
       v6CollapseStep: (compressed, zeroRunCount) =>
         zeroRunCount >= 2
-          ? `連続する <code>${zeroRunCount}</code> 個のゼロヘクステット最長区間を <code>::</code> に圧縮します（<code>::</code> はアドレス内で 1 回のみ使用可）➔ <strong><code>${compressed}</code></strong>`
-          : `2 個以上連続するゼロヘクステットが存在しないため <code>::</code> 圧縮は行いません（単一の <code>0</code> はそのまま残します）➔ <strong><code>${compressed}</code></strong>`,
+          ? `連続する <code>${zeroRunCount}</code> 個のゼロヘクステット最長区間を <code>::</code> に圧縮します（<code>::</code> はアドレス内で 1 回のみ使用可）→ <strong><code>${compressed}</code></strong>`
+          : `2 個以上連続するゼロヘクステットが存在しないため <code>::</code> 圧縮は行いません（単一の <code>0</code> はそのまま残します）→ <strong><code>${compressed}</code></strong>`,
       v6CompressCliTrap: (winCmd, hasPrefix) =>
         `正解コマンドは <strong><code>${winCmd}</code></strong> です。${hasPrefix ? "Cisco IOS ではプレフィックス長（/CIDR）を含め、" : ""}RFC 5952 に従い先頭の 0 のみ省略し、最長のゼロ連続箇所に <code>::</code> を 1 回だけ使用します（末尾の 0 の誤削除や <code>::</code> の複数回使用は無効です）。`,
       v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
-        `MAC アドレス <code>${ciscoMac}</code> を前半 24bit (<code>${left24}</code>) と後半 24bit (<code>${right24}</code>) に分割し、中央へ <code>FFFE</code> を挿入 ➔ 反転前 IID: <code>${rawIid}</code>`,
+        `MAC アドレス <code>${ciscoMac}</code> を前半 24bit (<code>${left24}</code>) と後半 24bit (<code>${right24}</code>) に分割し、中央へ <code>FFFE</code> を挿入 → 反転前 IID: <code>${rawIid}</code>`,
       v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
-        `先頭バイト <code>0x${b0Hex}</code>（2進: <code>${b0BinBefore}</code>）の左から 7 ビット目（U/L ビット、<code>0x02</code>）を反転 ➔ <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
+        `先頭バイト <code>0x${b0Hex}</code>（2進: <code>${b0BinBefore}</code>）の左から 7 ビット目（U/L ビット、<code>0x02</code>）を反転 → <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
       v6DynCliExplain: (modeType, prefix64, winCmd) => {
         const details = {
           EUI64: `プレフィックス <code>${prefix64}</code> と末尾の <code>eui-64</code> キーワードを指定することで、インターフェースの MAC アドレスから下位 64 ビットを自動生成します。`,
@@ -1819,11 +1822,11 @@ const IPV6_I18N_PATCH = {
       v6UnicastExplain: (remoteNh, localIp) =>
         `Cisco IOS ルータで IPv6 ルーティングを有効にするにはグローバルで <code>ipv6 unicast-routing</code> が必須です。静的ルートでは自身の IP（<code>${localIp}</code>）ではなく対向ルータのネクストホップ IP（<strong><code>${remoteNh}</code></strong>）を指定します。`,
       v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ 宛先と一致 (/${prefix})${isWinner ? " <strong>★ 最長一致プレフィックス (最適経路)</strong>" : ""}`,
+        `${label}: <code>${routeStr}</code> → 宛先と一致 (/${prefix})${isWinner ? " <strong>最長一致プレフィックス (最適経路)</strong>" : ""}`,
       v6LpmMissLine: (label, routeStr, destIp) =>
-        `${label}: <code>${routeStr}</code> ➔ 宛先 ${destIp} に一致しません (除外)`,
+        `${label}: <code>${routeStr}</code> → 宛先 ${destIp} に一致しません (除外)`,
       v6LpmDefaultLine: (label, routeStr, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ デフォルトルート (/0)${isWinner ? " <strong>★ より具体的な一致がないため選択</strong>" : " (より長いプレフィックスが存在するため非選択)"}`,
+        `${label}: <code>${routeStr}</code> → デフォルトルート (/0)${isWinner ? " <strong>より具体的な一致がないため選択</strong>" : " (より長いプレフィックスが存在するため非選択)"}`,
       v6LpmWinner: (optLetter, routeStr, isDefault) =>
         isDefault
           ? `正解は <strong>[${optLetter}] <code>${routeStr}</code></strong> です。より長いプレフィックスの一致がないため、デフォルトルート <code>::/0</code> が選択されます。`
@@ -1855,8 +1858,8 @@ const IPV6_I18N_PATCH = {
     disclaimerNote: "All IPv4 and IPv6 exercises in this tool are algorithmically synthesized for educational practice and contain zero actual certification exam items.",
     categories: {
       ALL: "Dual-Stack All Mixed (IPv4 + IPv6 Comprehensive - Recommended)",
-      IPV6_ALL: "🌐 IPv6 All Categories Mixed (13-17)",
-      IPV4_ALL: "🔷 IPv4 All Categories Mixed (1-12)",
+      IPV6_ALL: "IPv6 All Categories Mixed (13-17)",
+      IPV4_ALL: "IPv4 All Categories Mixed (1-12)",
       IPV6_COMPRESS: "13. [IPv6] Address Compression & IOS Config",
       IPV6_EUI64: "14. [IPv6] Modified EUI-64 & Dynamic Interface CLI",
       IPV6_SUBNET_LAB: "15. [IPv6] Prefix Subnetting (/48-/64), /127 & Anycast",
@@ -1867,7 +1870,7 @@ const IPV6_I18N_PATCH = {
       ipv6: "e.g. 2001:db8::500:a:400f:583b",
       ipv6Cidr: "e.g. 2001:db8:0:400::1/54"
     },
-    ipv6CheatTitle: "📖 IPv6 Quick Reference: Prefixes, EUI-64, RFC 5952 & Routing CLI",
+    ipv6CheatTitle: "IPv6 Quick Reference: Prefixes, EUI-64, RFC 5952 & Routing CLI",
     ipv6CheatHeadCols: [
       "Prefix / Topic",
       "Address Range / Scope",
@@ -1919,12 +1922,12 @@ const IPV6_I18N_PATCH = {
       ],
       [
         "Modified EUI-64",
-        "MAC ➔ FFFE + 7th-Bit Flip",
+        "MAC → FFFE + 7th-Bit Flip",
         "Insert FFFE in the middle of the 48-bit MAC and XOR the first byte with 0x02 (flip U/L bit)",
         "ipv6 address 2001:db8:1::/64 eui-64"
       ]
     ],
-    ipv6CheatTip: `💡 <strong>Key IPv6 Rules &amp; CLI Essentials:</strong><br>` +
+    ipv6CheatTip: `<strong>Key IPv6 Rules &amp; CLI Essentials:</strong><br>` +
       `1. <strong>RFC 5952 Compression</strong>: Omit <strong>leading 0s ONLY</strong> per hextet (never drop trailing 0s; keep a single <code>0</code> for an all-zero group), and use <code>::</code> <strong>once</strong> for the longest run of ≥ 2 consecutive all-zero hextets (leftmost wins ties).<br>` +
       `2. <strong>Modified EUI-64</strong>: Split the 48-bit MAC in half, insert <code>FF:FE</code> in the middle, and XOR the first byte with <code>0x02</code> (invert the 7th bit from the left).<br>` +
       `3. <strong>IPv6 Routing CLI</strong>: Enable forwarding globally with <code>ipv6 unicast-routing</code>; configure default routes via <code>ipv6 route ::/0 &lt;next-hop&gt;</code>; forwarding follows <strong>Longest Prefix Match (/128 &gt; /64 &gt; ::/0)</strong>.`,
@@ -2000,17 +2003,17 @@ const IPV6_I18N_PATCH = {
     },
     explanations: {
       v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
-        `Remove <strong>leading zeros only</strong> from each 16-bit hextet of <code>${fullAddr}</code> (keep trailing zeros, and retain one <code>0</code> for an all-zero hextet) ➔ <code>${leadZeroTrimmed}</code>`,
+        `Remove <strong>leading zeros only</strong> from each 16-bit hextet of <code>${fullAddr}</code> (keep trailing zeros, and retain one <code>0</code> for an all-zero hextet) → <code>${leadZeroTrimmed}</code>`,
       v6CollapseStep: (compressed, zeroRunCount) =>
         zeroRunCount >= 2
-          ? `Collapse the longest run of <code>${zeroRunCount}</code> consecutive all-zero hextets into <code>::</code> (allowed once per address) ➔ <strong><code>${compressed}</code></strong>`
-          : `No run of 2 or more consecutive zero hextets exists, so <code>::</code> is not used (a single <code>0</code> stays as <code>0</code>) ➔ <strong><code>${compressed}</code></strong>`,
+          ? `Collapse the longest run of <code>${zeroRunCount}</code> consecutive all-zero hextets into <code>::</code> (allowed once per address) → <strong><code>${compressed}</code></strong>`
+          : `No run of 2 or more consecutive zero hextets exists, so <code>::</code> is not used (a single <code>0</code> stays as <code>0</code>) → <strong><code>${compressed}</code></strong>`,
       v6CompressCliTrap: (winCmd, hasPrefix) =>
         `The correct command is <strong><code>${winCmd}</code></strong>. ${hasPrefix ? "Cisco IOS requires the prefix length (/CIDR), and " : ""}RFC 5952 removes only leading zeros and uses <code>::</code> once for the longest zero run (dropping trailing zeros or using <code>::</code> twice is invalid).`,
       v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
-        `Split MAC <code>${ciscoMac}</code> into <code>${left24}</code> and <code>${right24}</code>, then insert <code>FFFE</code> in the middle ➔ pre-flip IID: <code>${rawIid}</code>`,
+        `Split MAC <code>${ciscoMac}</code> into <code>${left24}</code> and <code>${right24}</code>, then insert <code>FFFE</code> in the middle → pre-flip IID: <code>${rawIid}</code>`,
       v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
-        `Flip the 7th bit (U/L bit, XOR <code>0x02</code>) of first byte <code>0x${b0Hex}</code> (<code>${b0BinBefore}</code>) ➔ <code>${b0BinAfter}</code> (<code>0x${b0FlippedHex}</code>)`,
+        `Flip the 7th bit (U/L bit, XOR <code>0x02</code>) of first byte <code>0x${b0Hex}</code> (<code>${b0BinBefore}</code>) → <code>${b0BinAfter}</code> (<code>0x${b0FlippedHex}</code>)`,
       v6DynCliExplain: (modeType, prefix64, winCmd) => {
         const details = {
           EUI64: `Appending <code>eui-64</code> to prefix <code>${prefix64}</code> automatically generates the lower 64 bits from the interface MAC address.`,
@@ -2038,11 +2041,11 @@ const IPV6_I18N_PATCH = {
       v6UnicastExplain: (remoteNh, localIp) =>
         `<code>ipv6 unicast-routing</code> is mandatory globally to enable IPv6 packet forwarding on Cisco IOS routers, and the static route must point to the neighbor's next-hop IP (<strong><code>${remoteNh}</code></strong>), not the local interface IP (<code>${localIp}</code>).`,
       v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ Matches destination (/${prefix})${isWinner ? " <strong>★ Longest Prefix Match (Winner)</strong>" : ""}`,
+        `${label}: <code>${routeStr}</code> → Matches destination (/${prefix})${isWinner ? " <strong>Longest Prefix Match (Winner)</strong>" : ""}`,
       v6LpmMissLine: (label, routeStr, destIp) =>
-        `${label}: <code>${routeStr}</code> ➔ Does not cover ${destIp} (no match)`,
+        `${label}: <code>${routeStr}</code> → Does not cover ${destIp} (no match)`,
       v6LpmDefaultLine: (label, routeStr, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ Default route (/0)${isWinner ? " <strong>★ Selected (no more-specific match)</strong>" : " (skipped due to longer match)"}`,
+        `${label}: <code>${routeStr}</code> → Default route (/0)${isWinner ? " <strong>Selected (no more-specific match)</strong>" : " (skipped due to longer match)"}`,
       v6LpmWinner: (optLetter, routeStr, isDefault) =>
         isDefault
           ? `The answer is <strong>[${optLetter}] <code>${routeStr}</code></strong>. No more-specific route matches, so the default route <code>::/0</code> is selected.`
@@ -2074,8 +2077,8 @@ const IPV6_I18N_PATCH = {
     disclaimerNote: "本工具中的 IPv4 与 IPv6 练习题均由算法实时合成，仅供网络原理与 CLI 学习训练，不包含任何真实认证考试原题。",
     categories: {
       ALL: "双栈全类型混合 (IPv4 + IPv6 综合训练・推荐)",
-      IPV6_ALL: "🌐 IPv6 全分类混合 (13-17)",
-      IPV4_ALL: "🔷 IPv4 全分类混合 (1-12)",
+      IPV6_ALL: "IPv6 全分类混合 (13-17)",
+      IPV4_ALL: "IPv4 全分类混合 (1-12)",
       IPV6_COMPRESS: "13. [IPv6] RFC 5952 地址压缩与 IOS 配置",
       IPV6_EUI64: "14. [IPv6] Modified EUI-64 与动态接口 CLI",
       IPV6_SUBNET_LAB: "15. [IPv6] 前缀划分子网 (/48-/64)、/127 与任播",
@@ -2086,7 +2089,7 @@ const IPV6_I18N_PATCH = {
       ipv6: "例如: 2001:db8::500:a:400f:583b",
       ipv6Cidr: "例如: 2001:db8:0:400::1/54"
     },
-    ipv6CheatTitle: "📖 IPv6 速查表：前缀分类、EUI-64、RFC 5952 压缩与路由 CLI",
+    ipv6CheatTitle: "IPv6 速查表：前缀分类、EUI-64、RFC 5952 压缩与路由 CLI",
     ipv6CheatHeadCols: [
       "前缀 / 主题",
       "地址范围 / 作用域",
@@ -2138,12 +2141,12 @@ const IPV6_I18N_PATCH = {
       ],
       [
         "Modified EUI-64",
-        "MAC ➔ 插入 FFFE + 第 7 位取反",
+        "MAC → 插入 FFFE + 第 7 位取反",
         "在 48 位 MAC 中间插入 FFFE，并将首字节与 0x02 异或 (反转 U/L 位)",
         "ipv6 address 2001:db8:1::/64 eui-64"
       ]
     ],
-    ipv6CheatTip: `💡 <strong>IPv6 核心规则与 CLI 备忘：</strong><br>` +
+    ipv6CheatTip: `<strong>IPv6 核心规则与 CLI 备忘：</strong><br>` +
       `1. <strong>RFC 5952 压缩规范</strong>：每个十六位段（Hextet）<strong>仅省略前导 0</strong>（绝不删除末尾 0；全 0 段保留一个 <code>0</code>），对连续 ≥ 2 个全 0 段的最长区间<strong>仅使用一次</strong> <code>::</code>（长度相同时优先压缩左侧）。<br>` +
       `2. <strong>Modified EUI-64 推算</strong>：将 48 位 MAC 从中间拆开插入 <code>FF:FE</code>，再将首字节与 <code>0x02</code> 异或（从左数第 7 位取反）。<br>` +
       `3. <strong>IPv6 路由 CLI</strong>：全局必须开启 <code>ipv6 unicast-routing</code>；默认路由为 <code>ipv6 route ::/0 &lt;next-hop&gt;</code>；转发严格遵循<strong>最长前缀匹配 (/128 &gt; /64 &gt; ::/0)</strong>。`,
@@ -2219,17 +2222,17 @@ const IPV6_I18N_PATCH = {
     },
     explanations: {
       v6LeadZeroStep: (fullAddr, leadZeroTrimmed) =>
-        `去除 <code>${fullAddr}</code> 中每个 16 位段的<strong>前导 0</strong>（保留末尾 0；全 0 段保留一个 <code>0</code>）➔ <code>${leadZeroTrimmed}</code>`,
+        `去除 <code>${fullAddr}</code> 中每个 16 位段的<strong>前导 0</strong>（保留末尾 0；全 0 段保留一个 <code>0</code>）→ <code>${leadZeroTrimmed}</code>`,
       v6CollapseStep: (compressed, zeroRunCount) =>
         zeroRunCount >= 2
-          ? `将最长的连续 <code>${zeroRunCount}</code> 个全 0 段压缩为 <code>::</code>（整个地址中最多使用一次 <code>::</code>）➔ <strong><code>${compressed}</code></strong>`
-          : `不存在 2 个及以上连续全 0 段，因此不使用 <code>::</code>（单个 <code>0</code> 保持原样）➔ <strong><code>${compressed}</code></strong>`,
+          ? `将最长的连续 <code>${zeroRunCount}</code> 个全 0 段压缩为 <code>::</code>（整个地址中最多使用一次 <code>::</code>）→ <strong><code>${compressed}</code></strong>`
+          : `不存在 2 个及以上连续全 0 段，因此不使用 <code>::</code>（单个 <code>0</code> 保持原样）→ <strong><code>${compressed}</code></strong>`,
       v6CompressCliTrap: (winCmd, hasPrefix) =>
         `正确命令为 <strong><code>${winCmd}</code></strong>。${hasPrefix ? "Cisco IOS 需要携带前缀长度（/CIDR），并" : ""}依据 RFC 5952 仅省略前导零且只在最长连续零段使用一次 <code>::</code>（误删末尾零或重复使用 <code>::</code> 均无效）。`,
       v6EuiMacStep: (ciscoMac, left24, right24, rawIid) =>
-        `将 MAC <code>${ciscoMac}</code> 拆分为 <code>${left24}</code> 和 <code>${right24}</code>，中间插入 <code>FFFE</code> ➔ 取反前 IID: <code>${rawIid}</code>`,
+        `将 MAC <code>${ciscoMac}</code> 拆分为 <code>${left24}</code> 和 <code>${right24}</code>，中间插入 <code>FFFE</code> → 取反前 IID: <code>${rawIid}</code>`,
       v6EuiFlipStep: (b0Hex, b0BinBefore, b0BinAfter, b0FlippedHex) =>
-        `将首字节 <code>0x${b0Hex}</code>（二进制 <code>${b0BinBefore}</code>）从左数第 7 位（U/L 位，与 <code>0x02</code> 异或）取反 ➔ <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
+        `将首字节 <code>0x${b0Hex}</code>（二进制 <code>${b0BinBefore}</code>）从左数第 7 位（U/L 位，与 <code>0x02</code> 异或）取反 → <code>${b0BinAfter}</code>（<code>0x${b0FlippedHex}</code>）`,
       v6DynCliExplain: (modeType, prefix64, winCmd) => {
         const details = {
           EUI64: `在前缀 <code>${prefix64}</code> 后添加 <code>eui-64</code> 关键字，即可基于接口 MAC 地址自动生成低 64 位接口 ID。`,
@@ -2257,11 +2260,11 @@ const IPV6_I18N_PATCH = {
       v6UnicastExplain: (remoteNh, localIp) =>
         `Cisco IOS 路由器必须在全局模式下执行 <code>ipv6 unicast-routing</code> 才能转发 IPv6 流量，且静态路由应指向对端邻居下一跳（<strong><code>${remoteNh}</code></strong>），而非本端接口 IP（<code>${localIp}</code>）。`,
       v6LpmMatchLine: (label, routeStr, prefix, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ 匹配目标地址 (/${prefix})${isWinner ? " <strong>★ 最长前缀匹配 (优选路由)</strong>" : ""}`,
+        `${label}: <code>${routeStr}</code> → 匹配目标地址 (/${prefix})${isWinner ? " <strong>最长前缀匹配 (优选路由)</strong>" : ""}`,
       v6LpmMissLine: (label, routeStr, destIp) =>
-        `${label}: <code>${routeStr}</code> ➔ 不包含目标地址 ${destIp} (不匹配)`,
+        `${label}: <code>${routeStr}</code> → 不包含目标地址 ${destIp} (不匹配)`,
       v6LpmDefaultLine: (label, routeStr, isWinner) =>
-        `${label}: <code>${routeStr}</code> ➔ 默认路由 (/0)${isWinner ? " <strong>★ 无更具体匹配，选中默认路由</strong>" : " (存在更长前缀匹配，未选中)"}`,
+        `${label}: <code>${routeStr}</code> → 默认路由 (/0)${isWinner ? " <strong>无更具体匹配，选中默认路由</strong>" : " (存在更长前缀匹配，未选中)"}`,
       v6LpmWinner: (optLetter, routeStr, isDefault) =>
         isDefault
           ? `正确答案为 <strong>[${optLetter}] <code>${routeStr}</code></strong>。由于没有更具体的路由匹配，路由器选择默认路由 <code>::/0</code>。`
@@ -2337,17 +2340,17 @@ Object.keys(IPV6_I18N_PATCH).forEach(langKey => {
 // Subnet Master v3.2.0 UI i18n patch (ja, en, zh)
 const V320_UI_PATCH = {
   ja: {
-    appBadge: "IPv4 / IPv6 v3.2",
+    appBadge: "IPv4 / IPv6 v3.2.1",
     themes: {
       nord: "暗夜",
       sepia: "暖紙",
       daylight: "ライト"
     },
     tracks: {
-      MIXED: "🔀 総合混合",
-      V4_CORE: "⚡ IPv4 基礎",
-      V4_APPLIED: "🛠️ IPv4 応用",
-      IPV6: "🌐 IPv6 演習"
+      MIXED: "総合混合",
+      V4_CORE: "IPv4 基礎",
+      V4_APPLIED: "IPv4 応用",
+      IPV6: "IPv6 演習"
     },
     shortScopes: {
       ALL: "/8 〜 /30 (全範囲)",
@@ -2355,10 +2358,10 @@ const V320_UI_PATCH = {
       CLASS_B: "Class B (/16~/23)",
       CLASS_A: "Class A (/8~/15)"
     },
-    flashcardBtnOff: "🃏 暗算: OFF",
-    flashcardBtnOn: "🃏 暗算: ON",
-    timerShortOff: "⏱ タイマー: OFF",
-    timerShortOn: "⏱ タイマー: ON",
+    flashcardBtnOff: "暗算: OFF",
+    flashcardBtnOn: "暗算: ON",
+    timerShortOff: "タイマー: OFF",
+    timerShortOn: "タイマー: ON",
     chipAll: "すべて (ランダム)",
     subTopicLabel: "テーマ:",
     chips: {
@@ -2380,24 +2383,24 @@ const V320_UI_PATCH = {
       IPV6_STATIC_ROUTE: "静的/フローティング・LPM",
       IPV6_ADDR_TYPES: "GUA / ULA / LLA 種別"
     },
-    unifiedCheatTitle: "📖 クイックリファレンス (IPv4 早見表 / IPv6 要点)",
+    unifiedCheatTitle: "クイックリファレンス (IPv4 早見表 / IPv6 要点)",
     refTabs: {
       ipv4: "IPv4 マジックナンバー",
       ipv6: "IPv6 プレフィックス・CLI"
     }
   },
   en: {
-    appBadge: "IPv4 & IPv6 v3.2",
+    appBadge: "IPv4 & IPv6 v3.2.1",
     themes: {
       nord: "Nord",
       sepia: "Sepia",
       daylight: "Light"
     },
     tracks: {
-      MIXED: "🔀 All Mixed",
-      V4_CORE: "⚡ IPv4 Core",
-      V4_APPLIED: "🛠️ IPv4 Applied",
-      IPV6: "🌐 IPv6 Suite"
+      MIXED: "All Mixed",
+      V4_CORE: "IPv4 Core",
+      V4_APPLIED: "IPv4 Applied",
+      IPV6: "IPv6 Suite"
     },
     shortScopes: {
       ALL: "/8 ~ /30 (All)",
@@ -2405,10 +2408,10 @@ const V320_UI_PATCH = {
       CLASS_B: "Class B (/16~/23)",
       CLASS_A: "Class A (/8~/15)"
     },
-    flashcardBtnOff: "🃏 Flashcard: OFF",
-    flashcardBtnOn: "🃏 Flashcard: ON",
-    timerShortOff: "⏱ Timer: OFF",
-    timerShortOn: "⏱ Timer: ON",
+    flashcardBtnOff: "Flashcard: OFF",
+    flashcardBtnOn: "Flashcard: ON",
+    timerShortOff: "Timer: OFF",
+    timerShortOn: "Timer: ON",
     chipAll: "All Random",
     subTopicLabel: "Topic:",
     chips: {
@@ -2430,24 +2433,24 @@ const V320_UI_PATCH = {
       IPV6_STATIC_ROUTE: "Static/Floating & LPM",
       IPV6_ADDR_TYPES: "GUA / ULA / LLA Scope"
     },
-    unifiedCheatTitle: "📖 Quick Reference (IPv4 & IPv6 Cheat Sheet)",
+    unifiedCheatTitle: "Quick Reference (IPv4 & IPv6 Cheat Sheet)",
     refTabs: {
       ipv4: "IPv4 Subnetting",
       ipv6: "IPv6 Prefixes & CLI"
     }
   },
   zh: {
-    appBadge: "IPv4 / IPv6 v3.2",
+    appBadge: "IPv4 / IPv6 v3.2.1",
     themes: {
-      nord: "柔和暗夜",
-      sepia: "暖纸护眼",
-      daylight: "清新浅色"
+      nord: "暗夜",
+      sepia: "暖纸",
+      daylight: "浅色"
     },
     tracks: {
-      MIXED: "🔀 双栈混合",
-      V4_CORE: "⚡ IPv4 基础",
-      V4_APPLIED: "🛠️ IPv4 进阶",
-      IPV6: "🌐 IPv6 专项"
+      MIXED: "双栈混合",
+      V4_CORE: "IPv4 基础",
+      V4_APPLIED: "IPv4 进阶",
+      IPV6: "IPv6 专项"
     },
     shortScopes: {
       ALL: "/8 ~ /30 (全范围)",
@@ -2455,10 +2458,10 @@ const V320_UI_PATCH = {
       CLASS_B: "Class B (/16~/23)",
       CLASS_A: "Class A (/8~/15)"
     },
-    flashcardBtnOff: "🃏 翻牌: OFF",
-    flashcardBtnOn: "🃏 翻牌: ON",
-    timerShortOff: "⏱ 计时: OFF",
-    timerShortOn: "⏱ 计时: ON",
+    flashcardBtnOff: "翻牌: OFF",
+    flashcardBtnOn: "翻牌: ON",
+    timerShortOff: "计时: OFF",
+    timerShortOn: "计时: ON",
     chipAll: "全部随机",
     subTopicLabel: "题型:",
     chips: {
@@ -2480,7 +2483,7 @@ const V320_UI_PATCH = {
       IPV6_STATIC_ROUTE: "静态/浮动路由与 LPM",
       IPV6_ADDR_TYPES: "GUA / ULA / LLA 类型"
     },
-    unifiedCheatTitle: "📖 速查手册 (IPv4 魔术数字 & IPv6 速查)",
+    unifiedCheatTitle: "速查手册 (IPv4 魔术数字 & IPv6 速查)",
     refTabs: {
       ipv4: "IPv4 魔术数字",
       ipv6: "IPv6 前缀与 CLI"
@@ -4623,7 +4626,7 @@ function populateQuestionTexts(q) {
       const host2Sub = SubnetUtils.calc(q.host2Ip, q.prefix);
       const octName = t.octets[q.sub.octetIndex - 1];
       q.explanation = `
-        <div class="magic-step"><span class="step-label">${t.stepLabels.magicNumber}</span>/${q.prefix} (${q.sub.mask}) ➔ ${octName}: 256 - ${q.sub.maskOctetVal} = <strong>${q.sub.magicNumber}</strong></div>
+        <div class="magic-step"><span class="step-label">${t.stepLabels.magicNumber}</span>/${q.prefix} (${q.sub.mask}) → ${octName}: 256 - ${q.sub.maskOctetVal} = <strong>${q.sub.magicNumber}</strong></div>
         <div class="magic-step"><span class="step-label">${t.stepLabels.hostA}</span>${t.explanations.sameSubnetHostA(q.sub.network, q.prefix, q.sub.broadcast)}</div>
         <div class="magic-step"><span class="step-label">${t.stepLabels.hostB}</span>${t.explanations.sameSubnetHostB(host2Sub.network, q.prefix, host2Sub.broadcast)}</div>
         <div class="magic-step"><span class="step-label">${t.stepLabels.sameResult}</span>${q.isSame ? t.explanations.sameSubnetYes : t.explanations.sameSubnetNo}</div>
@@ -4741,8 +4744,8 @@ function populateQuestionTexts(q) {
         q.options = q.wcOpts.map(o => ({ key: o.letter, text: o.text }));
         q.answerDisplay = `[${q.answer}] ${q.winText}`;
         q.explanation = `
-          <div class="magic-step"><span class="step-label">${t.stepLabels.wcSrc}</span>/${q.srcSub.prefix} ➔ ${t.explanations.wcCalcStep1(q.srcSub.mask, q.srcSub.wildcard)}</div>
-          <div class="magic-step"><span class="step-label">${t.stepLabels.wcDst}</span>/${q.dstSub.prefix} ➔ ${t.explanations.wcCalcStep1(q.dstSub.mask, q.dstSub.wildcard)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.wcSrc}</span>/${q.srcSub.prefix} → ${t.explanations.wcCalcStep1(q.srcSub.mask, q.srcSub.wildcard)}</div>
+          <div class="magic-step"><span class="step-label">${t.stepLabels.wcDst}</span>/${q.dstSub.prefix} → ${t.explanations.wcCalcStep1(q.dstSub.mask, q.dstSub.wildcard)}</div>
           <div class="magic-step"><span class="step-label">${t.stepLabels.wcResult}</span><code>${q.winText}</code></div>
         `;
       } else {
@@ -5267,6 +5270,8 @@ function updateLanguageUI() {
 
   document.getElementById('appBadge').textContent = t.appBadge;
   document.getElementById('labelStreak').textContent = t.labelStreak;
+  document.getElementById('labelAccuracy').textContent = t.labelAccuracy;
+  document.getElementById('timerPrefix').textContent = t.timerPrefix;
   document.getElementById('submitBtn').textContent = t.submitBtn;
   document.getElementById('nextBtn').textContent = t.nextBtn;
   document.getElementById('choiceBtnYes').textContent = t.choiceYes;

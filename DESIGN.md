@@ -1,4 +1,4 @@
-# CCNA Subnet Master v3.2.0 - System Architecture & Engineering Specification
+# CCNA Subnet Master v3.2.1 - System Architecture & Engineering Specification
 
 ## 1. Vision & Educational Engineering Objectives
 
@@ -15,7 +15,7 @@
 
 ### 1.2 Limitations of Static Question Banks vs Procedural Generation
 * **Static Question Banks**: Encourage superficial pattern recognition and rote memorization rather than deep algorithmic understanding.
-* **Procedural Engine (v3.2.0)**: Procedurally synthesizes billions of unique, mathematically verified IPv4 and IPv6 topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method for IPv4 or deterministic **8-Hextet / Bitwise** step-by-step derivations for IPv6.
+* **Procedural Engine (v3.2.1)**: Procedurally synthesizes billions of unique, mathematically verified IPv4 and IPv6 topologies, routing tables, and interface configurations on demand. Every drill is paired with a multi-step human mental math explanation based on Cisco's **Magic Number (Block Size)** method for IPv4 or deterministic **8-Hextet / Bitwise** step-by-step derivations for IPv6.
 
 ---
 
@@ -429,10 +429,10 @@ The application provides instantaneous tri-lingual switching across English (`EN
 
 ---
 
-## 8. UI/UX & Interactive Exhibit Engineering (v3.2.0 Minimalist Eye-Care Overhaul)
+## 8. UI/UX & Interactive Exhibit Engineering (v3.2.1 Minimalist Eye-Care Overhaul)
 
 ### 8.1 Eye-Friendly Color Themes (`localStorage` Persisted) & Adaptive `cli-exhibit` Blocks
-To reduce eye strain during extended study sessions in varying ambient lighting, v3.2.0 introduces three curated color palettes persisted via `localStorage`:
+To reduce eye strain during extended study sessions in varying ambient lighting, v3.2.1 introduces three curated color palettes persisted via `localStorage`:
 - **Soft Nord Dark (Default)**: Low-glare slate-blue dark palette with warm off-white text and ice-blue accents for extended evening practice.
 - **Warm Sepia Paper**: E-reader warm paper palette with deep charcoal ink and forest sage accents for daytime reading comfort.
 - **Clean Daylight**: Crisp cloud-gray light theme with soft indigo accents.
